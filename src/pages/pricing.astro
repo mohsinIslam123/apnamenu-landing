@@ -12,7 +12,8 @@ import '../styles/machine-m.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 
-const title = 'Restaurant POS Pricing in India | Zipla Billing Machine';
+const h1Text = 'Restaurant Billing Machine Pricing in India';
+const title = `${h1Text} | Zipla Billing Machine`;
 const description = 'Zipla Billing Machine costs ₹4,999 with a 58mm Bluetooth printer and 12 months of billing software. Software-only plans: ₹4,999/year or ₹11,999 for 3 years, with a 14-day free trial.';
 const canonical = 'https://zipla.in/pricing/';
 
@@ -46,7 +47,7 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': canonical,
       url: canonical,
-      name: title,
+      name: h1Text,
       description,
       isPartOf: { '@id': 'https://zipla.in/#website' },
       about: { '@id': 'https://zipla.in/#software' },
@@ -86,14 +87,14 @@ const jsonLd = {
     <section class="zb-wrap zb-hero zb-hero--solo" aria-labelledby="pricing-page-title">
       <div class="zb-hero-top">
         <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine pricing for India</span>
-        <h1 id="pricing-page-title" class="zb-h1">Restaurant POS <span class="zb-hl">Pricing</span> in India</h1>
+        <h1 id="pricing-page-title" class="zb-h1">Restaurant Billing Machine <span class="zb-hl">Pricing</span> in India</h1>
         <p class="zb-lede"><strong>Key takeaway:</strong> The Zipla Billing Machine costs ₹4,999 with a 58mm Bluetooth printer and 12 months of billing software. The software-only Complete plan costs ₹4,999 per year or ₹11,999 for 3 years prepaid, with a 14-day free trial and no credit card required.</p>
-        <p class="zb-lede"><strong>In plain language:</strong> Restaurant POS and billing software helps a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
+        <p class="zb-lede"><strong>In plain language:</strong> A restaurant billing machine and billing software help a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
         <div class="zb-btnrow">
           <a class="zb-btn zb-btn-gold zb-btn-lg" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
           <a class="zb-btn zb-btn-ghost zb-btn-lg" href="/#demo">Talk to us on WhatsApp</a>
         </div>
-        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime="2026-11-30">30 November 2026</time>. Plan details on this page reflect the current Zipla Billing Machine landing copy.</p>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime="2026-11-30">30 November 2026</time>. All prices include free delivery with zero hidden charges.</p>
       </div>
       <MachineBand seePricing={false} />
     </section>
@@ -263,3 +264,31 @@ const jsonLd = {
 
   <Footer />
 </Layout>
+
+<style is:global>
+  /* Page-scoped: the "Machine and software" card (OfferCard.jsx) is rendered only on /pricing/.
+     machine-m.css caps it at 520px, which leaves the rest of the row empty on wider screens.
+     From 640px it fills the row as a two-column split: details on the left, price and Buy now on the right.
+     Below 640px nothing changes: the card stays stacked. The five existing child classes are placed
+     with grid areas, so the markup and the shared stylesheet stay untouched. */
+  @media (min-width: 640px) {
+    .zp .zm-offer-sec .zm-ocard {
+      max-width: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "kicker price"
+        "title  price"
+        "desc   buy";
+      column-gap: clamp(24px, 5vw, 64px);
+      row-gap: 10px;
+      align-items: start;
+      padding: 24px 28px;
+    }
+    .zp .zm-offer-sec .zm-ocard-k { grid-area: kicker; }
+    .zp .zm-offer-sec .zm-ocard-t { grid-area: title; }
+    .zp .zm-offer-sec .zm-ocard-p { grid-area: price; justify-self: end; }
+    .zp .zm-offer-sec .zm-ocard-d { grid-area: desc; max-width: 46em; }
+    .zp .zm-offer-sec .zm-ocard-b { grid-area: buy; justify-self: end; margin-top: 0; }
+  }
+</style>
