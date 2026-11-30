@@ -12,25 +12,25 @@ import '../styles/machine-m.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 
-const title = 'Restaurant POS Pricing in India | Zipla POS';
-const description = 'See Zipla POS pricing for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas: ₹4,999/year or ₹11,999 for 3 years prepaid, with a 14-day free trial.';
+const title = 'Restaurant POS Pricing in India | Zipla Billing Machine';
+const description = 'Zipla Billing Machine costs ₹4,999 with a 58mm Bluetooth printer and 12 months of billing software. Software-only plans: ₹4,999/year or ₹11,999 for 3 years, with a 14-day free trial.';
 const canonical = 'https://zipla.in/pricing/';
 
 const faqs = [
   {
-    question: 'How much does Zipla POS cost?',
-    answer: 'The Zipla POS Complete plan costs ₹4,999 per year or ₹11,999 for a 3-year prepaid term.',
+    question: 'How much does Zipla Billing Machine cost?',
+    answer: 'The Zipla Billing Machine, a 58mm Bluetooth printer with 12 months of billing software, costs ₹4,999. Software-only plans, including renewal after the first 12 months, are ₹4,999 per year or ₹11,999 for a 3-year prepaid term.',
   },
   {
     question: 'Is there a free trial?',
-    answer: 'Yes. Zipla POS offers a 14-day free trial with no credit card required to start.',
+    answer: 'Yes. Zipla Billing Machine offers a 14-day free trial with no credit card required to start.',
   },
   {
     question: 'What is included in the Complete plan?',
     answer: 'The Complete plan includes counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
   },
   {
-    question: 'Can I test Zipla POS with my own menu?',
+    question: 'Can I test Zipla Billing Machine with my own menu?',
     answer: 'Yes. Use the trial to add a small version of your own menu, create a bill, mark a payment mode and test the kitchen or QR workflow when it is relevant to your outlet.',
   },
   {
@@ -51,7 +51,7 @@ const jsonLd = {
       isPartOf: { '@id': 'https://zipla.in/#website' },
       about: { '@id': 'https://zipla.in/#software' },
       inLanguage: 'en-IN',
-      dateModified: '2026-09-22',
+      dateModified: '2026-11-30',
       breadcrumb: { '@id': `${canonical}#breadcrumb` },
     },
     {
@@ -85,21 +85,48 @@ const jsonLd = {
 
     <section class="zb-wrap zb-hero zb-hero--solo" aria-labelledby="pricing-page-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla POS pricing for India</span>
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine pricing for India</span>
         <h1 id="pricing-page-title" class="zb-h1">Restaurant POS <span class="zb-hl">Pricing</span> in India</h1>
-        <p class="zb-lede"><strong>Key takeaway:</strong> The Zipla POS Complete plan costs ₹4,999 per year or ₹11,999 for 3 years prepaid, with a 14-day free trial and no credit card required.</p>
+        <p class="zb-lede"><strong>Key takeaway:</strong> The Zipla Billing Machine costs ₹4,999 with a 58mm Bluetooth printer and 12 months of billing software. The software-only Complete plan costs ₹4,999 per year or ₹11,999 for 3 years prepaid, with a 14-day free trial and no credit card required.</p>
         <p class="zb-lede"><strong>In plain language:</strong> Restaurant POS and billing software helps a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
         <div class="zb-btnrow">
-          <a class="zb-btn zb-btn-gold zb-btn-lg" href="https://app.zipla.in/register">Start 14-Day Free Trial</a>
-          <a class="zb-btn zb-btn-ghost zb-btn-lg" href="/#demo">Book Free WhatsApp Demo</a>
+          <a class="zb-btn zb-btn-gold zb-btn-lg" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg" href="/#demo">Talk to us on WhatsApp</a>
         </div>
-        <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime="2026-09-22">22 September 2026</time>. Plan details on this page reflect the current Zipla POS landing copy.</p>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime="2026-11-30">30 November 2026</time>. Plan details on this page reflect the current Zipla Billing Machine landing copy.</p>
       </div>
       <MachineBand seePricing={false} />
     </section>
 
     <OfferStrip />
     <OfferCard />
+
+    <section id="three-year-cost" class="zb-sec" aria-labelledby="three-year-cost-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Total cost</span>
+          <h2 id="three-year-cost-title" class="zb-h2">What does the Zipla Billing Machine cost over 3 years?</h2>
+          <p class="zb-sec-p" id="three-year-cost-answer">Over three years the Zipla Billing Machine costs ₹14,997: ₹4,999 in year 1 for the 58mm Bluetooth printer with 12 months of billing software, then ₹4,999 for each renewal in years 2 and 3. A ₹11,999 three-year renewal plan is also available. Delivery and setup cost ₹0. There are no hidden charges.</p>
+        </header>
+        <div class="zb-table-wrap" style="overflow-x: auto;">
+          <table class="zb-wf zb-wf--2">
+            <caption class="zi-caption">Zipla Billing Machine cost breakdown</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Year 1 (hardware + 12 months software)</th><td>₹4,999</td></tr>
+              <tr><th scope="row">Year 2+ renewal</th><td>₹4,999/year (or ₹11,999 for 3 years)</td></tr>
+              <tr><th scope="row">Delivery charges</th><td>₹0. Free delivery, no extra charge at delivery.</td></tr>
+              <tr><th scope="row">On-site setup / hidden fees</th><td>₹0. No hidden charges.</td></tr>
+              <tr><th scope="row">Printer warranty</th><td>1-year printer warranty</td></tr>
+              <tr><th scope="row">Paper rolls (consumables)</th><td>Standard 58mm thermal paper rolls, available at local stationery shops and online. Zero ink or cartridge cost.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="zb-sec-p">Read the full <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a>, the <a href="/shipping-policy/">Shipping Policy</a> and the <a href="/refund-policy/">Refund Policy</a>.</p>
+      </div>
+    </section>
 
     <section id="complete-plan" class="zb-sec zb-band" aria-labelledby="complete-plan-title">
       <div class="zb-wrap zb-cols">
@@ -117,9 +144,9 @@ const jsonLd = {
           </ul>
         </div>
 
-        <div class="zi-pcard" aria-label="Zipla POS Complete plan price">
+        <div class="zi-pcard" aria-label="Software-only Complete plan price">
           <div class="zi-pslip">
-            <span class="zi-ptitle">Complete plan</span>
+            <span class="zi-ptitle">Complete plan (software only)</span>
             <div class="zi-prule" aria-hidden="true"></div>
             <div class="zi-pbig"><span class="zi-pnum">₹4,999</span> <small class="zi-punit">/ year</small></div>
             <div class="zi-prule" aria-hidden="true"></div>
@@ -127,7 +154,7 @@ const jsonLd = {
             <div class="zi-prule" aria-hidden="true"></div>
             <p class="zi-pnote">14-day free trial · No credit card required</p>
             <div class="zi-pcta">
-              <a class="zb-btn zb-btn-gold zi-btn-md" href="https://app.zipla.in/register">Start the free trial</a>
+              <a class="zb-btn zb-btn-gold zi-btn-md" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
               <a class="zb-btn zb-btn-ghost zi-btn-md" href="/#demo">Talk through your workflow on WhatsApp →</a>
             </div>
           </div>
@@ -140,12 +167,12 @@ const jsonLd = {
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Current terms</span>
-          <h2 id="pricing-terms-title" class="zb-h2">What does Zipla POS pricing include?</h2>
+          <h2 id="pricing-terms-title" class="zb-h2">What does Zipla Billing Machine pricing include?</h2>
           <p class="zb-sec-p">Use this at-a-glance summary when comparing billing software for an Indian food business. Confirm the workflow during the trial before making a purchase decision.</p>
         </header>
         <div class="zb-table-wrap">
           <table class="zb-wf zb-wf--3 zi-wf-text">
-            <caption class="zi-caption">Current Zipla POS pricing and onboarding terms</caption>
+            <caption class="zi-caption">Current Zipla Billing Machine software plan terms</caption>
             <thead>
               <tr><th scope="col">Item</th><th scope="col">Current term</th><th scope="col">How to evaluate it</th></tr>
             </thead>
@@ -153,7 +180,6 @@ const jsonLd = {
               <tr><th scope="row">Complete plan</th><td>₹4,999 per year</td><td>Review counter billing, configured GST invoices and payment tracking.</td></tr>
               <tr><th scope="row">3-year prepaid</th><td>₹11,999</td><td>Choose this term only after testing the workflow with your own menu.</td></tr>
               <tr><th scope="row">Free trial</th><td>14 days; no credit card</td><td>Create a real sample bill and test the relevant QR or kitchen workflow.</td></tr>
-              <tr><th scope="row">Optional on-site onboarding</th><td>₹1,999 separately</td><td>Confirm the current scope before purchase; it is separate from the software plan.</td></tr>
             </tbody>
           </table>
         </div>
@@ -180,7 +206,7 @@ const jsonLd = {
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Built for Indian food businesses</span>
-          <h2 id="pricing-audience-title" class="zb-h2">Which outlets can evaluate Zipla POS?</h2>
+          <h2 id="pricing-audience-title" class="zb-h2">Which outlets can evaluate Zipla Billing Machine?</h2>
           <p class="zb-sec-p">This page is for Indian restaurant owners and managers comparing billing software for counter service, table QR ordering, kitchen handoff, weight-based items or owner day-close review. Start with the page that matches your service model, then compare the same Complete plan and trial terms.</p>
         </header>
         <div class="zi-rows">
@@ -208,9 +234,9 @@ const jsonLd = {
         </div>
         <figure class="zi-fig">
           <div class="zi-panel">
-            <div class="zi-pf"><img src="/images/screen-dashboard.webp" alt="Zipla POS dashboard interface showing billing, inventory, kitchen display and customer menu entry points" width="720" height="1465" loading="lazy" decoding="async" /></div>
+            <div class="zi-pf"><img src="/images/screen-dashboard.webp" alt="Zipla Billing Machine dashboard interface showing billing, inventory, kitchen display and customer menu entry points" width="720" height="1465" loading="lazy" decoding="async" /></div>
           </div>
-          <figcaption>Zipla POS product interface preview. Test the current workflow with your own menu.</figcaption>
+          <figcaption>Zipla Billing Machine product interface preview. Test the current workflow with your own menu.</figcaption>
         </figure>
       </div>
     </section>
@@ -220,7 +246,7 @@ const jsonLd = {
         <header class="zb-faq-l">
           <span class="zb-kicker">Pricing questions</span>
           <h2 id="pricing-faq-title" class="zb-h2">Before you start</h2>
-          <p class="zi-faq-intro">Read the short answers below, or see the full <a href="/faq/">Zipla POS FAQ</a> for product and support details.</p>
+          <p class="zi-faq-intro">Read the short answers below, or see the full <a href="/faq/">Zipla Billing Machine FAQ</a> for product and support details.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
@@ -228,8 +254,8 @@ const jsonLd = {
 
     <section class="ink zb-ink">
       <div class="zb-wrap zb-sec zb-demo">
-        <div class="zb-demo-l"><h2 class="zb-demo-h">Test the workflow before you decide.</h2><p class="zb-demo-p">Start with a small version of your own menu, or book a WhatsApp demo around the service flow your team actually uses.</p></div>
-        <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Book Free WhatsApp Demo</a></div>
+        <div class="zb-demo-l"><h2 class="zb-demo-h">Test the workflow before you decide.</h2><p class="zb-demo-p">Start with a small version of your own menu, or talk to us on WhatsApp about the service flow your team actually uses.</p></div>
+        <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Talk to us on WhatsApp</a></div>
       </div>
     </section>
   </main>

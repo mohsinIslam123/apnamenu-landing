@@ -49,7 +49,7 @@ export default function DemoForm() {
     var phone = normalizeIndianPhone(form.phone)
     var city = form.city.trim()
     var msg = [
-      'Hi, I want a free demo of Zipla POS.',
+      'Hi, I want to know more about Zipla Billing Machine',
       '',
       'Name: ' + name,
       'Phone: ' + phone,
@@ -80,9 +80,9 @@ export default function DemoForm() {
     <section className="zh-ink" id="demo" aria-labelledby="demo-title">
       <div className="zh-wrap zh-sec zh-demo-in">
         <div className="zh-demo-l">
-          <span className="zh-kicker">Free Demo</span>
-          <h2 id="demo-title" className="zh-demo-h">Can I see Zipla POS before I start?</h2>
-          <p className="zh-demo-p">Yes. Share your details and we’ll walk you through the relevant Zipla POS workflow on WhatsApp.</p>
+          <span className="zh-kicker">WhatsApp</span>
+          <h2 id="demo-title" className="zh-demo-h">Have a question about Zipla Billing Machine?</h2>
+          <p className="zh-demo-p">Share your details and we’ll answer your questions about Zipla Billing Machine on WhatsApp.</p>
         </div>
         <form className="zh-demo-r zh-dform" onSubmit={handleSubmit} noValidate>
           <div className="zh-dform-row">
@@ -110,9 +110,9 @@ export default function DemoForm() {
             <input id="df-city" type="text" placeholder="Noida" value={form.city} onChange={set('city')} autoComplete="address-level2" maxLength={60} />
           </div>
           <button type="submit" className="zh-btn zh-btn-gold zh-btn-lg zh-btn-wide">
-            Get Free Demo on WhatsApp
+            Talk to us on WhatsApp
           </button>
-          <p className="zh-dform-small">Submitting places your name, phone number, business type and city (optional) into a WhatsApp message to Zipla's demo number. WhatsApp opens the message, and you choose whether to send it. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+          <p className="zh-dform-small">Submitting places your name, phone number, business type and city (optional) into a WhatsApp message to Zipla's WhatsApp number. WhatsApp opens the message, and you choose whether to send it. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
           <p className="zh-dform-ok">✓ No credit card required</p>
         </form>
       </div>

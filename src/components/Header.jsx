@@ -30,7 +30,7 @@ export default function Header() {
           <a className="zp-logo" href="/">
             <img
               src="/zipla-logo.webp"
-              alt="Zipla POS"
+              alt="Zipla Billing Machine"
               width="112"
               height="32"
               loading="eager"
@@ -45,7 +45,7 @@ export default function Header() {
             <a className="zp-nav-a" href="/#features" onClick={closeMenu}>Features</a>
             <a className="zp-nav-a" href="/pricing/" onClick={closeMenu}>Pricing</a>
             <a className="zp-nav-a" href="/faq/" onClick={closeMenu}>FAQ</a>
-            <a className="zp-nav-a zp-nav-demo" href="/#demo" onClick={closeMenu}>Get a Free WhatsApp Demo</a>
+            <a className="zp-nav-a zp-nav-demo" href="/#demo" onClick={closeMenu}>Talk to us on WhatsApp</a>
           </nav>
           <div className="zp-hdr-act">
             <button
@@ -63,7 +63,7 @@ export default function Header() {
                 <path d="M4 17h16" />
               </svg>
             </button>
-            <a className="zp-btn zp-btn-gold zp-hdr-cta" href="/#demo">Get a Free WhatsApp Demo</a>
+            <a className="zp-btn zp-btn-gold zp-hdr-cta" href="/#demo">Talk to us on WhatsApp</a>
           </div>
         </div>
       </header>

@@ -23,7 +23,7 @@ export default function BuyerAnswer() {
       <span className="zh-kicker">Quick answer</span>
       <h2 id="buyer-answer-title" className="zh-h2">Choose billing software around your service workflow</h2>
       <p className="zh-lead-p">Restaurant billing software is a system that helps a food business create bills, apply configured GST, record payments and connect relevant ordering or kitchen steps.</p>
-      <div className="zh-cb" aria-label="Who Zipla POS is for and what to test">
+      <div className="zh-cb" aria-label="Who Zipla Billing Machine is for and what to test">
         <div>
           <h3 className="zh-cb-h">Who this is for</h3>
           <p className="zh-cb-p">Indian restaurant, cafe, QSR, bakery, sweet-shop and dhaba owners choosing or replacing a billing system.</p>
@@ -39,7 +39,7 @@ export default function BuyerAnswer() {
         <thead>
           <tr>
             <th scope="col">Operational need</th>
-            <th scope="col">Relevant Zipla POS workflow</th>
+            <th scope="col">Relevant Zipla Billing Machine workflow</th>
           </tr>
         </thead>
         <tbody>

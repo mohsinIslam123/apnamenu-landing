@@ -13,11 +13,11 @@ interface Props {
 }
 
 const {
-  title = 'Complete Restaurant Billing Software for India | Zipla POS',
+  title = 'Complete Restaurant Billing Software for India | Zipla Billing Machine',
   description = 'Complete restaurant billing and ordering software for growing restaurants, cafes, bakeries, QSRs and dhabas.',
   canonical = 'https://zipla.in/',
   ogImage = 'https://zipla.in/og-image.jpg',
-  ogImageAlt = 'Zipla POS logo on a dark background',
+  ogImageAlt = 'Zipla Billing Machine logo on a dark background',
   robots,
   jsonLd,
   zp = false,
@@ -27,29 +27,30 @@ const globalGraph = [
   {
     "@type": "WebSite",
     "@id": "https://zipla.in/#website",
-    "name": "Zipla POS",
+    "name": "Zipla Billing Machine",
     "url": "https://zipla.in/",
     "publisher": { "@id": "https://zipla.in/#organization" }
   },
   {
     "@type": "Organization",
     "@id": "https://zipla.in/#organization",
-    "name": "Zipla POS",
+    "name": "ZIPLA",
+    "alternateName": "Zipla Billing Machine",
     "url": "https://zipla.in/",
     "areaServed": { "@type": "Country", "name": "India" },
     "logo": { "@type": "ImageObject", "url": "https://zipla.in/zipla-logo.webp" },
-    "email": "support@zipla.in",
+    "email": "kabir@zipla.in",
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "customer support",
-      "email": "support@zipla.in",
+      "email": "kabir@zipla.in",
       "telephone": "+91 7817851009"
     }
   },
   {
     "@type": "SoftwareApplication",
     "@id": "https://zipla.in/#software",
-    "name": "Zipla POS",
+    "name": "Zipla Billing Machine billing software",
     "url": "https://zipla.in/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Web Browser",
@@ -71,9 +72,42 @@ const globalGraph = [
     ],
     "author": { "@id": "https://zipla.in/#organization" },
     "offers": [
-      { "@type": "Offer", "price": "4999", "priceCurrency": "INR", "name": "Complete plan", "description": "Annual subscription" },
-      { "@type": "Offer", "price": "11999", "priceCurrency": "INR", "name": "Complete plan — 3-year prepaid term", "description": "Three-year prepaid subscription term" }
+      { "@type": "Offer", "url": "https://zipla.in/pricing/", "price": "4999", "priceCurrency": "INR", "name": "Software-only Complete plan — 1 year", "description": "Billing software only, without the printer. ₹4,999 per year; also the renewal price after the 12 months included with the Zipla Billing Machine bundle." },
+      { "@type": "Offer", "url": "https://zipla.in/pricing/", "price": "11999", "priceCurrency": "INR", "name": "Software-only Complete plan — 3 years prepaid", "description": "Billing software only, without the printer. ₹11,999 for a 3-year prepaid term." }
     ]
+  },
+  {
+    "@type": "Product",
+    "@id": "https://zipla.in/#product",
+    "name": "Zipla Billing Machine",
+    "url": "https://zipla.in/zipla-billing-machine/",
+    "image": "https://zipla.in/images/hero-printer-billing-machine.webp",
+    "description": "Zipla Billing Machine: a 58mm portable Bluetooth thermal printer with 12 months of billing software for ₹4,999. 6 to 8 hours of battery backup, a charging cable/charger and 2 sample thermal paper rolls are included, with a 1-year printer warranty.",
+    "category": "Bluetooth thermal printer with billing software",
+    "brand": { "@type": "Brand", "name": "ZIPLA" },
+    "manufacturer": { "@id": "https://zipla.in/#organization" },
+    "additionalProperty": [
+      { "@type": "PropertyValue", "name": "Printer type", "value": "58mm portable Bluetooth thermal printer (no ink or cartridge required)" },
+      { "@type": "PropertyValue", "name": "Battery backup", "value": "6 to 8 hours" },
+      { "@type": "PropertyValue", "name": "Included in the box", "value": "58mm Bluetooth thermal printer, charging cable/charger, 2 sample thermal paper rolls" },
+      { "@type": "PropertyValue", "name": "Billing software included", "value": "12 months" },
+      { "@type": "PropertyValue", "name": "Warranty", "value": "1-year printer warranty" }
+    ],
+    "offers": {
+      "@type": "Offer",
+      "url": "https://zipla.in/zipla-billing-machine/",
+      "name": "Zipla Billing Machine — printer + 12 months billing software",
+      "price": "4999",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      "seller": { "@id": "https://zipla.in/#organization" },
+      "shippingDetails": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "INR" },
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IN" }
+      }
+    }
   }
 ];
 
@@ -111,7 +145,7 @@ const GA_ID = 'G-48WXKXR3F1';
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={canonical} />
-      <meta property="og:site_name" content="Zipla POS" />
+      <meta property="og:site_name" content="Zipla Billing Machine" />
       <meta property="og:locale" content="en_IN" />
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:alt" content={ogImageAlt} />
@@ -132,7 +166,7 @@ const GA_ID = 'G-48WXKXR3F1';
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
 
 
   <!-- Self-hosted fonts prevent external font swaps after first paint. -->

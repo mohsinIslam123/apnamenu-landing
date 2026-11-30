@@ -71,7 +71,7 @@ export default function QuickAnswer() {
           <div>
             <span className="zh-kicker">FEATURES</span>
             <h2 id="features-title" className="zh-h2">
-              What does each Zipla POS workflow help you run?
+              What does each Zipla Billing Machine workflow help you run?
             </h2>
             <p className="zh-feat-p">
               Choose the workflow that matches your outlet: counter checkout, table service, customer home ordering, kitchen handoff, or weight- and piece-based billing.
@@ -83,7 +83,7 @@ export default function QuickAnswer() {
             <ul className="zh-chk">
               <li><span><strong>Offline billing:</strong> After the menu loads, bills can be created without internet; UPI and online payments need a connection</span></li>
               <li><span><strong>Supported setup:</strong> Use an Android phone, tablet, or Windows PC with compatible 58mm or 80mm Bluetooth thermal printing</span></li>
-              <li><span><strong>Mobile POS:</strong> Use Zipla POS on supported mobile devices with staff roles</span></li>
+              <li><span><strong>Mobile POS:</strong> Use Zipla Billing Machine on supported mobile devices with staff roles</span></li>
               <li><span><strong>Barcode inventory:</strong> Scan packaged products to add them to inventory</span></li>
               <li><span><strong>Automatic GST:</strong> The configured GST rate is applied when the bill is generated</span></li>
               <li><span><strong>Online payments:</strong> Connect your own Razorpay account; internet is required</span></li>
@@ -103,7 +103,7 @@ export default function QuickAnswer() {
               <thead>
                 <tr>
                   <th scope="col">Operational Need</th>
-                  <th scope="col">Relevant Zipla POS Workflow</th>
+                  <th scope="col">Relevant Zipla Billing Machine Workflow</th>
                 </tr>
               </thead>
               <tbody>

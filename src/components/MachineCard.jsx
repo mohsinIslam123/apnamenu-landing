@@ -25,7 +25,7 @@ export default function MachineCard() {
           </div>
         </div>
         <div className="zm-card-t">
-          <p className="zm-card-d"><strong>Zipla Billing Machine</strong> with 12 months of Zipla POS: <span className="zm-card-p">₹4,999</span></p>
+          <p className="zm-card-d"><strong>Zipla Billing Machine</strong> with 12 months of billing software: <span className="zm-card-p">₹4,999</span></p>
           <div className="zm-buy-a">
             <a className="btn btn-gold zm-buy-b" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
             <a className="zm-card-a" href="/pricing/">See pricing</a>

@@ -45,7 +45,7 @@ export default function Hero({ takeaway }) {
         <p className="zh-eyebrow zh-eyebrow--sub">For Indian food businesses</p>
         <h1 id="hero-title" className="zh-h1">Restaurant <span className="zh-hl">Billing Software</span> for India</h1>
         <p className="zh-sub">Billing, GST invoices, QR ordering and KDS for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas.</p>
-        <p className="zh-sub2">Zipla Billing Machine is a 58mm Bluetooth printer. It comes with 12 months of Zipla POS for ₹4,999. Zipla POS is simple, fast billing software made for your phone.</p>
+        <p className="zh-sub2">Zipla Billing Machine is a 58mm Bluetooth thermal printer with 12 months of billing software for ₹4,999. The software is simple, fast billing made for your phone.</p>
       </div>
 
       <div className="zh-hero-more">
@@ -88,7 +88,7 @@ export default function Hero({ takeaway }) {
           <div className="zh-phoneh">
             <img
               src="/images/screen-dashboard.webp"
-              alt="Zipla POS dashboard on a phone with Revenue Analytics, Terminal POS Billing, Live Kitchen Display and Customer Menu"
+              alt="Zipla Billing Machine dashboard on a phone with Revenue Analytics, Terminal POS Billing, Live Kitchen Display and Customer Menu"
               width="720"
               height="1465"
               loading="eager"
@@ -101,7 +101,7 @@ export default function Hero({ takeaway }) {
       <div className="zh-buy" id="buy">
         <div className="zh-offer">
           <div className="zh-pp-head">
-            <p className="zh-pills-l">Zipla Billing Machine with 12 months of Zipla POS</p>
+            <p className="zh-pills-l">Zipla Billing Machine with 12 months of billing software</p>
             <a className="zh-lnk zh-pp-link" href="/pricing/">See pricing</a>
           </div>
           <div className="zh-rc">
@@ -109,10 +109,10 @@ export default function Hero({ takeaway }) {
               <div className="zh-slip-t">Zipla Billing Machine</div>
               <div className="zh-rule" />
               <div className="zh-slip-r"><span>1 × 58mm Bluetooth printer</span><span className="zh-lead" aria-hidden="true" /><span className="zh-slip-tag">included</span></div>
-              <div className="zh-slip-r"><span>1 × Zipla POS, 12 months</span></div>
+              <div className="zh-slip-r"><span>1 × Billing software, 12 months</span></div>
               <div className="zh-rule" />
               <div className="zh-slip-tot"><span className="zh-slip-tl">Total</span><span className="zh-slip-n">₹4,999</span></div>
-              <p className="zh-slip-note">To continue after 1 year, Zipla POS is ₹4,999 a year.</p>
+              <p className="zh-slip-note">To continue after 1 year, the billing software is ₹4,999 a year. <a className="zh-lnk" href="/zipla-billing-machine/">Specifications and comparison</a></p>
             </div>
             <div className="zh-zig" aria-hidden="true" />
           </div>
@@ -120,19 +120,15 @@ export default function Hero({ takeaway }) {
             <a className="btn btn-gold zh-btn zh-btn-gold zh-btn-lg" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
             <a className="zh-btn zh-btn-ghost zh-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><ChatIcon /> Ask on WhatsApp</a>
           </div>
-          <p className="zh-trial">
-            <a className="zh-lnk" href="https://app.zipla.in/register">Start 14-Day Free Trial</a>
-            <span className="zh-tick"><span aria-hidden="true">✓</span> No credit card required</span>
-          </p>
         </div>
         <div className="zh-other">
           <p className="zh-other-l">Other plans</p>
           <details className="zh-faq">
-            <summary>Complete plan, 1 year<Plus /></summary>
+            <summary>Software only: Complete plan, 1 year<Plus /></summary>
             <div className="zh-faq-a">₹4,999/year.</div>
           </details>
           <details className="zh-faq">
-            <summary>Complete plan, 3 years prepaid<Plus /></summary>
+            <summary>Software only: Complete plan, 3 years prepaid<Plus /></summary>
             <div className="zh-faq-a">₹11,999 for 3 years prepaid.</div>
           </details>
         </div>
@@ -149,13 +145,13 @@ export default function Hero({ takeaway }) {
         <figure className="zh-proof-fig" aria-labelledby="hero-product-caption">
           <div className="zh-device zh-device--phone">
             <div className="zh-device-bar">
-              <span className="zh-device-brand"><span aria-hidden="true" />Zipla POS</span>
+              <span className="zh-device-brand"><span aria-hidden="true" />Zipla Billing Machine</span>
               <span>Built around your service workflow</span>
             </div>
             <div className="zh-pf">
               <img
                 src="/images/screen-new-order.webp"
-                alt="Zipla POS New Order screen with menu categories, search, Veg and Non-Veg filters and Add buttons"
+                alt="Zipla Billing Machine New Order screen with menu categories, search, Veg and Non-Veg filters and Add buttons"
                 width="585"
                 height="1188"
                 loading="lazy"
@@ -173,7 +169,7 @@ export default function Hero({ takeaway }) {
               <span><strong>Kitchen handoff</strong><small>KDS for active order queues</small></span>
             </div>
           </div>
-          <figcaption id="hero-product-caption" className="zh-proof-cap">Actual Zipla POS order billing and counter interface.</figcaption>
+          <figcaption id="hero-product-caption" className="zh-proof-cap">Actual Zipla Billing Machine order billing and counter interface.</figcaption>
         </figure>
       </div>
     </section>

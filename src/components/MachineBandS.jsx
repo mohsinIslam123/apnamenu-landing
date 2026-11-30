@@ -26,7 +26,7 @@ export default function MachineBandS() {
           </div>
         </div>
         <div className="zm-band-t">
-          <p className="zm-band-d"><strong>Zipla Billing Machine</strong> with 12 months of Zipla POS: <span className="zm-band-p">₹4,999</span></p>
+          <p className="zm-band-d"><strong>Zipla Billing Machine</strong> with 12 months of billing software: <span className="zm-band-p">₹4,999</span></p>
         </div>
         <div className="zm-band-act">
           <a className="btn btn-gold zm-buy-b" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
