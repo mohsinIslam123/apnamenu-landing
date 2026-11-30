@@ -75,7 +75,7 @@ const jsonLd = {
 };
 ---
 
-<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} includeProductSchema includeSoftwareSchema>
   <Header client:load />
 
   <main class="zb-page">
@@ -106,7 +106,7 @@ const jsonLd = {
         <header class="zb-head">
           <span class="zb-kicker">Total cost</span>
           <h2 id="three-year-cost-title" class="zb-h2">What does the Zipla Billing Machine cost over 3 years?</h2>
-          <p class="zb-sec-p" id="three-year-cost-answer">Over three years the Zipla Billing Machine costs ₹14,997: ₹4,999 in year 1 for the 58mm Bluetooth printer with 12 months of billing software, then ₹4,999 for each renewal in years 2 and 3. A ₹11,999 three-year renewal plan is also available. Delivery and setup cost ₹0. There are no hidden charges.</p>
+          <p class="zb-sec-p" id="three-year-cost-answer">The Zipla Billing Machine costs ₹14,997 over 3 years: ₹4,999 in year 1 (printer plus 12 months of billing software) and ₹4,999 for each annual renewal in years 2 and 3. A ₹11,999 three-year renewal bought in year 2 covers years 2 to 4, for ₹16,998 over four years. Delivery and setup cost ₹0; no hidden charges.</p>
         </header>
         <div class="zb-table-wrap" style="overflow-x: auto;">
           <table class="zb-wf zb-wf--2">
@@ -116,10 +116,11 @@ const jsonLd = {
             </thead>
             <tbody>
               <tr><th scope="row">Year 1 (hardware + 12 months software)</th><td>₹4,999</td></tr>
-              <tr><th scope="row">Year 2+ renewal</th><td>₹4,999/year (or ₹11,999 for 3 years)</td></tr>
+              <tr><th scope="row">Years 2 and 3 on annual renewal</th><td>₹4,999/year, so ₹9,998 for both years. 3-year total: ₹14,997.</td></tr>
+              <tr><th scope="row">Optional 3-year software renewal in Year 2</th><td>₹11,999 prepaid, covering Years 2 to 4. 4-year total: ₹16,998 (₹4,999 + ₹11,999).</td></tr>
               <tr><th scope="row">Delivery charges</th><td>₹0. Free delivery, no extra charge at delivery.</td></tr>
               <tr><th scope="row">On-site setup / hidden fees</th><td>₹0. No hidden charges.</td></tr>
-              <tr><th scope="row">Printer warranty</th><td>1-year printer warranty</td></tr>
+              <tr><th scope="row">Printer warranty</th><td>1-year manufacturing warranty on the printer motherboard, with repair support. Physical damage, water damage and burn damage are not covered. See the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
               <tr><th scope="row">Paper rolls (consumables)</th><td>Standard 58mm thermal paper rolls, available at local stationery shops and online. Zero ink or cartridge cost.</td></tr>
             </tbody>
           </table>

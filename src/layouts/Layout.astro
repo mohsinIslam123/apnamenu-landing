@@ -10,6 +10,10 @@ interface Props {
   robots?: string;
   jsonLd?: object;
   zp?: boolean;
+  /** Render the Product schema (₹4,999 hardware bundle). Only for pages that visibly show that offer. */
+  includeProductSchema?: boolean;
+  /** Render the SoftwareApplication schema (₹4,999/year and ₹11,999/3-year plans). Only for pages that visibly price those plans. */
+  includeSoftwareSchema?: boolean;
 }
 
 const {
@@ -21,9 +25,11 @@ const {
   robots,
   jsonLd,
   zp = false,
+  includeProductSchema = false,
+  includeSoftwareSchema = false,
 } = Astro.props;
 
-const globalGraph = [
+const allGlobalNodes = [
   {
     "@type": "WebSite",
     "@id": "https://zipla.in/#website",
@@ -82,7 +88,7 @@ const globalGraph = [
     "name": "Zipla Billing Machine",
     "url": "https://zipla.in/zipla-billing-machine/",
     "image": "https://zipla.in/images/hero-printer-billing-machine.webp",
-    "description": "Zipla Billing Machine: a 58mm portable Bluetooth thermal printer with 12 months of billing software for ₹4,999. 6 to 8 hours of battery backup, a charging cable/charger and 2 sample thermal paper rolls are included, with a 1-year printer warranty.",
+    "description": "Zipla Billing Machine: a 58mm portable Bluetooth thermal printer with 12 months of billing software for ₹4,999. 6 to 8 hours of battery backup, a charging cable/charger and 2 sample thermal paper rolls are included, with a 1-year manufacturing warranty on the printer motherboard (physical, water and burn damage are not covered).",
     "category": "Bluetooth thermal printer with billing software",
     "brand": { "@type": "Brand", "name": "ZIPLA" },
     "manufacturer": { "@id": "https://zipla.in/#organization" },
@@ -91,7 +97,7 @@ const globalGraph = [
       { "@type": "PropertyValue", "name": "Battery backup", "value": "6 to 8 hours" },
       { "@type": "PropertyValue", "name": "Included in the box", "value": "58mm Bluetooth thermal printer, charging cable/charger, 2 sample thermal paper rolls" },
       { "@type": "PropertyValue", "name": "Billing software included", "value": "12 months" },
-      { "@type": "PropertyValue", "name": "Warranty", "value": "1-year printer warranty" }
+      { "@type": "PropertyValue", "name": "Warranty", "value": "1-year manufacturing warranty on the printer motherboard, with repair support. Physical, water and burn damage are not covered." }
     ],
     "offers": {
       "@type": "Offer",
@@ -111,6 +117,35 @@ const globalGraph = [
   }
 ];
 
+// Commercial schemas are opt-in per page, so only pages that visibly show the price render them:
+// Product (the ₹4,999 hardware bundle) and SoftwareApplication (the ₹4,999/year and ₹11,999/3-year plans).
+// Organization and WebSite are always rendered. Each node lives once, in allGlobalNodes above.
+const optionalNodeIds: Record<string, boolean> = {
+  "https://zipla.in/#product": includeProductSchema,
+  "https://zipla.in/#software": includeSoftwareSchema,
+};
+const omittedNodeIds = Object.keys(optionalNodeIds).filter((id) => !optionalNodeIds[id]);
+const globalGraph = allGlobalNodes.filter((node) => optionalNodeIds[node["@id"]] !== false);
+
+// A page graph can point at an optional node this page does not render (for example WebPage.about -> #software).
+// Drop those references so the rendered @graph never contains a dangling @id.
+const isOmittedRef = (value: unknown): boolean => {
+  const ref = value as Record<string, unknown> | null;
+  return !!ref && typeof ref === "object" && !Array.isArray(ref)
+    && Object.keys(ref).length === 1 && omittedNodeIds.includes(ref["@id"] as string);
+};
+const dropOmittedRefs = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.filter((item) => !isOmittedRef(item)).map(dropOmittedRefs);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.entries(value)
+        .filter(([, child]) => !isOmittedRef(child))
+        .map(([key, child]) => [key, dropOmittedRefs(child)])
+    );
+  }
+  return value;
+};
+
 type JsonLdWithGraph = { "@graph"?: object[] };
 
 const pageJsonLd = jsonLd as JsonLdWithGraph | undefined;
@@ -122,7 +157,7 @@ const pageGraph = Array.isArray(pageJsonLd?.["@graph"])
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [...globalGraph, ...pageGraph]
+  "@graph": [...globalGraph, ...(dropOmittedRefs(pageGraph) as object[])]
 };
 
 // GA4 Measurement ID — zipla.in
