@@ -20,7 +20,7 @@ import '../styles/home.css';
 
 const CUSTOMER_VIDEOS = [];
 
-const PAGE_TITLE = 'Restaurant Billing Software for India | Zipla POS';
+const PAGE_TITLE = 'Restaurant Billing Software for India | Zipla Billing Machine';
 
 const PAGE_DESCRIPTION =
   'Restaurant billing software for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas with GST billing, QR ordering and KDS.';
@@ -72,15 +72,15 @@ const jsonLd = {
           name: 'Will my staff need training?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Book a demo to review the relevant workflow. Optional on-site onboarding is separate from the Complete plan; confirm the current scope before purchase.'
+            text: 'Message us on WhatsApp to review the relevant workflow. Guided online setup and online training are included.'
           }
         },
         {
           '@type': 'Question',
-          name: 'Can I use Zipla POS on a mobile device?',
+          name: 'Can I use Zipla Billing Machine on a mobile device?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. Zipla POS can be used on supported mobile devices, with staff roles for the team workflow.'
+            text: 'Yes. Zipla Billing Machine can be used on supported mobile devices, with staff roles for the team workflow.'
           }
         },
         {
@@ -93,15 +93,15 @@ const jsonLd = {
         },
         {
           '@type': 'Question',
-          name: 'Which Bluetooth thermal printers does Zipla POS support?',
+          name: 'Which Bluetooth thermal printers does Zipla Billing Machine support?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Zipla POS supports compatible 58mm and 80mm Bluetooth thermal printers for bill and KOT printing.'
+            text: 'Zipla Billing Machine supports compatible 58mm and 80mm Bluetooth thermal printers for bill and KOT printing.'
           }
         },
         {
           '@type': 'Question',
-          name: 'Does Zipla POS calculate GST automatically?',
+          name: 'Does Zipla Billing Machine calculate GST automatically?',
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Yes. The configured GST rate is applied when the bill is generated, and GST and non-GST invoices can be printed.'
@@ -109,7 +109,7 @@ const jsonLd = {
         },
         {
           '@type': 'Question',
-          name: 'Does Zipla POS support online payments?',
+          name: 'Does Zipla Billing Machine support online payments?',
           acceptedAnswer: {
             '@type': 'Answer',
             text: "Yes, when the restaurant connects its own Razorpay account. Online payments require an internet connection."
@@ -128,7 +128,7 @@ const jsonLd = {
           name: 'Can I continue billing if the internet connection drops?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'After the menu has loaded, Zipla POS can create bills without an internet connection. UPI and online payments require connectivity. Full offline sync is not included in this workflow.'
+            text: 'After the menu has loaded, Zipla Billing Machine can create bills without an internet connection. UPI and online payments require connectivity. Full offline sync is not included in this workflow.'
           }
         },
         {
@@ -136,7 +136,7 @@ const jsonLd = {
           name: 'How do I add my existing menu?',
           acceptedAnswer: {
             '@type': 'Answer',
-          text: 'Use the Zipla menu-management workflow to add and review your items. Book a demo if you want help confirming the current setup process.'
+          text: 'Use the Zipla menu-management workflow to add and review your items. Message us on WhatsApp if you want help confirming the current setup process.'
           }
         },
         {
@@ -159,10 +159,12 @@ const jsonLd = {
   description={PAGE_DESCRIPTION}
   canonical="https://zipla.in/"
   jsonLd={jsonLd}
+  includeProductSchema
+  includeSoftwareSchema
 >
   <Header client:load />
 
-  <main aria-label="Zipla POS restaurant billing software for Indian food businesses">
+  <main aria-label="Zipla Billing Machine restaurant billing software for Indian food businesses">
     <Hero takeaway={TOP_TAKEAWAY} />
     <TrustBar />
     <MachineStrip />

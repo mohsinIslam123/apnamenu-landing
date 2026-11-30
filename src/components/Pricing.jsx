@@ -78,19 +78,15 @@ export default function Pricing() {
           <span>Online payments require your own Razorpay account and internet.</span>
         </div>
 
-        <p className="zh-pay"><strong>Review the workflow in a demo before you start</strong></p>
-        <aside className="zh-pay-note" aria-label="Optional on-site onboarding">
-          <strong>Optional on-site onboarding</strong>
-          <span>₹1,999 separately from the software plan. Confirm the current scope before purchase.</span>
-        </aside>
+        <p className="zh-pay"><strong>Test the workflow on your own menu during the 14-day free trial</strong></p>
 
         <div className="zh-cta2">
           <a
             className="zh-btn zh-btn-gold zh-btn-lg"
             href="https://app.zipla.in/register"
-            aria-label="Start a 14-day free trial of the Zipla POS Complete plan"
+            aria-label="Start a 14-day free trial of the software-only Complete plan"
           >
-            Start 14-Day Free Trial
+            Start 14-Day Free Trial (No Credit Card Required)
           </a>
         </div>
       </div>
@@ -98,15 +94,15 @@ export default function Pricing() {
       <div className="zh-setup">
         <strong>Supported setup options</strong>
         <span>Use supported Android, tablet, and Windows PC setups with compatible thermal printers.</span>
-        <a href="#demo">Prefer a guided setup? Book a live demo &rarr;</a>
+        <a href="#demo">Prefer a guided setup? Ask on WhatsApp &rarr;</a>
       </div>
 
       <div className="zh-offers">
         <article className="zh-ocard">
           <p className="zh-ocard-k">Machine and software</p>
-          <p className="zh-ocard-t">Zipla Billing Machine with 12 months of Zipla POS</p>
+          <p className="zh-ocard-t">Zipla Billing Machine with 12 months of billing software</p>
           <p className="zh-ocard-p">₹4,999</p>
-          <p className="zh-ocard-d">One 58mm Bluetooth printer and 12 months of Zipla POS. To continue after 1 year, Zipla POS is ₹4,999 a year. Delivery in 3 to 4 working days after dispatch.</p>
+          <p className="zh-ocard-d">One 58mm Bluetooth printer and 12 months of billing software. To continue after 1 year, the billing software is ₹4,999 a year. Delivery in 3 to 4 working days after dispatch.</p>
           <a className="btn btn-gold zh-btn zh-btn-gold" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
         </article>
       </div>

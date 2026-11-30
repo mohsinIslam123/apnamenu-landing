@@ -25,7 +25,7 @@ export default function Testimonials({ videos = [] }) {
       <div className="section-head">
         <span className="eyebrow">Customer Stories</span>
         <h2>Real Restaurant Videos Coming Soon</h2>
-        <p>Using Zipla POS and want to share your experience? Send us a video on WhatsApp — we'll feature it here.</p>
+        <p>Using Zipla Billing Machine and want to share your experience? Send us a video on WhatsApp — we'll feature it here.</p>
       </div>
       {videos.length === 0 ? (
         <div className="testimonial-empty">
@@ -33,7 +33,7 @@ export default function Testimonials({ videos = [] }) {
             <span className="video-play-icon"><PlayIcon /></span>
             <p>Video slot empty</p>
           </div>
-          <a className="btn-ghost" href={waLink('Hi, I would like to share my Zipla POS experience video')} target="_blank" rel="noopener noreferrer">Share Your Video</a>
+          <a className="btn-ghost" href={waLink('Hi, I would like to share my Zipla Billing Machine experience video')} target="_blank" rel="noopener noreferrer">Share Your Video</a>
         </div>
       ) : (
         <div className="testimonial-grid">{videos.map(v => <VideoCard key={v.id} {...v} />)}</div>

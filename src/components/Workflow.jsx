@@ -6,26 +6,26 @@ const WORKFLOWS = [
     summary: 'Build the customer order, record the payment mode and create the GST invoice from the counter.',
     // The live laptop picture of this step (ss-new-order.webp) is replaced by the three phone screens below.
     // Its label and caption stay as the caption of the screens (Kabir's decision 2: no other visible text changes).
-    screensCaption: { label: 'Actual Zipla POS screen', text: 'Actual Zipla POS counter billing screen.' },
+    screensCaption: { label: 'Actual Zipla Billing Machine screen', text: 'Actual Zipla Billing Machine counter billing screen.' },
     screensLabel: 'Counter POS Billing screens',
     screens: [
       {
         src: '/images/screen-new-order.webp',
-        alt: 'Zipla POS New Order screen with menu categories, search, Veg and Non-Veg filters and Add buttons',
+        alt: 'Zipla Billing Machine New Order screen with menu categories, search, Veg and Non-Veg filters and Add buttons',
         width: 585,
         height: 1188,
         caption: 'New order',
       },
       {
         src: '/images/screen-payment.webp',
-        alt: 'Zipla POS Payment screen with order type, table or token, discount, coupon, loyalty points and Cash, UPI or Card payment',
+        alt: 'Zipla Billing Machine Payment screen with order type, table or token, discount, coupon, loyalty points and Cash, UPI or Card payment',
         width: 585,
         height: 1186,
         caption: 'Payment',
       },
       {
         src: '/images/screen-order-created.webp',
-        alt: 'Zipla POS Order Created screen with Print Receipt, 58mm or 80mm paper size and Bluetooth printer connected',
+        alt: 'Zipla Billing Machine Order Created screen with Print Receipt, 58mm or 80mm paper size and Bluetooth printer connected',
         width: 720,
         height: 1464,
         caption: 'Print bill',
@@ -72,10 +72,10 @@ const WORKFLOWS = [
     screenshots: [
       {
         src: '/screenshots/ss-kds.webp',
-        alt: 'Actual Zipla POS Kitchen Display System screen for active kitchen orders',
+        alt: 'Actual Zipla Billing Machine Kitchen Display System screen for active kitchen orders',
         width: 1232,
         height: 860,
-        caption: 'Actual Zipla POS Kitchen Display System screen.',
+        caption: 'Actual Zipla Billing Machine Kitchen Display System screen.',
       },
     ],
     steps: [
@@ -93,17 +93,17 @@ const WORKFLOWS = [
     screenshots: [
       {
         src: '/workflows/day-close-report-screen.webp',
-        alt: 'Actual Zipla POS day-close report showing orders, revenue, payments, voids and expected cash',
+        alt: 'Actual Zipla Billing Machine day-close report showing orders, revenue, payments, voids and expected cash',
         width: 994,
         height: 631,
-        caption: 'Actual Zipla POS day-close report.',
+        caption: 'Actual Zipla Billing Machine day-close report.',
       },
       {
         src: '/workflows/analytics-dashboard-screen.webp',
-        alt: 'Actual Zipla POS analytics dashboard with sales metrics and payment split',
+        alt: 'Actual Zipla Billing Machine analytics dashboard with sales metrics and payment split',
         width: 1100,
         height: 694,
-        caption: 'Actual Zipla POS analytics dashboard.',
+        caption: 'Actual Zipla Billing Machine analytics dashboard.',
       },
     ],
     steps: [
@@ -152,10 +152,10 @@ export default function Workflow() {
       <div className="zh-wfl-head">
         <span className="zh-kicker">HOW IT WORKS</span>
         <h2 id="workflow-title" className="zh-h2">
-          How does Zipla POS fit into a food-service workflow?
+          How does Zipla Billing Machine fit into a food-service workflow?
         </h2>
         <p className="zh-sec-sub">
-          See how customer orders move from the counter, table or home to payment, kitchen handoff and daily review. Actual Zipla POS screens are marked; illustrative concepts are clearly labelled.
+          See how customer orders move from the counter, table or home to payment, kitchen handoff and daily review. Actual Zipla Billing Machine screens are marked; illustrative concepts are clearly labelled.
         </p>
       </div>
 
@@ -190,7 +190,7 @@ export default function Workflow() {
                     {workflow.screens && !workflow.screensCaption && <Screens workflow={workflow} />}
                     {workflow.screenshots.map((screenshot) => (
                       <figure className="zh-fig" key={screenshot.src}>
-                        <figcaption><span>{screenshot.label || (isIllustrative ? 'ILLUSTRATIVE CONCEPT' : 'Actual Zipla POS screen')}</span><strong>{screenshot.caption}</strong></figcaption>
+                        <figcaption><span>{screenshot.label || (isIllustrative ? 'ILLUSTRATIVE CONCEPT' : 'Actual Zipla Billing Machine screen')}</span><strong>{screenshot.caption}</strong></figcaption>
                         <img
                           src={screenshot.src}
                           alt={screenshot.alt}
@@ -223,7 +223,7 @@ export default function Workflow() {
 
       <div className="zh-bridge">
         <a href="#demo">
-          Book a WhatsApp demo for your own workflow &rarr;
+          Talk to us on WhatsApp about your own workflow &rarr;
         </a>
       </div>
     </section>

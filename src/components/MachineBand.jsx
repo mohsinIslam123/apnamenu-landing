@@ -44,7 +44,7 @@ export default function MachineBand({ seePricing = true }) {
         <div className="zm-phoneh">
           <img
             src="/images/screen-dashboard.webp"
-            alt="Zipla POS dashboard on a phone with Revenue Analytics, Terminal POS Billing, Live Kitchen Display and Customer Menu"
+            alt="Zipla Billing Machine dashboard on a phone with Revenue Analytics, Terminal POS Billing, Live Kitchen Display and Customer Menu"
             width="720"
             height="1465"
             loading="eager"
@@ -57,7 +57,7 @@ export default function MachineBand({ seePricing = true }) {
           <span className="zm-buy-n"><span className="zm-dot" aria-hidden="true" />Zipla Billing Machine</span>
           <span className="zm-buy-p">₹4,999</span>
         </div>
-        <p className="zm-buy-d">With 12 months of Zipla POS. Delivery in 3 to 4 working days after dispatch.</p>
+        <p className="zm-buy-d">With 12 months of billing software. Delivery in 3 to 4 working days after dispatch.</p>
         <div className="zm-buy-a">
           <a className="btn btn-gold zm-buy-b" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
           {seePricing && <a className="zm-buy-link" href="/pricing/">See pricing</a>}
