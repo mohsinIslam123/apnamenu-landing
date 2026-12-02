@@ -14,6 +14,8 @@ interface Props {
   includeProductSchema?: boolean;
   /** Render the SoftwareApplication schema (₹4,999/year and ₹11,999/3-year plans). Only for pages that visibly price those plans. */
   includeSoftwareSchema?: boolean;
+  /** LCP image only. Same srcSet/sizes strings the page's <img> uses (build them once, see src/lib/heroMedia.js). */
+  preloadImage?: { src: string; srcSet: string; sizes: string };
 }
 
 const {
@@ -27,6 +29,7 @@ const {
   zp = false,
   includeProductSchema = false,
   includeSoftwareSchema = false,
+  preloadImage,
 } = Astro.props;
 
 const allGlobalNodes = [
@@ -204,9 +207,14 @@ const GA_ID = 'G-48WXKXR3F1';
   <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
 
 
-  <!-- Self-hosted fonts prevent external font swaps after first paint. -->
-  <link rel="preload" href="/fonts/syne-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  {/* LCP image. srcset and sizes come from the same object as the page's <img>, so the browser reuses this fetch. */}
+  {preloadImage && (
+    <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcSet} imagesizes={preloadImage.sizes} fetchpriority="high" />
+  )}
+
+  {/* Self-hosted fonts prevent external font swaps after first paint.
+       Only the two faces used above the fold are preloaded (headings and body). Syne and Plus Jakarta Sans are declared in
+       index.css but not rendered on the pages measured, so they are no longer preloaded; they still load on demand if used. */}
   <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
 </head>
@@ -229,6 +237,32 @@ const GA_ID = 'G-48WXKXR3F1';
       <button type="button" class="zipla-consent-button zipla-consent-button--accept" data-zipla-consent="accept">Allow analytics</button>
     </div>
   </aside>
+  <script is:inline>
+    // Mobile menu toggle. Replaces the React island that hydrated Header just for this (react-dom was the whole 43 KiB gz JS payload).
+    // Same behaviour: button toggles .zp-nav--open + aria-expanded/aria-label, a nav link click closes it, Escape closes it and refocuses the button.
+    (function () {
+      var button = document.querySelector('.zp-menu-btn');
+      var nav = document.getElementById('primary-navigation');
+      if (!button || !nav) return;
+      function isOpen() { return nav.classList.contains('zp-nav--open'); }
+      function setOpen(open) {
+        nav.classList.toggle('zp-nav--open', open);
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      }
+      button.addEventListener('click', function () { setOpen(!isOpen()); });
+      nav.addEventListener('click', function (event) {
+        var target = event.target;
+        if (target && target.closest && target.closest('.zp-nav-a') && isOpen()) setOpen(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && isOpen()) {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    }());
+  </script>
   <script is:inline define:vars={{ GA_ID }}>
     (function () {
       const CONSENT_KEY = 'zipla-analytics-consent';

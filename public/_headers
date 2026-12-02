@@ -1,0 +1,41 @@
+# Cloudflare Pages response headers (applies to the built site only).
+#
+# Rules are additive: a request that matches several blocks gets every matching header, and the same header name
+# from two blocks is joined with a comma. So no block below overlaps another one for Cache-Control.
+#
+# This file sets Cache-Control only. The repo had no _headers file before, so there are no security headers here to keep.
+# Anything set in the Cloudflare dashboard (Transform Rules, security headers) is untouched.
+
+# HTML: always revalidate so a deploy is live immediately. (Pages already does this by default; stated here on purpose.)
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/*/
+  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Build output with a content hash in the file name (JS, CSS, and the responsive images from astro:assets).
+# The name changes whenever the bytes change, so one year + immutable is safe.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Files whose names do NOT change when the file changes. One week, then a day of serve-stale-while-revalidating.
+# (Hashing these through the build would allow immutable; not done here to keep the change small.)
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/screenshots/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/workflows/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/fonts/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/zipla-logo.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/zipla-icon.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/og-image.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/favicon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

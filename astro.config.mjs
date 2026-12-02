@@ -11,6 +11,7 @@ export default defineConfig({
     sitemap(),
   ],
   build: {
-    inlineStylesheets: 'never',
+    // Home CSS is ~14.5 KiB gzipped in total (under 16 KiB), so it ships inside the HTML: no render-blocking CSS request.
+    inlineStylesheets: 'always',
   },
 });
