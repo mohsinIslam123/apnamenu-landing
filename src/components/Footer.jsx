@@ -1,9 +1,11 @@
+import logo from '../assets/zipla-logo-320.webp'
+
 export default function Footer() {
   return (
     <footer className="zp-foot">
       <div className="zp-wrap zp-foot-in">
         <div className="zp-foot-brand">
-          <a className="zp-foot-logo" href="/"><img src="/zipla-logo.webp" alt="Zipla Billing Machine" width="640" height="211" loading="lazy" decoding="async" /></a>
+          <a className="zp-foot-logo" href="/"><img src={logo.src} alt="Zipla Billing Machine" width={logo.width} height={logo.height} loading="lazy" decoding="async" /></a>
           <div className="zp-foot-note">&#169; 2026 ZIPLA. Made in India.</div>
         </div>
         <nav className="zp-foot-nav" aria-label="Footer">

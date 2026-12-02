@@ -37,7 +37,12 @@ function ChatIcon() {
 // The offer block is drawn above the repo's "Short answer" paragraph on every width (phones from 2026-11-06, from 900 px since Stage 2). DOM order unchanged.
 // Home hero trim (2026-11-06): no "Complete plan" paragraph, no second WhatsApp button, no "14-day free trial" tick. The plans sit in two closed rows ("Other plans").
 // The repo owns every sentence and button. OFFER.md owns the machine eyebrow, the machine paragraph and the offer block.
-export default function Hero({ takeaway }) {
+// "media" carries the responsive WebP sets (srcSet + sizes) built once in src/lib/heroMedia.js; the printer set is the same object
+// that Layout.astro uses for the LCP <link rel="preload">, so both sides always match. Without it the hero uses the original files.
+export default function Hero({ takeaway, media }) {
+  const printer = media?.printer ?? { src: '/images/hero-printer-billing-machine.webp', width: 760, height: 1025 }
+  const dashboard = media?.dashboard ?? { src: '/images/screen-dashboard.webp', width: 720, height: 1465 }
+  const newOrder = media?.newOrder ?? { src: '/images/screen-new-order.webp', width: 585, height: 1188 }
   return (
     <section className="zh-hero zh-wrap" aria-labelledby="hero-title">
       <div className="zh-hero-top">
@@ -76,21 +81,25 @@ export default function Hero({ takeaway }) {
             </div>
             <img
               className="zh-mach-img"
-              src="/images/hero-printer-billing-machine.webp"
+              src={printer.src}
+              srcSet={printer.srcSet}
+              sizes={printer.sizes}
               alt="Zipla Billing Machine, a 58mm Bluetooth thermal printer"
-              width="760"
-              height="1025"
+              width={printer.width}
+              height={printer.height}
               loading="eager"
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
             />
           </div>
           <div className="zh-phoneh">
             <img
-              src="/images/screen-dashboard.webp"
+              src={dashboard.src}
+              srcSet={dashboard.srcSet}
+              sizes={dashboard.sizes}
               alt="Zipla Billing Machine dashboard on a phone with Revenue Analytics, Terminal POS Billing, Live Kitchen Display and Customer Menu"
-              width="720"
-              height="1465"
+              width={dashboard.width}
+              height={dashboard.height}
               loading="eager"
               decoding="async"
             />
@@ -150,10 +159,12 @@ export default function Hero({ takeaway }) {
             </div>
             <div className="zh-pf">
               <img
-                src="/images/screen-new-order.webp"
+                src={newOrder.src}
+                srcSet={newOrder.srcSet}
+                sizes={newOrder.sizes}
                 alt="Zipla Billing Machine New Order screen with menu categories, search, Veg and Non-Veg filters and Add buttons"
-                width="585"
-                height="1188"
+                width={newOrder.width}
+                height={newOrder.height}
                 loading="lazy"
                 decoding="async"
               />

@@ -152,7 +152,7 @@ html:root .zp-hdr.site-header {
   width: auto;
   max-width: none;
   height: 36px;
-  aspect-ratio: 640 / 211;
+  aspect-ratio: 320 / 106;
   border-radius: var(--zp-r-sm);
 }
 .zp-nav {
@@ -300,7 +300,7 @@ html:root .zp-hdr.site-header {
   width: auto;
   max-width: none;
   height: 36px;
-  aspect-ratio: 640 / 211;
+  aspect-ratio: 320 / 106;
   border-radius: var(--zp-r-sm);
 }
 .zp-foot-note {

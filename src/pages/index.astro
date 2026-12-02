@@ -17,6 +17,10 @@ import DemoForm from '../components/DemoForm.jsx';
 import Footer from '../components/Footer.jsx';
 import '../index.css';
 import '../styles/home.css';
+import { getHeroMedia } from '../lib/heroMedia.js';
+
+// Responsive WebP sets for the hero. The same printer object feeds the <link rel="preload"> (Layout) and the <img> (Hero).
+const media = await getHeroMedia();
 
 const CUSTOMER_VIDEOS = [];
 
@@ -161,11 +165,12 @@ const jsonLd = {
   jsonLd={jsonLd}
   includeProductSchema
   includeSoftwareSchema
+  preloadImage={media.printer}
 >
-  <Header client:load />
+  <Header />
 
   <main aria-label="Zipla Billing Machine restaurant billing software for Indian food businesses">
-    <Hero takeaway={TOP_TAKEAWAY} />
+    <Hero takeaway={TOP_TAKEAWAY} media={media} />
     <TrustBar />
     <MachineStrip />
     <HowItStarts />
