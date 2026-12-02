@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+import MachineBandS from '../components/MachineBandS.jsx';
+import '../index.css';
+import '../styles/machine.css';
+import '../styles/machine-s.css';
+import '../styles/business.css';
+import '../styles/inner.css';
+import '../styles/reading.css';
+
+const title = 'Delete Your Zipla POS Account and Data | ZIPLA';
+const description = 'How to request deletion of your Zipla POS account and data, inside the app or by email to support@zipla.in, with the list of data deleted and data retained.';
+const canonical = 'https://zipla.in/delete-account/';
+const mailSubject = encodeURIComponent('Account deletion request - Zipla POS');
+const mailBody = encodeURIComponent('Restaurant Name:\nRestaurant Slug:\nRegistered Mobile Number:\n');
+const mailto = `mailto:support@zipla.in?subject=${mailSubject}&body=${mailBody}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': canonical,
+      url: canonical,
+      name: title,
+      description,
+      isPartOf: { '@id': 'https://zipla.in/#website' },
+      inLanguage: 'en-IN',
+      dateModified: '2026-12-02',
+      breadcrumb: { '@id': `${canonical}#breadcrumb` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
+        { '@type': 'ListItem', position: 2, name: 'Delete Account', item: canonical },
+      ],
+    },
+  ],
+};
+---
+
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <Header />
+
+  <main class="zb-page">
+    <MachineBandS />
+
+    <article class="zb-wrap zr-body zr-body--top">
+      <div class="zr-read">
+        <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla POS</p>
+        <h1 class="zb-h1 zr-h1">Delete your <span class="zb-hl">Zipla POS account</span> and data</h1>
+        <p class="zi-dateline">Last updated: <time datetime="2026-12-02">December 2, 2026</time></p>
+        <p><strong>App name:</strong> Zipla POS &nbsp;|&nbsp; <strong>Developer:</strong> ZIPLA</p>
+        <p>This page explains how the owner of a Zipla POS restaurant account can request deletion of the account and its data. You do not need to sign in to read this page. There are two ways to request deletion: inside the app, or by email.</p>
+
+        <h2>Option 1: Delete your account inside the Zipla POS app</h2>
+        <p>Only the restaurant owner can request deletion. You will need your Restaurant Slug and Owner Admin PIN.</p>
+        <ol>
+          <li>Sign in to Zipla POS with your <strong>Restaurant Slug</strong> and <strong>Owner Admin PIN</strong>.</li>
+          <li>Go to <strong>Restaurant Settings</strong> &rarr; <strong>Account &amp; Data</strong>.</li>
+          <li>Enter the exact registered <strong>Restaurant Name</strong> and re-enter your <strong>Owner Admin PIN</strong>.</li>
+          <li>Tap <strong>Request account deletion</strong>.</li>
+          <li>ZIPLA verifies the request through the registered owner email. After verification there is a <strong>7-day cancellation window</strong> before the account is permanently deleted.</li>
+        </ol>
+        <p>Until the 7-day window ends, you can cancel the request. After it ends, the deletion is permanent.</p>
+
+        <h2>Option 2: Request deletion by email (no app access needed)</h2>
+        <p>If you cannot open the app, for example because you forgot your PIN or no longer have the device, email <a href="mailto:support@zipla.in">support@zipla.in</a> from the <strong>registered owner email address</strong> and include:</p>
+        <ul>
+          <li>Restaurant Name</li>
+          <li>Restaurant Slug</li>
+          <li>Registered Mobile Number</li>
+        </ul>
+        <p>ZIPLA will check these details against the registered account before acting on the request. Requests that cannot be matched to the registered account cannot be processed.</p>
+        <div class="zr-contact">
+          <p><strong>ZIPLA Support</strong><br />
+          Email: <a href={mailto}>support@zipla.in</a></p>
+        </div>
+
+        <h2>What data is deleted and what is retained</h2>
+        <div class="zb-table-wrap">
+          <table class="zb-wf zb-wf--2">
+            <thead>
+              <tr><th scope="col">Deleted when the request is completed</th><th scope="col">Retained</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <ul>
+                    <li>Restaurant profile</li>
+                    <li>Owner name</li>
+                    <li>Email address</li>
+                    <li>Mobile number</li>
+                    <li>Restaurant Slug</li>
+                    <li>PIN</li>
+                    <li>Menu</li>
+                    <li>Tables</li>
+                    <li>Orders and billing records</li>
+                  </ul>
+                </td>
+                <td>Only minimal tax and invoice records, and only where retention is legally required under Indian law. Nothing else is retained.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Tax and invoice records are retained only if, and only for as long as, Indian law requires it.</p>
+
+        <h2>Related information</h2>
+        <p>Read the <a href="/privacy-policy/">Zipla POS Privacy Policy</a> for how ZIPLA handles data, or the <a href="/terms-and-conditions/">Terms and Conditions</a>. For any question about this page, email <a href="mailto:support@zipla.in">support@zipla.in</a>.</p>
+
+        <div class="zi-back">
+          <a href="/" class="zi-backlink">&larr; Back to ZIPLA home</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
