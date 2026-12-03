@@ -1,4 +1,8 @@
-import { buyAttrs, PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, PAYMENT_POLICY, NO_HARDWARE_TRIAL, SOFTWARE_ONLY, ASK_WHATSAPP_URL } from '../lib/offer.js'
+import { buyAttrs, PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, RENEWAL, PAYMENT_POLICY, NO_HARDWARE_TRIAL, SOFTWARE_ONLY, ASK_WHATSAPP_URL } from '../lib/offer.js'
+
+// Homepage Hero only: the 1-Year bundle is the left (primary) button and the 3-Year bundle the right one. Each button
+// takes its label, Razorpay URL and GA4 attributes from its own bundle object, so the three can never drift apart.
+const HERO_BUY_ORDER = [BUNDLE_1Y, BUNDLE_3Y]
 
 function BoltIcon() {
   return (
@@ -110,18 +114,16 @@ export default function Hero({ takeaway, media }) {
               <div className="zh-rule" />
               <div className="zh-slip-r"><span>1 × 58mm Bluetooth printer</span><span className="zh-lead" aria-hidden="true" /><span className="zh-slip-tag">included</span></div>
               <div className="zh-rule" />
-              {BUNDLES.map((b) => (
-                <div className="zh-slip-tot zh-slip-tot--b" key={b.id}>
-                  <span className="zh-slip-tl">{b.short}<small className="zh-slip-sw">{b.softwareTerm} software{b.badge ? ` · ${b.badge}` : ''}</small></span>
-                  <span className="zh-slip-n">{b.priceText}</span>
-                </div>
-              ))}
+              <div className="zh-slip-tot zh-slip-tot--b">
+                <span className="zh-slip-tl">{BUNDLE_1Y.short}<small className="zh-slip-sw">{BUNDLE_1Y.softwareTerm} software{BUNDLE_1Y.badge ? ` · ${BUNDLE_1Y.badge}` : ''}</small></span>
+                <span className="zh-slip-n">{BUNDLE_1Y.priceText}</span>
+              </div>
               <p className="zh-slip-note">Software renewal after the included term: {RENEWAL.perYear}. {NO_HARDWARE_TRIAL} <a className="zh-lnk" href="/zipla-billing-machine/">Compare the Zipla Billing Machine bundles</a></p>
             </div>
             <div className="zh-zig" aria-hidden="true" />
           </div>
           <div className="zh-cta">
-            {BUNDLES.map((b, i) => (
+            {HERO_BUY_ORDER.map((b, i) => (
               <a key={b.id} className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold zh-btn-lg' : 'zh-btn zh-btn-ghost zh-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
             ))}
           </div>
