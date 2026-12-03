@@ -4,9 +4,9 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { bookAttrs,
+import { buyAttrs,
   BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, PRICE_ANSWER, TRIAL_ANSWER, PRINTER_COMPAT, IPHONE_NOTE,
-  OFFLINE_NOTE, BOOKING_POLICY, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT,
+  OFFLINE_NOTE, PAYMENT_POLICY, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT,
 } from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
@@ -75,7 +75,7 @@ const jsonLd = {
         <h2>What is Zipla Billing Machine pricing?</h2>
         <p>Zipla Billing Machine is sold as two hardware bundles with the same 58mm Bluetooth thermal printer, plus a software-only plan for owners who already have a compatible printer:</p>
         <div class="zr-fact"><strong>{BUNDLE_3Y.short}: {BUNDLE_3Y.priceText}</strong><span>{BUNDLE_1Y.short}: {BUNDLE_1Y.priceText}</span><span>Renewal and software-only plan: {RENEWAL.perYear}</span></div>
-        <p>Over 3 years, the 1-Year Bundle plus two renewals costs {THREE_YEAR_COST_1Y_ROUTE_TEXT}; the 3-Year Bundle costs {BUNDLE_3Y.priceText}, saving {THREE_YEAR_SAVING_TEXT}. {BOOKING_POLICY} Only the software-only plan has a 14-day free trial (no credit card required); the hardware bundles have no free trial.</p>
+        <p>Over 3 years, the 1-Year Bundle plus two renewals costs {THREE_YEAR_COST_1Y_ROUTE_TEXT}; the 3-Year Bundle costs {BUNDLE_3Y.priceText}, saving {THREE_YEAR_SAVING_TEXT}. {PAYMENT_POLICY} Only the software-only plan has a 14-day free trial (no credit card required); the hardware bundles have no free trial.</p>
         <p>The same Complete plan software comes with both bundles. It covers counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports. See the <a href="/zipla-billing-machine/">Zipla Billing Machine bundle comparison</a> and the full <a href="/pricing/">pricing page</a> for the current terms.</p>
 
         <h2>Seven checks to make before choosing</h2>
@@ -97,10 +97,10 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Book a Zipla Billing Machine on WhatsApp</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy a Zipla Billing Machine online</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. Already have a compatible printer? Start the software-only free trial.</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
           </div>

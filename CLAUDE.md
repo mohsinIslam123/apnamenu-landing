@@ -18,9 +18,12 @@ banned words, stale promises, robots.txt and sitemaps. Fix the source, never the
 - Every price, bundle, policy sentence and WhatsApp link comes from `src/lib/offer.js`. Never hardcode ₹ amounts in pages.
 - Bundles: 3-Year ₹11,999 (always shown first), 1-Year ₹4,999. Same 58mm Bluetooth printer, box and 1-year motherboard warranty.
 - Software renewal and software-only plan: ₹4,999/year. There is no ₹11,999 software-only or renewal price.
-- Booking: WhatsApp, ₹1,000 token, balance paid on a live packaging video before dispatch. No free trial on hardware.
-  Token refund wording is `TOKEN_REFUND_POLICY`, verbatim. Every booking link spreads `bookAttrs(b, location)`
-  (GA4 `bundle_booking_click`); verify-geo fails a booking link without it.
+- Hardware bundles are bought by direct Razorpay full-payment checkout on the website (`RAZORPAY_3YR_URL` for ₹11,999,
+  `RAZORPAY_1YR_URL` for ₹4,999; two different fixed-price pages that also collect the delivery address). No free trial on hardware.
+  NEVER publish a booking token, a packaging-video payment split or "book on WhatsApp" for hardware: any such arrangement is
+  private and offline. WhatsApp links are for pre-sale questions and support only.
+- Every Buy link spreads `buyAttrs(b, location)` (GA4 `buy_now_click`; chat links send `whatsapp_click`) and has
+  `target="_blank" rel="noopener noreferrer"`. Cancellation wording is `CANCEL_POLICY`, verbatim.
 - 14-day free trial (no credit card required) is for the software-only plan only.
 - Setup: guided online setup included; optional Delhi NCR in-person visit at ₹1,999.
 - Software: Android and Windows; 58mm/80mm printers via Bluetooth or USB. Bluetooth printing is not supported on iPhone.

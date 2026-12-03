@@ -407,12 +407,12 @@ const GA_ID = 'G-48WXKXR3F1';
           return;
         }
 
-        // Bundle booking links (WhatsApp) carry data-bundle from bookAttrs() in src/lib/offer.js. They send one
-        // bundle_booking_click and no whatsapp_click, so a booking is never counted twice. It counts intent to book,
-        // not a sale: value is the bundle price, not money received. ziplaTrack sends nothing without consent.
+        // Razorpay Buy links carry data-bundle, data-bundle-value and data-cta-location from buyAttrs() in src/lib/offer.js.
+        // One click sends one buy_now_click and nothing else. It counts intent to buy, not a sale: value is the bundle
+        // price, not money received. ziplaTrack sends nothing without consent.
         const bundleId = link.getAttribute('data-bundle');
         if (bundleId) {
-          window.ziplaTrack('bundle_booking_click', {
+          window.ziplaTrack('buy_now_click', {
             bundle_id: bundleId,
             value: Number(link.getAttribute('data-bundle-value')) || 0,
             currency: 'INR',
@@ -421,7 +421,7 @@ const GA_ID = 'G-48WXKXR3F1';
           return;
         }
 
-        // Every other WhatsApp link (questions, contact page).
+        // WhatsApp links are only for pre-sale questions and support, never a purchase.
         if (href.indexOf('https://wa.me/') === 0) {
           window.ziplaTrack('whatsapp_click');
         }

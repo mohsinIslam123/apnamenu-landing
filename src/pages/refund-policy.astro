@@ -4,7 +4,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBandS from '../components/MachineBandS.jsx';
 import FaqList from '../components/FaqList.jsx';
-import { SOFTWARE_ONLY, CONTACT, NO_HARDWARE_TRIAL, BUNDLE_3Y, BUNDLE_1Y, BOOKING_TOKEN, TOKEN_REFUND_POLICY } from '../lib/offer.js';
+import { SOFTWARE_ONLY, CONTACT, NO_HARDWARE_TRIAL, BUNDLE_3Y, BUNDLE_1Y, CANCEL_POLICY } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
@@ -37,8 +37,8 @@ const refundFaqs = [
     answer: 'No. After 7 days from payment, the current paid subscription is non-refundable. You may still contact Zipla Billing Machine to cancel future use of the service.',
   },
   {
-    question: `Is the ${BOOKING_TOKEN.text} booking token refundable?`,
-    answer: TOKEN_REFUND_POLICY,
+    question: 'Can I cancel or get a refund on a Zipla Billing Machine bundle?',
+    answer: CANCEL_POLICY,
   },
   {
     question: 'What if my Zipla Billing Machine arrives damaged?',
@@ -88,7 +88,7 @@ const jsonLd = {
             <tbody>
               <tr><th scope="row">Request timing</th><td>Send the refund request within <strong>7 days</strong> of payment.</td></tr>
               <tr><th scope="row">Where to send it</th><td>Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> from your registered email address.</td></tr>
-              <tr><th scope="row">Hardware bundles</th><td>The 3-Year and 1-Year Bundles are covered by the warranty and returns section below, not by this software refund window. {TOKEN_REFUND_POLICY}</td></tr>
+              <tr><th scope="row">Hardware bundles</th><td>The 3-Year and 1-Year Bundles are covered by the warranty and returns section below, not by this software refund window.</td></tr>
               <tr><th scope="row">Partial periods</th><td>Zipla Billing Machine does not prorate subscriptions, so no refund is available for a partial period.</td></tr>
             </tbody>
           </table>
@@ -127,13 +127,12 @@ const jsonLd = {
         <h2>Zipla Billing Machine: warranty and returns</h2>
         <p>If the Zipla Billing Machine arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos. We send a free replacement.</p>
         <p>Both bundles have a 1-year manufacturing warranty on the printer motherboard, with repair support. The warranty starts on the delivery date. Physical damage, water damage and burn damage are not covered.</p>
-        <p>{TOKEN_REFUND_POLICY}</p>
-        <p>Once the Zipla Billing Machine has been delivered and accepted, or its licence has been activated, there is no return and no refund, apart from the transit-damage and warranty cover above. Software-only plans follow the refund terms above.</p>
+        <p>{CANCEL_POLICY} Software-only plans follow the refund terms above.</p>
         <p>See what comes in the box on the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a> page.</p>
 
         <section aria-labelledby="refund-faq-title">
         <h2 id="refund-faq-title">Cancellation and Refund Policy FAQs</h2>
-        <p>These concise answers repeat the visible policy rules for people deciding whether to start the software-only trial, book a bundle, cancel or request a refund.</p>
+        <p>These concise answers repeat the visible policy rules for people deciding whether to start the software-only trial, buy a bundle, cancel or request a refund.</p>
           <FaqList faqs={refundFaqs} heading="h3" />
         </section>
 

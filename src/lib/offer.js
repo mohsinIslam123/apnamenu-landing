@@ -1,4 +1,4 @@
-// Single source of truth for every price, bundle, booking link and offer policy on zipla.in.
+// Single source of truth for every price, bundle, Razorpay link and offer policy on zipla.in.
 // Pages, components, JSON-LD (src/lib/seo.js) and the legal pages import from here. Do not hardcode a price anywhere else:
 // scripts/verify-geo.mjs fails the build output if the published facts drift.
 //
@@ -6,7 +6,8 @@
 // - Hardware bundles: 3-Year Bundle ₹11,999 (shown first) and 1-Year Bundle ₹4,999 (shown second). Same 58mm Bluetooth
 //   thermal printer, box contents and 1-year motherboard warranty; only the included software period differs.
 // - Software renewal after the included term, and the software-only plan: ₹4,999/year.
-// - Booking: ₹1,000 token on WhatsApp, remaining amount paid on a live packaging video before dispatch. No free trial on hardware.
+// - Hardware bundles are bought on the website with full payment on a Razorpay payment page (one fixed-price page per bundle).
+//   Any other payment arrangement is private and offline: never publish it on the website. No free trial on hardware.
 // - Software-only plan (for owners with a compatible printer): 14-day free trial, no credit card required.
 // - Guided online setup included; optional in-person onboarding visit in Delhi NCR at ₹1,999.
 
@@ -31,23 +32,22 @@ export function waLink(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-/** General question on WhatsApp (not a booking). */
+/** General pre-sale question or support on WhatsApp. Never the way to buy a hardware bundle. */
 export const ASK_WHATSAPP_URL = waLink(`Hi, I have a question about the ${PRODUCT_NAME}.`);
 
 // ---------- money ----------
 // Plain digit grouping (no ICU dependency). Every amount on the site is under ₹1 lakh, where Indian and Western grouping match.
 const inr = (amount) => `₹${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 
-export const BOOKING_TOKEN = { amount: 1000, text: inr(1000) };
 export const ONSITE_VISIT = { amount: 1999, text: inr(1999) };
 export const RENEWAL = { amount: 4999, text: inr(4999), perYear: `${inr(4999)}/year` };
 
 // ---------- policies (plain sentences, reused verbatim) ----------
-export const BOOKING_POLICY = `Book on WhatsApp with a ${BOOKING_TOKEN.text} booking token; pay the remaining amount after you see your machine packed on a live video, before dispatch.`;
-export const BOOKING_POLICY_SHORT = `${BOOKING_TOKEN.text} booking token, rest paid on a live packaging video before dispatch`;
+export const PAYMENT_POLICY = 'Buy online: pay the full amount on a Razorpay payment page and enter your delivery address there. We dispatch within 24 to 48 hours of payment confirmation.';
+export const PAYMENT_POLICY_SHORT = 'Full payment on Razorpay, dispatched in 24 to 48 hours';
 export const NO_HARDWARE_TRIAL = 'Hardware bundles have no free trial.';
-/** Booking-token refund rule, shown verbatim on Shipping, Refund, Pricing and the product page. */
-export const TOKEN_REFUND_POLICY = `The ${BOOKING_TOKEN.text} booking token is 100% refundable if cancelled before dispatch confirmation on the live packaging video. Once dispatched, cancellation or refusal on delivery is subject to actual two-way shipping/RTO deductions.`;
+/** Hardware cancellation and refund rule, shown verbatim on the Refund Policy, Pricing and the product page. */
+export const CANCEL_POLICY = 'Cancel before dispatch for a full refund. Once the Zipla Billing Machine has been dispatched or delivered, or its licence has been activated, there is no return and no refund, apart from the 48-hour transit-damage cover and the 1-year motherboard warranty.';
 export const SETUP_POLICY = `Guided online setup included; optional Delhi NCR in-person visit at ${ONSITE_VISIT.text}`;
 export const DELIVERY_POLICY = 'Free delivery across India, 3 to 4 working days after dispatch.';
 export const WARRANTY_POLICY = '1-year manufacturing warranty on the printer motherboard, with repair support. Physical, water and burn damage are not covered.';
@@ -55,13 +55,24 @@ export const RENEWAL_POLICY = `After the included term, the billing software ren
 /** Exact tax wording, also used verbatim in the Terms and Conditions. ZIPLA is not GST-registered: never add taxID/vatID. */
 export const TAX_NOTE = 'All listed prices are final. ZIPLA is an MSME Udyam-registered micro-enterprise and is currently not GST-registered; no GST is charged on invoices.';
 
+// ---------- Razorpay payment pages (one fixed-price page per bundle) ----------
+// Each page is a fixed-amount Razorpay Payment Page that collects name, email, phone and the delivery address with pincode.
+// Never reuse one page for both bundles: the price is set on the page itself, so a wrong link charges the wrong amount.
+export const RAZORPAY_3YR_URL = 'https://pages.razorpay.com/pl_U7hrZEeHFbaLhd/view'; // 3-Year Bundle, fixed ₹11,999
+export const RAZORPAY_1YR_URL = 'https://rzp.io/rzp/ygTqBnl'; // 1-Year Bundle, fixed ₹4,999
+const RAZORPAY_URL = /^https:\/\/(rzp\.io|pages\.razorpay\.com)\/\S+$/;
+for (const [name, url] of [['RAZORPAY_3YR_URL', RAZORPAY_3YR_URL], ['RAZORPAY_1YR_URL', RAZORPAY_1YR_URL]]) {
+  if (!RAZORPAY_URL.test(url) || /PASTE|\[|\]/.test(url)) throw new Error(`offer.js: ${name} must be a real https Razorpay URL (rzp.io or pages.razorpay.com), got "${url}"`);
+}
+if (RAZORPAY_3YR_URL === RAZORPAY_1YR_URL) throw new Error('offer.js: RAZORPAY_3YR_URL and RAZORPAY_1YR_URL must be different pages');
+
 // ---------- the two hardware bundles. Order is locked: 3-Year first, 1-Year second. ----------
-function bundle({ years, amount, softwareTerm, softwareShort, badge }) {
+function bundle({ years, amount, softwareTerm, softwareShort, badge, buyUrl }) {
   const priceText = inr(amount);
   const name = `${years}-Year ${PRODUCT_NAME} Bundle`;
   return {
     id: `${years}y`,
-    // GA4 bundle_id, e.g. "3yr_11999". Layout.astro reads it from data-bundle on booking links (see bookAttrs).
+    // GA4 bundle_id, e.g. "3yr_11999". Layout.astro reads it from data-bundle on the Buy links (see buyAttrs).
     trackingId: `${years}yr_${amount}`,
     years,
     amount,
@@ -73,28 +84,26 @@ function bundle({ years, amount, softwareTerm, softwareShort, badge }) {
     softwareTerm,
     softwareShort,
     includes: `58mm Bluetooth thermal printer + ${softwareTerm} of billing software`,
-    bookLabel: `Book ${years}-Year Bundle on WhatsApp`,
-    bookAria: `Book the ${name} (${priceText}) on WhatsApp`,
-    bookUrl: waLink(
-      `Hi, I want to book the ${name} (${priceText}): 58mm Bluetooth thermal printer + ${softwareTerm} of billing software. `
-      + `I understand I pay a ${BOOKING_TOKEN.text} booking token now and the remaining amount after a live packaging video, before dispatch.`
-    ),
+    buyLabel: `Buy ${years}-Year Bundle — ${priceText}`,
+    buyCompact: `Buy ${years}-Yr ${priceText}`,
+    buyAria: `Buy the ${name} for ${priceText} on a Razorpay payment page (opens in a new tab)`,
+    buyUrl,
   };
 }
 
 /**
- * Data attributes for a WhatsApp booking link, spread onto the <a>: {...bookAttrs(b, 'hero')}.
- * Layout.astro sends one GA4 bundle_booking_click { bundle_id, value, currency: 'INR', cta_location } per click on these
- * links (consent-gated), instead of the generic whatsapp_click. cta_location names the section, not the page.
+ * Data attributes for a Razorpay Buy link, spread onto the <a>: {...buyAttrs(b, 'hero')}.
+ * Layout.astro sends one GA4 buy_now_click { bundle_id, value, currency: 'INR', cta_location } per click on these links
+ * (consent-gated). cta_location names the section, not the page. Intent to buy, not a sale.
  */
 export const CTA_LOCATIONS = ['hero', 'pricing', 'product_page', 'offer_card', 'machine_band', 'machine_card', 'sticky_bar', 'final_cta'];
-export function bookAttrs(b, location) {
-  if (!CTA_LOCATIONS.includes(location)) throw new Error(`bookAttrs: unknown cta_location "${location}"`);
+export function buyAttrs(b, location) {
+  if (!CTA_LOCATIONS.includes(location)) throw new Error(`buyAttrs: unknown cta_location "${location}"`);
   return { 'data-bundle': b.trackingId, 'data-bundle-value': String(b.amount), 'data-cta-location': location };
 }
 
-export const BUNDLE_3Y = bundle({ years: 3, amount: 11999, softwareTerm: '3 years', softwareShort: '3 years', badge: 'Best value' });
-export const BUNDLE_1Y = bundle({ years: 1, amount: 4999, softwareTerm: '12 months', softwareShort: '12 months', badge: null });
+export const BUNDLE_3Y = bundle({ years: 3, amount: 11999, softwareTerm: '3 years', softwareShort: '3 years', badge: 'Best value', buyUrl: RAZORPAY_3YR_URL });
+export const BUNDLE_1Y = bundle({ years: 1, amount: 4999, softwareTerm: '12 months', softwareShort: '12 months', badge: null, buyUrl: RAZORPAY_1YR_URL });
 export const BUNDLES = [BUNDLE_3Y, BUNDLE_1Y];
 
 // Derived, for the cost comparison: 1-Year Bundle plus two renewals versus the 3-Year Bundle.
@@ -131,6 +140,6 @@ export const REVIEWS_NOTE = 'After a Table QR or Customer Home QR order is compl
 // ---------- composed answers reused by FAQs on several pages ----------
 export const BUNDLES_SENTENCE = `${PRODUCT_NAME} comes in two bundles: the 3-Year Bundle at ${BUNDLE_3Y.priceText} and the 1-Year Bundle at ${BUNDLE_1Y.priceText}. Both include the same ${PRINTER_BUNDLED}, with 3 years or 12 months of billing software.`;
 export const PRICE_ANSWER = `${BUNDLES_SENTENCE} ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL} If you already own a compatible printer, the software-only plan costs ${SOFTWARE_ONLY.perYear} and starts with a ${SOFTWARE_ONLY.trial}.`;
-export const TRIAL_ANSWER = `Only the software-only plan has a free trial: 14 days, no credit card required, ${SOFTWARE_ONLY.forWho}. ${NO_HARDWARE_TRIAL} You book a bundle on WhatsApp with a ${BOOKING_TOKEN.text} token and pay the rest after a live packaging video, before dispatch.`;
+export const TRIAL_ANSWER = `Only the software-only plan has a free trial: 14 days, no credit card required, ${SOFTWARE_ONLY.forWho}. ${NO_HARDWARE_TRIAL} You buy a bundle online with full payment on Razorpay.`;
 export const DEVICE_ANSWER = `Yes. ${DEVICE_NOTE}`;
 export const OFFLINE_ANSWER = OFFLINE_NOTE;

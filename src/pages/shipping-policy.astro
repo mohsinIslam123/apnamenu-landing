@@ -10,16 +10,16 @@ import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
 
-import { BUNDLE_3Y, BUNDLE_1Y, BOOKING_TOKEN, TOKEN_REFUND_POLICY, TAX_NOTE, CONTACT, PRODUCT_NAME } from '../lib/offer.js';
+import { BUNDLE_3Y, BUNDLE_1Y, TAX_NOTE, CONTACT, PRODUCT_NAME } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, pageDate, formatDate } from '../lib/seo.js';
 
-// December 2026 release: booking moved to WhatsApp (₹1,000 token, balance paid on a live packaging video) for both bundles.
+// Both bundles are bought with full payment on a Razorpay payment page; the customer enters the delivery address there.
 // Prices and policy wording come from src/lib/offer.js. Same shell as Privacy, Terms and Refund: the slim machine band, then the reading column.
 const path = '/shipping-policy/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
 const title = `${PRODUCT_NAME} Shipping Policy`;
-const description = `Booking, dispatch and delivery of the ${PRODUCT_NAME}: ${BOOKING_TOKEN.text} booking token on WhatsApp, balance paid on a live packaging video, free delivery across India by DTDC.`;
+const description = `Dispatch and delivery of the ${PRODUCT_NAME}: full payment on a Razorpay payment page, dispatched within 24 to 48 hours of payment confirmation, free delivery across India by DTDC.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -42,11 +42,11 @@ const jsonLd = {
         <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time></p>
         <p>We ship the Zipla Billing Machine by DTDC to all of India. Shipping is free.</p>
         <p>This policy applies to both bundles: the 3-Year Bundle ({BUNDLE_3Y.priceText}) and the 1-Year Bundle ({BUNDLE_1Y.priceText}).</p>
-        <p>You book on WhatsApp with a {BOOKING_TOKEN.text} booking token and share your delivery address in the same chat. Before dispatch, we show your machine being packed on a live video. You pay the remaining amount after that video, and the machine is dispatched only after the full amount is paid.</p>
-        <p>{TOKEN_REFUND_POLICY}</p>
-        <p>Your order is dispatched within 24 to 48 hours of full payment. Delivery takes 3 to 4 working days after dispatch.</p>
+        <p>Each bundle has its own Razorpay payment page. You pay the full amount there and enter your delivery address on the same page, so the address is collected at checkout.</p>
+        <p>Your order is dispatched within 24 to 48 hours of payment confirmation. Delivery takes 3 to 4 working days after dispatch.</p>
         <p>{TAX_NOTE} You pay no extra charge at delivery.</p>
         <p>If the machine arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos. We send a free replacement.</p>
+        <p>To cancel before dispatch, see the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a>.</p>
         <p>See what comes in the box on the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a> page.</p>
         <div class="zr-contact">
           <p>Contact: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
