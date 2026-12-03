@@ -45,6 +45,19 @@
 .zp .zm-buy-link { display: inline-flex; align-items: center; min-height: var(--zp-tap); padding: 0 2px; font-family: var(--zp-font-body); font-size: var(--zp-fs-xs); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--zp-leader); }
 .zp .zm-buy-link:hover { text-decoration-color: currentColor; }
 
+/* ---------- the two bundles (3-Year first, 1-Year second), each with its own WhatsApp booking button ---------- */
+.zp .zm-bundles { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.zp .zm-bundle { display: flex; flex-direction: column; gap: 4px; padding: 12px 0 0; border-top: 1.5px dashed var(--zp-rule); }
+.zp .zm-bundle-t { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.zp .zm-bundle-n { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; font-family: var(--zp-font-head); font-size: var(--zp-fs-sub); font-weight: 700; color: var(--zp-ink); }
+.zp .zm-bundle-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: var(--zp-r-sm); background: var(--zp-gold); font-family: var(--zp-font-mono); font-size: var(--zp-fs-label); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--zp-ink); }
+.zp .zm-bundle-p { font-family: var(--zp-font-head); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--zp-ink); white-space: nowrap; }
+.zp .zm-bundle-d { margin: 0; font-size: var(--zp-fs-xs); line-height: 1.4; color: var(--zp-ink-2); }
+.zp .zm-bundle .zm-buy-b { margin-top: 6px; align-self: stretch; }
+/* the second bundle's button: outlined, so the 3-Year Bundle stays the first choice */
+.zp .zm-buy-b--alt { background: transparent; box-shadow: inset 0 0 0 1.5px var(--zp-ink); }
+.zp .zm-buy-b--alt:hover { background: var(--zp-paper-2); }
+
 /* ---------- wide screens ---------- */
 @media (min-width: 900px) {
   .zp .zm-r { max-width: none; padding-top: 18px; }

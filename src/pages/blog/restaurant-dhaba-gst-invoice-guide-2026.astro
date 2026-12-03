@@ -4,6 +4,8 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
+import { bookAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, TRIAL_SCOPE_NOTE } from '../../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
 import '../../styles/machine-m.css';
@@ -13,7 +15,10 @@ import '../../styles/reading.css';
 
 const title = "GST Invoice for Restaurant and Dhaba in India — Step by Step Guide 2026 | Zipla Billing Machine";
 const description = "General guide to restaurant and dhaba GST invoices in India — invoice fields, rate conditions, common billing risks, and what to verify before filing.";
-const canonical = "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/";
+const path = "/blog/restaurant-dhaba-gst-invoice-guide-2026/";
+const canonical = `https://zipla.in${path}`;
+const published = "2026-08-20";
+const updated = pageDate(path);
 const gstFaqs = [
   {
     question: "Does a customer have to ask for a GST invoice, or does the restaurant have to issue it automatically?",
@@ -33,53 +38,29 @@ const gstFaqs = [
   },
   {
     question: "We don't always have internet at our dhaba. Can we still generate GST bills?",
-    answer: "Zipla Billing Machine can continue billing after the menu has loaded, but online payments such as UPI require an internet connection. Whether a configured printer can print during an offline period depends on the tested device and printer setup; verify that workflow before relying on it.",
+    answer: "Zipla Billing Machine can continue billing after the menu has loaded, but online payments such as UPI require an internet connection, and full multi-device offline sync is not included. Whether a configured printer can print during an offline period depends on the tested device and printer setup; verify that workflow before relying on it.",
   },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/",
-      "url": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/",
-      "name": "GST Invoice for Restaurant and Dhaba in India — Step by Step Guide 2026 | Zipla Billing Machine",
-      "description": "General guide to restaurant and dhaba GST invoices in India — invoice fields, rate conditions, common billing risks, and what to verify before filing.",
-      "isPartOf": { "@id": "https://zipla.in/#website" },
-      "breadcrumb": { "@id": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/#breadcrumb" }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/#breadcrumb",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zipla.in/" },
-        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://zipla.in/blog/" },
-        { "@type": "ListItem", "position": 3, "name": "GST Invoice Guide for Restaurants 2026", "item": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/" }
-      ]
-    },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [["Blog", "/blog/"], ["GST Invoice Guide for Restaurants 2026", path]]),
     {
       "@type": "Article",
-      "@id": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/#article",
+      "@id": `${canonical}#article`,
       "headline": "GST Invoice for Restaurant and Dhaba in India — Step by Step Guide 2026",
-      "description": "General guide to restaurant and dhaba GST invoices in India — invoice fields, rate conditions, common billing risks, and what to verify before filing.",
-      "url": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/",
-      "datePublished": "2026-08-20",
-      "dateModified": "2026-09-08",
-      "author": { "@id": "https://zipla.in/#organization" },
-      "publisher": { "@id": "https://zipla.in/#organization" },
+      "description": description,
+      "url": canonical,
+      "datePublished": published,
+      "dateModified": updated,
+      "author": { "@id": ORG_ID },
+      "publisher": { "@id": ORG_ID },
       "inLanguage": "en-IN",
-      "isPartOf": { "@id": "https://zipla.in/blog/restaurant-dhaba-gst-invoice-guide-2026/" }
+      "isPartOf": { "@id": canonical }
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${canonical}#faq`,
-      "mainEntity": gstFaqs.map((faq) => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": { "@type": "Answer", "text": faq.answer },
-      })),
-    }
+    faqNode(path, gstFaqs),
   ]
 };
 ---
@@ -101,7 +82,7 @@ const jsonLd = {
         <div class="zm-hero-top">
           <div class="zr-meta">
             <span class="zr-tag">GST Billing</span>
-            <span class="zr-date">August 20, 2026 · Updated September 8, 2026</span>
+            <span class="zr-date">August 20, 2026 · Updated <time datetime={updated}>{formatDate(updated)}</time></span>
           </div>
           <h1 class="zb-h1">GST Invoice for Restaurant and Dhaba in India — <span class="zb-hl">Step by Step Guide 2026</span></h1>
         <p class="zb-lede">Restaurants under the regular GST scheme generally issue tax invoices, while composition taxpayers use bills of supply. This guide explains the main invoice fields and GST questions to verify before filing.</p>
@@ -198,7 +179,7 @@ const jsonLd = {
 
           <div>
             <h2>Related Guides</h2>
-            <p>Zipla Billing Machine billing guides for Indian food businesses: <a href="/restaurant-pos-software/">Restaurant Billing Software</a>, <a href="/dhaba-billing-software/">Dhaba Billing Software</a>, <a href="/cafe-pos-software/">Cafe Billing Software</a>, <a href="/qsr-billing-software/">QSR Billing Software</a>, <a href="/bakery-billing-software/">Bakery Billing Software</a>.</p>
+            <p>Zipla Billing Machine billing guides for Indian food businesses: <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>, <a href="/restaurant-pos-software/">Restaurant Billing Machine</a>, <a href="/dhaba-billing-software/">Dhaba Billing Software</a>, <a href="/cafe-pos-software/">Cafe Billing Machine</a>, <a href="/qsr-billing-software/">QSR Billing Software</a>, <a href="/bakery-billing-software/">Bakery Billing Software</a>.</p>
           </div>
         </div>
       </div>
@@ -206,12 +187,14 @@ const jsonLd = {
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
           <div class="zb-demo-l">
-            <h2 class="zb-demo-h">GST Invoice Workflows for Your Restaurant — ₹4,999/Year</h2>
-            <p class="zb-demo-p">Zipla Billing Machine is designed to support configured invoice workflows with business details, tax fields and invoice numbering. Verify your tax configuration and invoice output against the current GST requirements. 14-day free trial, no credit card required.</p>
+            <h2 class="zb-demo-h">GST Invoice Workflows for Your Restaurant</h2>
+            <p class="zb-demo-p">Zipla Billing Machine is designed to support configured invoice workflows with business details, tax fields and invoice numbering. Verify your tax configuration and invoice output against the current GST requirements. 3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {TRIAL_SCOPE_NOTE}</p>
           </div>
           <div class="zb-demo-r">
-            <a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/pricing/">See Pricing</a>
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
           </div>
         </div>
       </section>

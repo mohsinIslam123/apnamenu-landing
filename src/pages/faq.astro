@@ -4,6 +4,12 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineCard from '../components/MachineCard.jsx';
 import FaqList from '../components/FaqList.jsx';
+import { bookAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_ANSWER, OFFLINE_NOTE,
+  PRINTER_BUNDLED, PRINTER_COMPAT, IPHONE_NOTE, BOOKING_POLICY, DELIVERY_POLICY, SETUP_POLICY,
+  TRIAL_SCOPE_NOTE, CONTACT, REVIEWS_NOTE,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/machine-m.css';
@@ -11,40 +17,45 @@ import '../styles/business.css';
 import '../styles/inner.css';
 
 const title = 'Restaurant Billing Software India FAQ | Zipla Billing Machine';
-const description = 'Restaurant billing software India FAQ from Zipla Billing Machine: pricing, GST invoices, QR ordering, KDS, Bluetooth printing, offline billing, trials and support.';
-const canonical = 'https://zipla.in/faq/';
+const description = `Zipla Billing Machine FAQ: 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}, booking, GST invoices, QR ordering, KDS, printing, offline billing and the software-only free trial.`;
+const path = '/faq/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
 
 const faqs = [
-  { question: 'What is Zipla Billing Machine?', answer: 'Zipla Billing Machine is a 58mm Bluetooth thermal printer with 12 months of billing software for Indian food businesses. The software supports counter billing, GST invoices, payment-mode tracking, menu management, inventory with low-stock browser notifications and staff role-based logins.' },
+  { question: 'What is Zipla Billing Machine?', answer: `${PRODUCT_NAME} is a ${PRINTER_BUNDLED} bundled with billing software for Indian food businesses: 3 years of software in the 3-Year Bundle (${BUNDLE_3Y.priceText}) or 12 months in the 1-Year Bundle (${BUNDLE_1Y.priceText}). The software supports counter billing, GST invoices, payment-mode tracking, menu management, inventory with low-stock browser notifications and staff role-based logins.` },
   { question: 'Who can use Zipla Billing Machine?', answer: 'Zipla Billing Machine is for Indian restaurants, cafes, bakeries, sweet shops, QSRs and dhabas. The suitable workflow depends on whether you run a counter, table service, a kitchen handoff or weight-based billing.' },
-  { question: 'What does the Complete plan include?', answer: 'The Complete plan includes Counter POS Billing, GST and Non-GST Invoice Print with automatic GST calculation, Mobile POS, barcode scanning to add packaged products to inventory, menu and item management, inventory with low-stock alerts, cash/UPI/card payment tracking, online payments through the restaurant\'s own Razorpay account when online, supported thermal printing, WhatsApp bill sharing, staff roles, table QR ordering, Customer QR Home Ordering, live order status tracking, cashier-to-kitchen order handoff, Kitchen Display System, Bluetooth KOT auto-print, sales analytics, day-close reports and offline billing after the menu loads.' },
-  { question: 'How much does Zipla Billing Machine cost?', answer: 'The Zipla Billing Machine, a 58mm Bluetooth printer with 12 months of billing software, costs ₹4,999. The software-only Complete plan, including renewal after the first 12 months, costs ₹4,999 per year or ₹11,999 for a 3-year prepaid term. A 14-day free trial is available for the software-only plan with no credit card required.' },
+  { question: 'What does the Complete plan include?', answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, GST and Non-GST Invoice Print with automatic GST calculation, mobile billing on Android, barcode scanning to add packaged products to inventory, menu and item management, inventory with low-stock alerts, cash/UPI/card payment tracking, online payments through the restaurant\'s own Razorpay account when online, supported thermal printing, WhatsApp bill sharing, staff roles, table QR ordering, Customer QR Home Ordering, live order status tracking, cashier-to-kitchen order handoff, Kitchen Display System, Bluetooth KOT auto-print, sales analytics, day-close reports and offline billing after the menu loads.' },
+  { question: 'How much does Zipla Billing Machine cost?', answer: PRICE_ANSWER },
+  { question: 'How do I book a Zipla Billing Machine?', answer: `${BOOKING_POLICY} ${DELIVERY_POLICY} ${SETUP_POLICY}.` },
+  { question: 'Is there a free trial?', answer: TRIAL_ANSWER },
   { question: 'Can Zipla Billing Machine create GST invoices?', answer: 'Yes. Zipla Billing Machine creates GST invoices with the configured GSTIN and TAX INVOICE header, and uses configured CGST and SGST tax rates.' },
   { question: 'Can Zipla Billing Machine track cash, UPI and card payments?', answer: 'Yes. During billing, a payment can be marked as cash, UPI or card. The payment split is available in the day-close report.' },
-  { question: 'Can I use Zipla Billing Machine on an Android phone or tablet?', answer: 'Yes. Zipla Billing Machine can be used on Android phones and tablets.' },
+  { question: 'Can I use Zipla Billing Machine on an Android phone, tablet or Windows PC?', answer: DEVICE_ANSWER },
   { question: 'Can barcode scanning add products to inventory?', answer: 'Yes. Barcode scanning can be used to add packaged products to inventory.' },
-  { question: 'Which Bluetooth thermal printers does Zipla Billing Machine support?', answer: 'Zipla Billing Machine supports compatible 58mm and 80mm Bluetooth thermal printers for bill and KOT printing.' },
+  { question: 'Which thermal printers does Zipla Billing Machine support?', answer: `Both bundles include a ${PRINTER_BUNDLED}. The billing software also works with compatible ${PRINTER_COMPAT} on Android and Windows, for bill and KOT printing. ${IPHONE_NOTE}` },
   { question: 'Does Zipla Billing Machine calculate GST automatically?', answer: 'Yes. The configured GST rate is applied when the bill is generated, and GST and non-GST invoices can be printed.' },
   { question: 'Does Zipla Billing Machine support online payments?', answer: 'Yes, when the restaurant connects its own Razorpay account. Online payments require an internet connection.' },
   { question: 'Can Zipla Billing Machine print or share a customer bill?', answer: 'Yes. Bluetooth thermal printing is supported with compatible printers. You can also share bills with customers on WhatsApp.' },
-  { question: 'Can I continue billing if the internet connection drops?', answer: 'After the menu has loaded, Zipla Billing Machine can create bills without an internet connection. UPI and online payments require connectivity. Full offline sync is not included in this workflow.' },
+  { question: 'Can I continue billing if the internet connection drops?', answer: OFFLINE_NOTE },
   { question: 'Does Zipla Billing Machine support KDS/KOT, Table QR Ordering and Customer QR Home Ordering?', answer: 'Yes. The Complete plan includes Kitchen Display System, Table QR Ordering, Customer QR Home Ordering, live order status tracking, cashier-to-kitchen order handoff and Bluetooth KOT auto-print.' },
   { question: 'How does Customer QR Home Ordering work?', answer: 'A customer can use Customer QR to enter their name, phone number and address, place an order from home, and track accepted, preparing and completed status on their phone. The cashier receives the new-order alert, accepts the order and sends it into the kitchen workflow.' },
   { question: 'Can a bakery or sweet shop bill products by weight?', answer: 'Yes. Zipla Billing Machine supports weight-based billing. A customer bill can combine products sold by weight with fixed-price items.' },
   { question: 'What does the day-close report show?', answer: 'The day-close report includes orders, revenue, payment split, top items and discounts. Sales analytics also includes revenue, orders-by-hour, payment split, top-selling items and void analysis.' },
-  { question: 'How can I get product or account help?', answer: 'For product, setup or account help, contact kabir@zipla.in.' },
-  { question: 'What happens during a power cut?', answer: 'The portable 58mm Bluetooth thermal printer has 6 to 8 hours of battery backup, so it keeps printing during a power cut. Billing runs on your Android phone or tablet, which uses its own battery, so counter billing does not stop while the power is out.' },
-  { question: 'What comes inside the Zipla Billing Machine box, and how do I connect it over Bluetooth?', answer: 'The box contains a 58mm Bluetooth thermal printer, a charging cable/charger and 2 sample thermal paper rolls, with a 1-year printer warranty. To connect, turn on the printer, pair it in your Android Bluetooth settings, then select the printer inside the billing screen.' },
+  { question: 'How can I get product or account help?', answer: `For product, setup or account help, email ${CONTACT.email} or message ${CONTACT.phoneDisplay} on WhatsApp.` },
+  { question: 'How does Zipla Billing Machine help collect Google Reviews?', answer: REVIEWS_NOTE },
+  { question: 'What happens during a power cut?', answer: 'The portable 58mm Bluetooth thermal printer has 6 to 8 hours of battery backup, so it keeps printing during a power cut. Billing runs on your Android phone or tablet, or a Windows laptop, on its own battery, so counter billing does not stop while the power is out.' },
+  { question: 'What comes inside the Zipla Billing Machine box, and how do I connect it over Bluetooth?', answer: 'Both bundles ship the same box: a 58mm Bluetooth thermal printer, a charging cable/charger and 2 sample thermal paper rolls, with a 1-year warranty on the printer motherboard. To connect, turn on the printer, pair it in your Android Bluetooth settings, then select the printer inside the billing screen.' },
   { question: 'Which thermal paper rolls does it use, and is any ink required?', answer: 'The printer uses standard 58mm thermal paper rolls, available at local stationery shops and online. It needs no ink, ribbon or cartridge, so paper is the only consumable. Two sample rolls come in the box, so you can print your first bills as soon as the printer is paired and charged.' },
-  { question: 'What works on weak internet or offline, and what needs an active connection?', answer: 'Once the menu has loaded, billing continues smoothly on weak connections and bills can be created without an internet connection. Full offline sync is not included, so an active connection is needed to load the menu and sync orders. UPI and other online payments also need connectivity.' },
+  { question: 'What works on weak internet or offline, and what needs an active connection?', answer: 'Once the menu has loaded, billing continues smoothly on weak connections and bills can be created without an internet connection. Full multi-device offline sync is not included, so an active connection is needed to load the menu and sync orders. UPI and other online payments also need connectivity.' },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, isPartOf: { '@id': 'https://zipla.in/#website' }, about: { '@id': 'https://zipla.in/#software' }, inLanguage: 'en-IN', dateModified: '2026-11-30', breadcrumb: { '@id': `${canonical}#breadcrumb` } },
-    { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' }, { '@type': 'ListItem', position: 2, name: 'FAQ', item: canonical }] },
-    { '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['FAQ', path]]),
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -57,10 +68,10 @@ const jsonLd = {
         <div class="zm-hero-top">
           <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine help centre</p>
           <h1 class="zb-h1">Restaurant Billing Software India: Zipla Billing Machine <span class="zb-hl">Questions Answered</span></h1>
-          <p class="zb-lede"><strong>Key takeaway:</strong> This Zipla Billing Machine FAQ answers the confirmed product, plan, billing, device, printing and trial questions for restaurant billing software India.</p>
+          <p id="faq-summary" class="zb-lede"><strong>Key takeaway:</strong> {PRODUCT_NAME} comes in two bundles with the same 58mm Bluetooth printer: 3-Year {BUNDLE_3Y.priceText} and 1-Year {BUNDLE_1Y.priceText}, booked on WhatsApp. The software-only plan is {SOFTWARE_ONLY.perYear} with a 14-day free trial. This FAQ answers the confirmed product, booking, billing, device and printing questions.</p>
           <p class="zb-lede"><strong>Quick answer:</strong> The Complete plan covers counter billing, configured GST invoices, payment marking, menu management, inventory, Table QR Ordering and Customer QR Home Ordering, live order status tracking, cashier-to-kitchen handoff, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</p>
           <p class="zi-note"><strong>Who this FAQ is for:</strong> restaurant, cafe, bakery, sweet-shop, QSR and dhaba owners and teams in India. <strong>Use it when:</strong> you are deciding whether a counter, kitchen, table-service or weight-based billing workflow fits your outlet.</p>
-          <p class="zi-dateline"><strong>Last updated:</strong> <time datetime="2026-11-30">30 November 2026</time>. Product and plan details on this page reflect the current Landing copy.</p>
+          <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Prices and terms on this page match the current Pricing page.</p>
         </div>
         <MachineCard />
       </header>
@@ -70,14 +81,14 @@ const jsonLd = {
           <header class="zb-head">
             <span class="zb-kicker">Definition and audience</span>
             <h2 id="faq-definition-title" class="zb-h2">What is restaurant billing software India for a food business?</h2>
-            <p class="zb-sec-p">Restaurant billing software India is a POS workflow for creating customer bills, marking payment modes, managing menu items and reviewing operating information. Use it when the food-business team needs a clear counter, kitchen, table-service or weight-based billing workflow.</p>
+            <p class="zb-sec-p">Restaurant billing software India is a billing workflow for creating customer bills, marking payment modes, managing menu items and reviewing operating information. Use it when the food-business team needs a clear counter, kitchen, table-service or weight-based billing workflow.</p>
           </header>
           <div class="zi-links">
-            <p>For table-service operations, compare <a href="/restaurant-pos-software/">restaurant billing software</a>.</p>
+            <p>For table-service operations, compare the <a href="/restaurant-pos-software/">restaurant billing machine</a>.</p>
             <p>For counter-led quick service, see <a href="/qsr-billing-software/">QSR billing software</a>.</p>
             <p>For highway or neighbourhood eateries, read <a href="/dhaba-billing-software/">dhaba billing software</a>.</p>
             <p>For weight-led products, compare <a href="/bakery-billing-software/">bakery billing software</a> and <a href="/sweet-shop-billing/">sweet shop billing software</a>.</p>
-            <p>For the 58mm Bluetooth printer bundle, see the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a>.</p>
+            <p>For the 58mm Bluetooth printer bundles, see the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundle comparison</a>.</p>
           </div>
         </div>
       </section>
@@ -87,9 +98,9 @@ const jsonLd = {
           <header class="zb-head">
             <span class="zb-kicker">Plan decision</span>
             <h2 id="faq-plan-title" class="zb-h2">What does the Complete plan cover?</h2>
-            <p class="zb-sec-p"><strong>Short answer:</strong> One Complete plan covers the listed counter, table, customer QR and kitchen workflows at ₹4,999/year or ₹11,999 for 3 years prepaid.</p>
+            <p class="zb-sec-p"><strong>Short answer:</strong> The same Complete plan software covers the listed counter, table, customer QR and kitchen workflows. It comes with the 3-Year Bundle ({BUNDLE_3Y.priceText}), the 1-Year Bundle ({BUNDLE_1Y.priceText}) and the software-only plan ({SOFTWARE_ONLY.perYear}).</p>
           </header>
-          <div class="zb-table-wrap"><table class="zb-wf zb-wf--2"><thead><tr><th scope="col">If you need</th><th scope="col">Complete plan workflow</th></tr></thead><tbody><tr><th scope="row">Counter bills, GST invoices and stock alerts</th><td><strong>Complete plan:</strong> Counter POS Billing, GST invoices, inventory with low-stock alerts, menu management, cash/UPI/card payment tracking and staff roles.</td></tr><tr><th scope="row">Kitchen queue, QR ordering and KOT printing</th><td><strong>Complete plan:</strong> Kitchen Display System, table QR ordering, Customer QR Home Ordering, live order status tracking, cashier-to-kitchen order handoff, Bluetooth KOT auto-print, sales analytics and day-close reports.</td></tr><tr><th scope="row">A real fit check before purchase</th><td><strong>14-day free trial:</strong> Set up a small version of your own menu and test the exact counter, payment and kitchen workflow you use.</td></tr></tbody></table></div>
+          <div class="zb-table-wrap"><table class="zb-wf zb-wf--2"><thead><tr><th scope="col">If you need</th><th scope="col">Complete plan workflow</th></tr></thead><tbody><tr><th scope="row">Counter bills, GST invoices and stock alerts</th><td><strong>Complete plan:</strong> counter billing, GST invoices, inventory with low-stock alerts, menu management, cash/UPI/card payment tracking and staff roles.</td></tr><tr><th scope="row">Kitchen queue, QR ordering and KOT printing</th><td><strong>Complete plan:</strong> Kitchen Display System, table QR ordering, Customer QR Home Ordering, live order status tracking, cashier-to-kitchen order handoff, Bluetooth KOT auto-print, sales analytics and day-close reports.</td></tr><tr><th scope="row">A real fit check before purchase</th><td><strong>Software-only free trial:</strong> {TRIAL_SCOPE_NOTE}</td></tr></tbody></table></div>
         </div>
       </section>
 
@@ -97,7 +108,7 @@ const jsonLd = {
         <div class="zb-wrap zb-cols">
           <div>
             <span class="zb-kicker">Original product reference</span>
-            <h2 id="faq-proof-title" class="zb-h2">What should you check during a Zipla Billing Machine trial?</h2>
+            <h2 id="faq-proof-title" class="zb-h2">What should you check during the software-only free trial?</h2>
             <p class="zb-sec-p"><strong>Short answer:</strong> Test a real menu, one customer bill, payment marking and bill delivery. Also test the kitchen handoff and day-close reporting if your service flow needs them.</p>
             <p class="zi-callout"><strong>Product-test example:</strong> this FAQ uses current Zipla Billing Machine screens and listed plan facts as a product reference. It is not a customer result, benchmark or performance claim.</p>
             <ol class="zb-steps zi-count"><li class="zb-steps-i">Set up familiar menu items and prices.</li><li class="zb-steps-i">Create a GST invoice and mark cash, UPI or card payment.</li><li class="zb-steps-i">Test Bluetooth printing or WhatsApp bill sharing.</li><li class="zb-steps-i">Send an order to the KDS and review the day-close report when relevant.</li></ol>
@@ -122,8 +133,14 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Need to see the workflow with your own menu?</h2><p class="zb-demo-p">Start the 14-day free trial, or talk to us on WhatsApp about the relevant Zipla Billing Machine workflow.</p></div>
-          <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Talk to us on WhatsApp</a><p class="zi-demo-small">For support, email <a href="mailto:kabir@zipla.in">kabir@zipla.in</a>.</p></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Ready to book your Zipla Billing Machine?</h2><p class="zb-demo-p">{BOOKING_POLICY} Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+            <p class="zi-demo-small">For support, email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>
+          </div>
         </div>
       </section>
     </article>

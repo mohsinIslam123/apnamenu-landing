@@ -10,47 +10,32 @@ import '../styles/machine-s.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
+import {
+  BUNDLE_3Y, BUNDLE_1Y, SOFTWARE_ONLY, RENEWAL, BOOKING_POLICY, SETUP_POLICY, TAX_NOTE, NO_HARDWARE_TRIAL, CONTACT, ONSITE_VISIT,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, formatDateMDY } from '../lib/seo.js';
 
 const title = "Zipla Billing Machine Terms and Conditions for Users in India";
-const description = "Read the Zipla Billing Machine Terms and Conditions for users in India, including eligibility, trials, pricing, refunds, acceptable use, privacy and account termination.";
-const canonical = "https://zipla.in/terms-and-conditions/";
+const description = "Read the Zipla Billing Machine Terms and Conditions for users in India, including eligibility, the software-only trial, bundle pricing, booking, refunds, acceptable use, privacy and account termination.";
+const path = "/terms-and-conditions/";
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
 
 const termsFaqs = [
   { question: "Who can use Zipla Billing Machine?", answer: "These Terms say that users must be at least 18, act for a business, provide accurate registration information and comply with applicable laws." },
-  { question: "Does Zipla Billing Machine offer a free trial?", answer: "Yes. These Terms state that Zipla Billing Machine offers a 14-day free trial with no credit card or payment required to begin." },
-  { question: "What are the current Zipla Billing Machine plan prices?", answer: "The Complete plan is ₹4,999 per year or ₹11,999 for a 3-year prepaid term. Guided online setup and online training are included." },
-  { question: "What does the Terms refund policy say?", answer: "These Terms state a 7-day refund window for paid subscriptions, subject to the conditions listed in the Refund Policy section." },
-  { question: "How can I stop using Zipla Billing Machine or request account deletion?", answer: "You may stop using Zipla Billing Machine at any time. To request account and data deletion, email kabir@zipla.in as stated in these Terms." },
+  { question: "Does Zipla Billing Machine offer a free trial?", answer: `Only for the software-only plan. These Terms state that the software-only plan (${SOFTWARE_ONLY.perYear}) starts with a 14-day free trial with no credit card or payment required. ${NO_HARDWARE_TRIAL}` },
+  { question: "What are the current Zipla Billing Machine prices?", answer: `The 3-Year Bundle is ${BUNDLE_3Y.priceText} and the 1-Year Bundle is ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth thermal printer. Software renewal and the software-only plan are ${RENEWAL.perYear}. ${SETUP_POLICY}. ${TAX_NOTE}` },
+  { question: "What does the Terms refund policy say?", answer: "These Terms state a 7-day refund window for paid software subscriptions, subject to the conditions listed in the Refund Policy section. Hardware damaged in transit must be reported within 48 hours of delivery with an uncut unboxing video." },
+  { question: "How can I stop using Zipla Billing Machine or request account deletion?", answer: `You may stop using Zipla Billing Machine at any time. To request account and data deletion, email ${CONTACT.email} as stated in these Terms.` },
   { question: "Where can I read Zipla Billing Machine privacy practices?", answer: "Read the Zipla Billing Machine Privacy Policy, which these Terms incorporate by reference for the collection and use of personal data." },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://zipla.in/terms-and-conditions/",
-      "url": "https://zipla.in/terms-and-conditions/",
-      "name": title,
-      "description": description,
-      "isPartOf": { "@id": "https://zipla.in/#website" },
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zipla.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Terms and Conditions", "item": "https://zipla.in/terms-and-conditions/" }
-        ]
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://zipla.in/terms-and-conditions/#faq",
-      "mainEntity": termsFaqs.map((faq) => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
-      }))
-    }
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [["Terms and Conditions", path]]),
+    faqNode(path, termsFaqs),
   ]
 };
 ---
@@ -65,9 +50,9 @@ const jsonLd = {
       <div class="zr-read">
         <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine</p>
         <h1 class="zb-h1 zr-h1">Zipla Billing Machine <span class="zb-hl">Terms and Conditions</span></h1>
-        <p class="zi-dateline">Last updated: August 13, 2026 &nbsp;|&nbsp; Effective: August 13, 2026</p>
-        <p><strong>Key takeaway:</strong> These Terms and Conditions explain the service, trial, subscription, refund, acceptable-use, account and contact terms stated for Zipla Billing Machine.</p>
-        <p><strong>Who this is for:</strong> people who visit, register for or use Zipla Billing Machine on behalf of a business. <strong>Use these Terms when:</strong> you want to understand the conditions that apply before starting a trial, subscribing, managing an account or contacting ZIPLA.</p>
+        <p class="zi-dateline">Last updated &amp; effective for new orders: <time datetime={updated}>{formatDateMDY(updated)}</time>. Existing subscribers receive 15 days' prior email notice for material changes per Section 12.</p>
+        <p><strong>Key takeaway:</strong> These Terms and Conditions explain the service, hardware bundle, software-only trial, subscription, refund, acceptable-use, account and contact terms stated for Zipla Billing Machine.</p>
+        <p><strong>Who this is for:</strong> people who visit, register for or use Zipla Billing Machine on behalf of a business. <strong>Use these Terms when:</strong> you want to understand the conditions that apply before booking a bundle, starting the software-only trial, subscribing, managing an account or contacting ZIPLA.</p>
 
         <p>These Terms and Conditions ("Terms") govern your access to and use of <strong>Zipla Billing Machine</strong>, operated by ZIPLA ("we", "us", "our"), accessible at <a href="https://app.zipla.in">app.zipla.in</a> and via our Android application.</p>
 
@@ -89,40 +74,44 @@ const jsonLd = {
         <ul>
           <li>Keeping your password secure and confidential</li>
           <li>All activity that occurs under your account</li>
-          <li>Notifying us immediately at <a href="mailto:kabir@zipla.in">kabir@zipla.in</a> if you suspect unauthorized access</li>
+          <li>Notifying us immediately at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> if you suspect unauthorized access</li>
         </ul>
         <p>We reserve the right to suspend or terminate accounts that provide false information, violate these Terms, or are used for fraudulent purposes.</p>
 
         <h2>3. Does Zipla Billing Machine offer a free trial?</h2>
-        <p><strong>Short answer:</strong> These Terms state that Zipla Billing Machine offers a <strong>14-day free trial</strong> with no credit card or payment required to start.</p>
+        <p><strong>Short answer:</strong> These Terms state that the software-only plan ({SOFTWARE_ONLY.perYear}) offers a <strong>14-day free trial</strong> with no credit card or payment required to start. The trial applies only to the software-only plan; the hardware bundles have no free trial.</p>
         <p>After the trial period ends, you must subscribe to a paid plan to continue using the service. Trial accounts that are not converted to paid plans will be automatically deactivated. Trial data may be retained for 30 days after deactivation, after which it will be permanently deleted.</p>
 
         <h2>4. How do Zipla Billing Machine subscriptions and payments work?</h2>
-        <p><strong>Short answer:</strong> These Terms list the Complete plan annual and 3-year prepaid terms, payment processing details and manual renewal terms below.</p>
+        <p><strong>Short answer:</strong> These Terms list the hardware bundle prices, the software renewal and software-only price, booking and payment details and manual renewal terms below.</p>
 
-        <h3>a) What are the Zipla Billing Machine plan prices?</h3>
+        <h3>a) What are the Zipla Billing Machine prices?</h3>
         <ul>
-          <li><strong>Complete plan:</strong> ₹4,999 per year</li>
-          <li><strong>Complete plan — 3-year prepaid term:</strong> ₹11,999 for 3 years</li>
-          <li><strong>Setup and training:</strong> Guided online setup and online training are included.</li>
+          <li><strong>{BUNDLE_3Y.name}:</strong> {BUNDLE_3Y.priceText} ({BUNDLE_3Y.includes})</li>
+          <li><strong>{BUNDLE_1Y.name}:</strong> {BUNDLE_1Y.priceText} ({BUNDLE_1Y.includes})</li>
+          <li><strong>Software renewal after a bundle's included term:</strong> {RENEWAL.perYear}</li>
+          <li><strong>Software-only plan:</strong> {SOFTWARE_ONLY.perYear}, {SOFTWARE_ONLY.forWho}</li>
+          <li><strong>Setup and training:</strong> Guided online setup and online training are included. An optional in-person onboarding visit in Delhi NCR costs {ONSITE_VISIT.text}.</li>
         </ul>
-        <p>All prices are in Indian Rupees (INR) and are inclusive of applicable taxes. Pricing is subject to change with at least 30 days advance notice to existing subscribers.</p>
+        <p>All prices are in Indian Rupees (INR). {TAX_NOTE} Pricing is subject to change with at least 30 days advance notice to existing subscribers.</p>
 
-        <h3>b) How are subscription payments processed?</h3>
-        <p>All payments are processed through <strong>Razorpay</strong>, a licensed payment aggregator in India. We do not store your payment card or UPI credentials. By making a payment, you also agree to Razorpay's <a href="https://razorpay.com/terms/" target="_blank" rel="noopener">Terms of Service</a>.</p>
+        <h3>b) How are bundle bookings and subscription payments processed?</h3>
+        <p>Hardware bundles are booked on WhatsApp. {BOOKING_POLICY} See the <a href="/shipping-policy/">Shipping Policy</a> for dispatch and delivery.</p>
+        <p>Online subscription payments are processed through <strong>Razorpay</strong>, a licensed payment aggregator in India. We do not store your payment card or UPI credentials. By making a payment, you also agree to Razorpay's <a href="https://razorpay.com/terms/" target="_blank" rel="noopener">Terms of Service</a>.</p>
 
         <h3>c) Do subscriptions renew automatically?</h3>
         <p>Subscriptions do not auto-renew. You will receive an email reminder before your subscription expires. You must manually renew to continue using the service after your subscription period ends.</p>
 
         <h2>5. What does the Zipla Billing Machine refund policy say?</h2>
-        <p><strong>Short answer:</strong> These Terms state a 7-day refund window for paid subscriptions, subject to the conditions listed below.</p>
-        <p>We offer a <strong>7-day refund window</strong> from the date of payment for paid subscriptions, subject to the following conditions:</p>
+        <p><strong>Short answer:</strong> These Terms state a 7-day refund window for paid software subscriptions, subject to the conditions listed below. Hardware bundles follow the damage, warranty and returns terms in the <a href="/refund-policy/">Refund Policy</a>.</p>
+        <p>We offer a <strong>7-day refund window</strong> from the date of payment for paid software subscriptions, subject to the following conditions:</p>
         <ul>
-          <li>Refund request must be submitted within 7 days of payment via email to <a href="mailto:kabir@zipla.in">kabir@zipla.in</a></li>
+          <li>Refund request must be submitted within 7 days of payment via email to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
           <li>No refunds for partial periods — we do not prorate subscriptions</li>
           <li>Refunds will be processed within 7–10 working days to the original payment method</li>
         </ul>
         <p>We reserve the right to decline refund requests that show clear signs of abuse of this policy.</p>
+        <p>If a hardware bundle arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos; we send a free replacement.</p>
 
         <h2>6. What is acceptable use of Zipla Billing Machine?</h2>
         <p><strong>Short answer:</strong> Zipla Billing Machine may be used only for lawful business purposes. These Terms list actions that users must not take.</p>
@@ -166,7 +155,7 @@ const jsonLd = {
         <p><strong>Short answer:</strong> You may stop using Zipla Billing Machine at any time and request account deletion by email. These Terms also list the situations in which ZIPLA may suspend or terminate an account.</p>
 
         <h3>How can you end your account?</h3>
-        <p>You may stop using Zipla Billing Machine at any time. To delete your account and data, email us at <a href="mailto:kabir@zipla.in">kabir@zipla.in</a>. Subscription fees already paid are non-refundable beyond the 7-day refund window.</p>
+        <p>You may stop using Zipla Billing Machine at any time. To delete your account and data, email us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. Subscription fees already paid are non-refundable beyond the 7-day refund window.</p>
 
         <h3>When can ZIPLA terminate an account?</h3>
         <p>We may terminate or suspend your account without prior notice if you:</p>
@@ -184,15 +173,15 @@ const jsonLd = {
         <h2>13. Which law governs these Terms and Conditions?</h2>
         <p><strong>Short answer:</strong> These Terms state that Indian law governs and that disputes are subject to the jurisdiction described below.</p>
         <p>These Terms are governed by the laws of India. Any disputes arising out of or relating to these Terms or your use of Zipla Billing Machine shall be subject to the exclusive jurisdiction of the courts in Uttar Pradesh, India.</p>
-        <p>Before initiating legal action, we encourage you to contact us at <a href="mailto:kabir@zipla.in">kabir@zipla.in</a> to resolve the issue informally. Most concerns are resolved within 5–7 working days.</p>
+        <p>Before initiating legal action, we encourage you to contact us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> to resolve the issue informally. Most concerns are resolved within 5–7 working days.</p>
 
         <h2>14. How can you contact ZIPLA about these Terms?</h2>
-        <p><strong>Short answer:</strong> For questions about these Terms, email kabir@zipla.in.</p>
+        <p><strong>Short answer:</strong> For questions about these Terms, email {CONTACT.email}.</p>
         <p>For any questions about these Terms:</p>
         <div class="zr-contact">
           <p><strong>ZIPLA</strong><br />
           Uttar Pradesh, India<br />
-          Email: <a href="mailto:kabir@zipla.in">kabir@zipla.in</a></p>
+          Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
         </div>
 
         <section aria-labelledby="terms-faq-title">

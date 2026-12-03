@@ -4,6 +4,8 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBandS from '../components/MachineBandS.jsx';
 import FaqList from '../components/FaqList.jsx';
+import { SOFTWARE_ONLY, CONTACT, NO_HARDWARE_TRIAL, BUNDLE_3Y, BUNDLE_1Y, BOOKING_TOKEN, TOKEN_REFUND_POLICY } from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/machine-s.css';
@@ -12,60 +14,44 @@ import '../styles/inner.css';
 import '../styles/reading.css';
 
 const title = 'Zipla Billing Machine Cancellation & Refund Policy';
-const description = 'Zipla Billing Machine Cancellation & Refund Policy explains the 14-day free trial, 7-day refund window, eligibility conditions and request process.';
-const canonical = 'https://zipla.in/refund-policy/';
+const description = 'Zipla Billing Machine Cancellation & Refund Policy: the 14-day free trial of the software-only plan, the 7-day refund window for software subscriptions, hardware damage reporting within 48 hours and the warranty.';
+const path = '/refund-policy/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
 
 const refundFaqs = [
   {
     question: 'What is the Zipla Billing Machine Cancellation & Refund Policy?',
-    answer: 'The Zipla Billing Machine Cancellation & Refund Policy explains the 14-day free trial, the conditions for requesting a refund after payment and how to request cancellation or a refund.',
+    answer: 'The Zipla Billing Machine Cancellation & Refund Policy explains the 14-day free trial of the software-only plan, the conditions for requesting a refund of a software subscription, how to report hardware damaged in transit and how to request cancellation or a refund.',
   },
   {
     question: 'Does Zipla Billing Machine offer a free trial?',
-    answer: 'Yes. Zipla Billing Machine offers a 14-day free trial with no credit card or payment required to begin.',
+    answer: `Only for the software-only plan (${SOFTWARE_ONLY.perYear}): it starts with a 14-day free trial, with no credit card or payment required. ${NO_HARDWARE_TRIAL}`,
   },
   {
     question: 'How do I request a Zipla Billing Machine refund?',
-    answer: 'Email kabir@zipla.in from your registered email address within 7 days of payment. Include your business name, registered phone number, payment date and a short reason for the request.',
+    answer: `Email ${CONTACT.email} from your registered email address within 7 days of payment. Include your business name, registered phone number, payment date and a short reason for the request.`,
   },
   {
     question: 'Can I get a refund after the 7-day window?',
     answer: 'No. After 7 days from payment, the current paid subscription is non-refundable. You may still contact Zipla Billing Machine to cancel future use of the service.',
+  },
+  {
+    question: `Is the ${BOOKING_TOKEN.text} booking token refundable?`,
+    answer: TOKEN_REFUND_POLICY,
+  },
+  {
+    question: 'What if my Zipla Billing Machine arrives damaged?',
+    answer: 'Report it within 48 hours of delivery with an uncut unboxing video and photos. We send a free replacement.',
   },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': canonical,
-      url: canonical,
-      name: title,
-      description,
-      isPartOf: { '@id': 'https://zipla.in/#website' },
-      about: { '@id': 'https://zipla.in/#software' },
-      inLanguage: 'en-IN',
-      dateModified: '2026-08-25',
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-        { '@type': 'ListItem', position: 2, name: 'Cancellation & Refund Policy', item: canonical },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${canonical}#faq`,
-      mainEntity: refundFaqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Cancellation & Refund Policy', path]]),
+    faqNode(path, refundFaqs),
   ],
 };
 ---
@@ -80,18 +66,18 @@ const jsonLd = {
       <div class="zr-read">
         <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine</p>
         <h1 class="zb-h1 zr-h1">Zipla Billing Machine Cancellation &amp; <span class="zb-hl">Refund Policy</span></h1>
-        <p class="zi-dateline">Last updated: <time datetime="2026-08-25">August 25, 2026</time></p>
-        <p><strong>Key takeaway:</strong> Zipla Billing Machine offers a 14-day free trial. A paid subscription may qualify for a full refund when the request is made within 7 days of payment and meets the conditions below.</p>
-        <p><strong>Who this is for:</strong> Zipla Billing Machine trial users and paid subscribers. <strong>Use this policy when:</strong> you are deciding whether to purchase, cancel a subscription or request a refund.</p>
+        <p class="zi-dateline">Last updated: <time datetime={updated}>{formatDate(updated)}</time></p>
+        <p><strong>Key takeaway:</strong> The 14-day free trial applies only to the software-only plan ({SOFTWARE_ONLY.perYear}). A paid software subscription may qualify for a full refund when the request is made within 7 days of payment and meets the conditions below. The hardware bundles ({BUNDLE_3Y.priceText} and {BUNDLE_1Y.priceText}) have no free trial; transit damage must be reported within 48 hours of delivery with an uncut unboxing video.</p>
+        <p><strong>Who this is for:</strong> software-only trial users, paid subscribers and Zipla Billing Machine bundle buyers. <strong>Use this policy when:</strong> you are deciding whether to purchase, cancel a subscription or request a refund.</p>
 
         <p>A cancellation and refund policy is a set of rules that explains how a subscriber can stop using a service and when a refund request can be considered. This Zipla Billing Machine Cancellation &amp; Refund Policy applies to paid Zipla Billing Machine subscriptions and should be read with the <a href="/terms-and-conditions/">Zipla Billing Machine Terms and Conditions</a>.</p>
 
         <h2>Does Zipla Billing Machine offer a free trial?</h2>
-        <p><strong>Short answer:</strong> Yes. Zipla Billing Machine offers a 14-day free trial with no credit card or payment required to begin.</p>
-        <p>Use the trial to assess whether the Zipla Billing Machine workflow fits your business before purchasing a paid subscription.</p>
+        <p><strong>Short answer:</strong> Only for the software-only plan ({SOFTWARE_ONLY.perYear}, {SOFTWARE_ONLY.forWho}). It starts with a 14-day free trial, with no credit card or payment required. {NO_HARDWARE_TRIAL}</p>
+        <p>Use the trial to assess whether the Zipla Billing Machine workflow fits your business before purchasing a paid software subscription.</p>
 
         <h2>When can you request a refund?</h2>
-        <p><strong>Short answer:</strong> A paid subscription may qualify for a full refund request made within 7 days of payment, subject to every condition below.</p>
+        <p><strong>Short answer:</strong> A paid software subscription may qualify for a full refund request made within 7 days of payment, subject to every condition below. Hardware bundles follow the warranty and returns section further down.</p>
         <div>
           <h3>Refund eligibility checklist</h3>
           <div class="zb-table-wrap">
@@ -101,8 +87,8 @@ const jsonLd = {
             </thead>
             <tbody>
               <tr><th scope="row">Request timing</th><td>Send the refund request within <strong>7 days</strong> of payment.</td></tr>
-              <tr><th scope="row">Where to send it</th><td>Email <a href="mailto:kabir@zipla.in">kabir@zipla.in</a> from your registered email address.</td></tr>
-              <tr><th scope="row">3-year prepaid term</th><td>The Complete plan 3-year prepaid term is non-refundable after the same 7-day refund window.</td></tr>
+              <tr><th scope="row">Where to send it</th><td>Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> from your registered email address.</td></tr>
+              <tr><th scope="row">Hardware bundles</th><td>The 3-Year and 1-Year Bundles are covered by the warranty and returns section below, not by this software refund window. {TOKEN_REFUND_POLICY}</td></tr>
               <tr><th scope="row">Partial periods</th><td>Zipla Billing Machine does not prorate subscriptions, so no refund is available for a partial period.</td></tr>
             </tbody>
           </table>
@@ -111,7 +97,7 @@ const jsonLd = {
         <p>Zipla Billing Machine may decline a request where there are clear signs of abuse of this policy.</p>
 
         <h2>How do you cancel a subscription or request a refund?</h2>
-        <p><strong>Short answer:</strong> Email <a href="mailto:kabir@zipla.in">kabir@zipla.in</a> with the account and payment details needed to identify your request.</p>
+        <p><strong>Short answer:</strong> Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> with the account and payment details needed to identify your request.</p>
         <ol>
           <li>Send the request from your registered email address.</li>
           <li>State whether you are requesting a cancellation or a refund.</li>
@@ -135,17 +121,19 @@ const jsonLd = {
         <h2>How can you contact Zipla Billing Machine about this policy?</h2>
         <div class="zr-contact">
           <p><strong>ZIPLA Support</strong><br />
-          Email: <a href="mailto:kabir@zipla.in">kabir@zipla.in</a></p>
+          Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
         </div>
 
         <h2>Zipla Billing Machine: warranty and returns</h2>
-        <p>The Zipla Billing Machine has a 1-year manufacturing warranty on the printer motherboard, with repair support. The warranty starts on the delivery date. Physical damage, water damage and burn damage are not covered. If the hardware has a manufacturing defect, it is replaced within 7 days of delivery.</p>
-        <p>For the Zipla Billing Machine, there is no return and no refund after the hardware is dispatched or after the Zipla Billing Machine licence is activated. Software-only plans follow the refund terms above.</p>
+        <p>If the Zipla Billing Machine arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos. We send a free replacement.</p>
+        <p>Both bundles have a 1-year manufacturing warranty on the printer motherboard, with repair support. The warranty starts on the delivery date. Physical damage, water damage and burn damage are not covered.</p>
+        <p>{TOKEN_REFUND_POLICY}</p>
+        <p>Once the Zipla Billing Machine has been delivered and accepted, or its licence has been activated, there is no return and no refund, apart from the transit-damage and warranty cover above. Software-only plans follow the refund terms above.</p>
         <p>See what comes in the box on the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a> page.</p>
 
         <section aria-labelledby="refund-faq-title">
         <h2 id="refund-faq-title">Cancellation and Refund Policy FAQs</h2>
-        <p>These concise answers repeat the visible policy rules for people deciding whether to start a trial, buy a plan, cancel or request a refund.</p>
+        <p>These concise answers repeat the visible policy rules for people deciding whether to start the software-only trial, book a bundle, cancel or request a refund.</p>
           <FaqList faqs={refundFaqs} heading="h3" />
         </section>
 

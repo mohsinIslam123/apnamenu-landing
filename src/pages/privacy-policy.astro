@@ -10,10 +10,12 @@ import '../styles/machine-s.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
+import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 
 const title = "Privacy Policy for Zipla Billing Machine Users in India";
 const description = "Read the Zipla Billing Machine Privacy Policy for users of our website and restaurant billing software in India, including data collection, use, rights and contact details.";
-const canonical = "https://zipla.in/privacy-policy/";
+const path = "/privacy-policy/";
+const canonical = `https://zipla.in${path}`;
 
 const privacyFaqs = [
   { question: "What information does this Privacy Policy cover?", answer: "This policy describes account, business, payment, usage and website-analytics information listed on this page." },
@@ -26,30 +28,9 @@ const privacyFaqs = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://zipla.in/privacy-policy/",
-      "url": "https://zipla.in/privacy-policy/",
-      "name": title,
-      "description": description,
-      "isPartOf": { "@id": "https://zipla.in/#website" },
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://zipla.in/" },
-          { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://zipla.in/privacy-policy/" }
-        ]
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://zipla.in/privacy-policy/#faq",
-      "mainEntity": privacyFaqs.map((faq) => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": { "@type": "Answer", "text": faq.answer }
-      }))
-    }
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [["Privacy Policy", path]]),
+    faqNode(path, privacyFaqs),
   ]
 };
 ---
@@ -136,10 +117,14 @@ const jsonLd = {
         <p><strong>Short answer:</strong> This policy says account and business data is retained while an account is active, with deletion and record-retention details described below.</p>
         <p>We may retain your account and business data while the account is active and for as long as needed for the purposes described in this policy. If you request deletion, we will review the request and applicable legal, accounting or operational obligations before confirming what can be deleted. This policy does not promise a fixed deletion timeline or retention period.</p>
 
-        <h2 id="zipla-pos-app">Zipla POS Android app: data collected and account deletion</h2>
-        <p><strong>Short answer:</strong> Zipla POS is the restaurant billing app published by ZIPLA. It collects the data below, sends it over HTTPS, does not sell it, and lets the owner request account deletion.</p>
-        <p>For the Zipla POS app, ZIPLA collects: the owner's <strong>name</strong>, <strong>email address</strong> and <strong>phone number</strong>; the <strong>Restaurant Slug</strong> (the restaurant's user ID); and the business records you enter, such as the restaurant profile, menu, tables and orders and billing records. Data is encrypted in transit using HTTPS. ZIPLA does not sell this data to any third party.</p>
-        <p><strong>Account deletion:</strong> The owner can request deletion of the account and its data inside the app (Restaurant Settings &rarr; Account &amp; Data) or by email to <a href="mailto:support@zipla.in">support@zipla.in</a>. The steps, the list of deleted data and the data retained under Indian law are on the <a href="/delete-account/">Zipla POS account deletion page</a>. For any privacy question about Zipla POS, email <a href="mailto:support@zipla.in">support@zipla.in</a>.</p>
+        {/* Google Play compliance: the Play Store name of the Android app may appear only inside nodes marked
+            data-playstore-app-name (scripts/verify-geo.mjs strips exactly these before its banned-word scan). */}
+        <section data-playstore-app-name aria-labelledby="zipla-pos-app">
+          <h2 id="zipla-pos-app">Zipla POS Android app: data collected and account deletion</h2>
+          <p><strong>Short answer:</strong> Zipla POS is the restaurant billing app published by ZIPLA. It collects the data below, sends it over HTTPS, does not sell it, and lets the owner request account deletion.</p>
+          <p>For the Zipla POS app, ZIPLA collects: the owner's <strong>name</strong>, <strong>email address</strong> and <strong>phone number</strong>; the <strong>Restaurant Slug</strong> (the restaurant's user ID); and the business records you enter, such as the restaurant profile, menu, tables and orders and billing records. Data is encrypted in transit using HTTPS. ZIPLA does not sell this data to any third party.</p>
+          <p><strong>Account deletion:</strong> The owner can request deletion of the account and its data inside the app (Restaurant Settings &rarr; Account &amp; Data) or by email to <a href="mailto:support@zipla.in">support@zipla.in</a>. The steps, the list of deleted data and the data retained under Indian law are on the <a href="/delete-account/">Zipla POS account deletion page</a>. For any privacy question about Zipla POS, email <a href="mailto:support@zipla.in">support@zipla.in</a>.</p>
+        </section>
 
         <h2>Which third-party services process or host data?</h2>
         <p><strong>Short answer:</strong> This policy names the third-party services below and links to provider policies where relevant.</p>

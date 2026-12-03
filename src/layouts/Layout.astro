@@ -1,5 +1,6 @@
 ---
 import '../styles/zipla.css';
+import { websiteNode, organizationNode, softwareNode, productNode, serializeJsonLd, PRODUCT_ID, SOFTWARE_ID } from '../lib/seo.js';
 
 interface Props {
   title?: string;
@@ -10,12 +11,15 @@ interface Props {
   robots?: string;
   jsonLd?: object;
   zp?: boolean;
-  /** Render the Product schema (₹4,999 hardware bundle). Only for pages that visibly show that offer. */
+  /** Render the Product schema (both hardware bundles). Only for pages that visibly show those offers. */
   includeProductSchema?: boolean;
-  /** Render the SoftwareApplication schema (₹4,999/year and ₹11,999/3-year plans). Only for pages that visibly price those plans. */
+  /** Render the SoftwareApplication schema (software-only plan). Only for pages that visibly price that plan. */
   includeSoftwareSchema?: boolean;
   /** LCP image only. Same srcSet/sizes strings the page's <img> uses (build them once, see src/lib/heroMedia.js). */
   preloadImage?: { src: string; srcSet: string; sizes: string };
+  /** Only for the Play Store compliance pages: the title and description name the "Zipla POS" Android app, so they carry
+      data-playstore-app-name and scripts/verify-geo.mjs leaves them out of the banned-word scan. */
+  playstoreAppName?: boolean;
 }
 
 const {
@@ -30,105 +34,24 @@ const {
   includeProductSchema = false,
   includeSoftwareSchema = false,
   preloadImage,
+  playstoreAppName = false,
 } = Astro.props;
 
-const allGlobalNodes = [
-  {
-    "@type": "WebSite",
-    "@id": "https://zipla.in/#website",
-    "name": "Zipla Billing Machine",
-    "url": "https://zipla.in/",
-    "publisher": { "@id": "https://zipla.in/#organization" }
-  },
-  {
-    "@type": "Organization",
-    "@id": "https://zipla.in/#organization",
-    "name": "ZIPLA",
-    "alternateName": "Zipla Billing Machine",
-    "url": "https://zipla.in/",
-    "areaServed": { "@type": "Country", "name": "India" },
-    "logo": { "@type": "ImageObject", "url": "https://zipla.in/zipla-logo.webp" },
-    "email": "kabir@zipla.in",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "email": "kabir@zipla.in",
-      "telephone": "+91 7817851009"
-    }
-  },
-  {
-    "@type": "SoftwareApplication",
-    "@id": "https://zipla.in/#software",
-    "name": "Zipla Billing Machine billing software",
-    "url": "https://zipla.in/",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web Browser",
-    "description": "Restaurant billing and ordering software for Indian food businesses with Mobile POS, barcode inventory, automatic GST calculation, Table QR Ordering, Customer QR Home Ordering, live order tracking, Bluetooth thermal printing and offline billing after the menu loads.",
-    "featureList": [
-      "Counter POS billing and invoice generation",
-      "Mobile POS support",
-      "Staff roles",
-      "Barcode scanning to add packaged products to inventory",
-      "Automatic GST calculation using configured rates",
-      "Offline billing after the menu loads",
-      "Online payments through the restaurant's own Razorpay account when online",
-      "Table QR Ordering",
-      "Customer QR Home Ordering",
-      "Kitchen Display System and cashier-to-kitchen handoff",
-      "Sales analytics and day-close reports",
-      "WhatsApp bill sharing",
-      "Bluetooth thermal printing on compatible 58mm and 80mm printers"
-    ],
-    "author": { "@id": "https://zipla.in/#organization" },
-    "offers": [
-      { "@type": "Offer", "url": "https://zipla.in/pricing/", "price": "4999", "priceCurrency": "INR", "name": "Software-only Complete plan — 1 year", "description": "Billing software only, without the printer. ₹4,999 per year; also the renewal price after the 12 months included with the Zipla Billing Machine bundle." },
-      { "@type": "Offer", "url": "https://zipla.in/pricing/", "price": "11999", "priceCurrency": "INR", "name": "Software-only Complete plan — 3 years prepaid", "description": "Billing software only, without the printer. ₹11,999 for a 3-year prepaid term." }
-    ]
-  },
-  {
-    "@type": "Product",
-    "@id": "https://zipla.in/#product",
-    "name": "Zipla Billing Machine",
-    "url": "https://zipla.in/zipla-billing-machine/",
-    "image": "https://zipla.in/images/hero-printer-billing-machine.webp",
-    "description": "Zipla Billing Machine: a 58mm portable Bluetooth thermal printer with 12 months of billing software for ₹4,999. 6 to 8 hours of battery backup, a charging cable/charger and 2 sample thermal paper rolls are included, with a 1-year manufacturing warranty on the printer motherboard (physical, water and burn damage are not covered).",
-    "category": "Bluetooth thermal printer with billing software",
-    "brand": { "@type": "Brand", "name": "ZIPLA" },
-    "manufacturer": { "@id": "https://zipla.in/#organization" },
-    "additionalProperty": [
-      { "@type": "PropertyValue", "name": "Printer type", "value": "58mm portable Bluetooth thermal printer (no ink or cartridge required)" },
-      { "@type": "PropertyValue", "name": "Battery backup", "value": "6 to 8 hours" },
-      { "@type": "PropertyValue", "name": "Included in the box", "value": "58mm Bluetooth thermal printer, charging cable/charger, 2 sample thermal paper rolls" },
-      { "@type": "PropertyValue", "name": "Billing software included", "value": "12 months" },
-      { "@type": "PropertyValue", "name": "Warranty", "value": "1-year manufacturing warranty on the printer motherboard, with repair support. Physical, water and burn damage are not covered." }
-    ],
-    "offers": {
-      "@type": "Offer",
-      "url": "https://zipla.in/zipla-billing-machine/",
-      "name": "Zipla Billing Machine — printer + 12 months billing software",
-      "price": "4999",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "itemCondition": "https://schema.org/NewCondition",
-      "seller": { "@id": "https://zipla.in/#organization" },
-      "shippingDetails": {
-        "@type": "OfferShippingDetails",
-        "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "INR" },
-        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IN" }
-      }
-    }
-  }
-];
+// Spread onto the head elements that name the Play Store app (see the prop above). Empty everywhere else.
+const appNameAttr = playstoreAppName ? { 'data-playstore-app-name': '' } : {};
+
+// Site-wide nodes live in src/lib/seo.js (prices and offer facts come from src/lib/offer.js through it).
+const allGlobalNodes: Array<Record<string, unknown>> = [websiteNode, organizationNode, softwareNode, productNode];
 
 // Commercial schemas are opt-in per page, so only pages that visibly show the price render them:
-// Product (the ₹4,999 hardware bundle) and SoftwareApplication (the ₹4,999/year and ₹11,999/3-year plans).
+// Product (the two hardware bundles) and SoftwareApplication (the software-only plan).
 // Organization and WebSite are always rendered. Each node lives once, in allGlobalNodes above.
 const optionalNodeIds: Record<string, boolean> = {
-  "https://zipla.in/#product": includeProductSchema,
-  "https://zipla.in/#software": includeSoftwareSchema,
+  [PRODUCT_ID]: includeProductSchema,
+  [SOFTWARE_ID]: includeSoftwareSchema,
 };
 const omittedNodeIds = Object.keys(optionalNodeIds).filter((id) => !optionalNodeIds[id]);
-const globalGraph = allGlobalNodes.filter((node) => optionalNodeIds[node["@id"]] !== false);
+const globalGraph = allGlobalNodes.filter((node) => optionalNodeIds[node["@id"] as string] !== false);
 
 // A page graph can point at an optional node this page does not render (for example WebPage.about -> #software).
 // Drop those references so the rendered @graph never contains a dangling @id.
@@ -172,15 +95,15 @@ const GA_ID = 'G-48WXKXR3F1';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>{title}</title>
-  <meta name="description" content={description} />
+  <title {...appNameAttr}>{title}</title>
+  <meta name="description" content={description} {...appNameAttr} />
   {robots && <meta name="robots" content={robots} />}
 
   {canonical && (
     <>
       <!-- Open Graph -->
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={title} {...appNameAttr} />
+      <meta property="og:description" content={description} {...appNameAttr} />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={canonical} />
       <meta property="og:site_name" content="Zipla Billing Machine" />
@@ -192,8 +115,8 @@ const GA_ID = 'G-48WXKXR3F1';
 
       <!-- Twitter -->
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={title} {...appNameAttr} />
+      <meta name="twitter:description" content={description} {...appNameAttr} />
       <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:image:alt" content={ogImageAlt} />
 
@@ -204,7 +127,7 @@ const GA_ID = 'G-48WXKXR3F1';
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
 
 
   {/* LCP image. srcset and sizes come from the same object as the page's <img>, so the browser reuses this fetch. */}
@@ -484,15 +407,23 @@ const GA_ID = 'G-48WXKXR3F1';
           return;
         }
 
-        if (href.indexOf('https://wa.me/') === 0) {
-          window.ziplaTrack('whatsapp_click');
+        // Bundle booking links (WhatsApp) carry data-bundle from bookAttrs() in src/lib/offer.js. They send one
+        // bundle_booking_click and no whatsapp_click, so a booking is never counted twice. It counts intent to book,
+        // not a sale: value is the bundle price, not money received. ziplaTrack sends nothing without consent.
+        const bundleId = link.getAttribute('data-bundle');
+        if (bundleId) {
+          window.ziplaTrack('bundle_booking_click', {
+            bundle_id: bundleId,
+            value: Number(link.getAttribute('data-bundle-value')) || 0,
+            currency: 'INR',
+            cta_location: link.getAttribute('data-cta-location') || getCtaLocation(link),
+          });
+          return;
         }
 
-        // Buy now opens the Razorpay Payment Page. This counts intent to buy, not a sale.
-        if (href.indexOf('https://rzp.io/') === 0) {
-          if (event.ziplaBuyNowSent) return;
-          event.ziplaBuyNowSent = true;
-          window.ziplaTrack('buy_now_click', { cta_location: getCtaLocation(link) });
+        // Every other WhatsApp link (questions, contact page).
+        if (href.indexOf('https://wa.me/') === 0) {
+          window.ziplaTrack('whatsapp_click');
         }
       });
 

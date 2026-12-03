@@ -4,72 +4,61 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
+import { bookAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRINTER_BUNDLED, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_ANSWER,
+  OFFLINE_ANSWER, BOOKING_POLICY, TRIAL_SCOPE_NOTE,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/business.css';
 
-const title = 'Restaurant POS Billing Software for India | KDS & QR | Zipla Billing Machine';
-const description = 'Complete restaurant billing and ordering software for Indian table-service and counter restaurants. The Complete plan is ₹4,999/year or ₹11,999 for 3 years prepaid.';
-const canonical = 'https://zipla.in/restaurant-pos-software/';
+const path = '/restaurant-pos-software/';
+const canonical = `https://zipla.in${path}`;
+const title = 'Restaurant Billing Machine for India: POS Billing, KDS & QR | Zipla';
+const description = `Restaurant billing machine for Indian table-service and counter restaurants: 58mm Bluetooth printer with billing software, KDS and table QR ordering. 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}.`;
 
 const faqs = [
   {
-    question: 'What is restaurant POS billing software?',
-    answer: 'Restaurant POS billing software brings order taking, GST billing, kitchen handoff, payment tracking and daily review into one workflow. Zipla Billing Machine is built for Indian restaurant teams that need counter or table-service operations in one system.',
+    question: 'What is a restaurant billing machine?',
+    answer: `A restaurant billing machine is a thermal printer with billing software that handles order taking, GST billing, kitchen handoff, payment tracking and daily review in one workflow (often searched as restaurant POS billing software). ${PRODUCT_NAME} pairs a ${PRINTER_BUNDLED} with that software for Indian restaurant teams.`,
   },
   {
     question: 'Who is Zipla Billing Machine for?',
     answer: 'Zipla Billing Machine is for Indian restaurant owners and teams running counter service, table service, takeaway, QSR, dhaba or small multi-table operations. Choose the workflow around how orders move from customer to kitchen and bill.',
   },
   {
+    question: 'How much does a restaurant billing machine from Zipla cost?',
+    answer: PRICE_ANSWER,
+  },
+  {
     question: 'What does the Complete plan include for a restaurant?',
-    answer: 'The Complete plan includes counter billing, GST invoices, inventory with low-stock alerts, payment-mode tracking, staff roles, Kitchen Display System, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
+    answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, GST invoices, inventory with low-stock alerts, payment-mode tracking, staff roles, Kitchen Display System, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
   },
   {
     question: 'Can Zipla Billing Machine support table orders and kitchen handoff?',
     answer: 'Yes. Table QR ordering and the Kitchen Display System help move a table order into the kitchen queue. The kitchen team can use the KDS instead of relying on paper KOT slips.',
   },
   {
-    question: 'Can a restaurant use Zipla Billing Machine on an Android phone or tablet?',
-    answer: 'Yes. Zipla Billing Machine can be used on an Android phone or tablet. Bluetooth printing is supported when you need a printed bill; no dedicated POS hardware is required to begin.',
+    question: 'Can a restaurant use Zipla Billing Machine on an Android phone, tablet or Windows PC?',
+    answer: DEVICE_ANSWER,
+  },
+  {
+    question: 'Is there a free trial for restaurants?',
+    answer: TRIAL_ANSWER,
   },
   {
     question: 'What happens if the restaurant internet connection drops?',
-    answer: 'After the menu has loaded, you can create bills without an internet connection. UPI and online payments require connectivity. Full offline sync is on the roadmap.',
+    answer: OFFLINE_ANSWER,
   },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': canonical,
-      url: canonical,
-      name: title,
-      description,
-      isPartOf: { '@id': 'https://zipla.in/#website' },
-      about: { '@id': 'https://zipla.in/#software' },
-      inLanguage: 'en-IN',
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-        { '@type': 'ListItem', position: 2, name: 'Restaurant Billing Software', item: canonical },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${canonical}#faq`,
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Restaurant Billing Machine', path]]),
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -79,23 +68,24 @@ const jsonLd = {
 
   <main class="zb-page">
     <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span>Restaurant Billing Software</span>
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Restaurant Billing Machine</span>
     </nav>
 
     <section class="zb-wrap zb-hero" aria-labelledby="restaurant-hero-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Restaurant POS billing software for India</span>
-        <h1 id="restaurant-hero-title" class="zb-h1">Restaurant POS <span class="zb-hl">Billing Software</span> for India</h1>
-        <p class="zb-lede"><strong>Key takeaway:</strong> Restaurant POS Billing Software for India gives restaurant teams one connected workflow for orders, GST billing, kitchen handoff, payment tracking and daily review.</p>
-        <p class="zb-lede"><strong>Quick answer:</strong> Zipla Billing Machine is restaurant POS billing software for India, built for restaurant owners and teams handling counter billing, table service, kitchen orders, GST invoices and daily review.</p>
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Restaurant billing machine and POS billing for India</span>
+        <h1 id="restaurant-hero-title" class="zb-h1">Restaurant <span class="zb-hl">Billing Machine</span> for India</h1>
+        <p class="zb-lede"><strong>Key takeaway:</strong> The {PRODUCT_NAME} gives restaurant teams one connected workflow for orders, GST billing, kitchen handoff, payment tracking and daily review, with a 58mm Bluetooth thermal printer in the box. The 3-Year Bundle costs {BUNDLE_3Y.priceText}; the 1-Year Bundle costs {BUNDLE_1Y.priceText}.</p>
+        <p class="zb-lede"><strong>Quick answer:</strong> {PRODUCT_NAME} is a restaurant billing machine for India, built for owners and teams handling counter billing, table service, kitchen orders, GST invoices and daily review. {BOOKING_POLICY}</p>
         <div class="zb-btnrow">
-          <a class="zb-btn zb-btn-gold zb-btn-lg" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
-          <a class="zb-btn zb-btn-ghost zb-btn-lg" href="/#demo">Talk to us on WhatsApp</a>
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
+          ))}
         </div>
-        <ul class="zb-ticks" aria-label="Trial details">
-          <li>no credit card required</li>
-          <li>Android phone or tablet</li>
-          <li>Bluetooth printing supported</li>
+        <ul class="zb-ticks" aria-label="Device and printer support">
+          <li>Android &amp; Windows</li>
+          <li>58mm/80mm · Bluetooth or USB</li>
+          <li>Offline after the menu loads</li>
         </ul>
       </div>
       <figure class="zb-proof">
@@ -113,7 +103,7 @@ const jsonLd = {
       <MachineBand />
     </section>
 
-    <section class="zb-facts" aria-label="Restaurant POS capabilities">
+    <section class="zb-facts" aria-label="Restaurant billing machine capabilities">
       <div class="zb-wrap zb-chips">
         <div class="zb-chip"><strong>Counter and table service</strong><span>Use one workflow for billing and orders.</span></div>
         <div class="zb-chip"><strong>GST invoices</strong><span>Use configured CGST and SGST at billing.</span></div>
@@ -126,9 +116,9 @@ const jsonLd = {
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Definition and decision</span>
-          <h2 id="restaurant-definition-title" class="zb-h2">What is restaurant POS billing software?</h2>
-          <p class="zb-sec-p">Restaurant POS billing software is a system for taking orders, creating GST invoices, handing orders to the kitchen and reviewing daily operations. Use it when your team needs one connected workflow instead of separate paper KOTs, manual bills and payment notes.</p>
-          <p class="zb-sec-p zb-sec-p--links">If your operation is café-style or has a bakery counter, compare the dedicated <a href="/cafe-pos-software/">cafe billing software</a> and <a href="/bakery-billing-software/">bakery billing software</a> workflows before choosing a plan.</p>
+          <h2 id="restaurant-definition-title" class="zb-h2">What is a restaurant billing machine?</h2>
+          <p class="zb-sec-p">A restaurant billing machine is a thermal printer with billing software for taking orders, creating GST invoices, handing orders to the kitchen and reviewing daily operations; many owners search for it as restaurant POS billing. Use it when your team needs one connected workflow instead of separate paper KOTs, manual bills and payment notes. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundles</a>.</p>
+          <p class="zb-sec-p zb-sec-p--links">If your operation is café-style or has a bakery counter, compare the dedicated <a href="/cafe-pos-software/">cafe billing machine</a> and <a href="/bakery-billing-software/">bakery billing software</a> workflows before choosing a bundle.</p>
         </header>
 
         <div class="zb-decision">
@@ -145,7 +135,7 @@ const jsonLd = {
               <tbody>
                 <tr>
                   <th scope="row">Counter bills, GST invoices and stock alerts</th>
-                  <td><strong>Complete plan:</strong> Counter POS Billing, GST invoices, inventory with low-stock alerts, cash/UPI/card payment tracking and staff roles.</td>
+                  <td><strong>Complete plan:</strong> counter billing, GST invoices, inventory with low-stock alerts, cash/UPI/card payment tracking and staff roles.</td>
                 </tr>
                 <tr>
                   <th scope="row">Table orders, a kitchen queue and KOT printing</th>
@@ -153,7 +143,7 @@ const jsonLd = {
                 </tr>
                 <tr>
                   <th scope="row">A real purchase decision before committing</th>
-                  <td>Start the 14-day free trial with your own menu and one actual service flow; test counter billing first, then table and kitchen handoff if relevant.</td>
+                  <td>Already have a compatible printer? Use the software-only 14-day free trial with your own menu; test counter billing first, then table and kitchen handoff if relevant. Hardware bundles have no free trial.</td>
                 </tr>
               </tbody>
             </table>
@@ -188,7 +178,7 @@ const jsonLd = {
           </header>
           <p class="zb-sec-p">These features are most relevant where table service and kitchen coordination create avoidable delays or confusion; a counter-only restaurant can start with the billing workflow that fits its service model.</p>
           <ul class="zb-chk">
-            <li><strong>Counter-first service:</strong> use Counter POS Billing, GST invoices and payment-mode tracking for walk-in or takeaway bills.</li>
+            <li><strong>Counter-first service:</strong> use counter billing, GST invoices and payment-mode tracking for walk-in or takeaway bills.</li>
             <li><strong>Table-service handoff:</strong> allow table QR ordering when guests should browse and place their own orders.</li>
             <li><strong>Kitchen-side visibility:</strong> use KDS to keep kitchen orders in one queue.</li>
             <li><strong>Owner decision:</strong> use sales analytics and day-close reports after an actual service test.</li>
@@ -204,9 +194,9 @@ const jsonLd = {
     <section class="zb-sec" aria-labelledby="restaurant-trial-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Use the trial with your real service</span>
-          <h2 id="restaurant-trial-title" class="zb-h2">What should a restaurant test before choosing a POS plan?</h2>
-          <p class="zb-sec-p">Test one real service flow with your own menu. A useful decision comes from seeing whether staff can complete the actual counter, kitchen and billing handoffs your restaurant uses.</p>
+          <span class="zb-kicker">Software-only trial with your real service</span>
+          <h2 id="restaurant-trial-title" class="zb-h2">What should a restaurant test during the software-only free trial?</h2>
+          <p class="zb-sec-p">If you already own a compatible printer, test one real service flow with your own menu. A useful decision comes from seeing whether staff can complete the actual counter, kitchen and billing handoffs your restaurant uses.</p>
         </header>
         <div class="zb-steps">
           <article class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Set up familiar menu items</h3><p class="zb-steps-p">Add a few real starters, mains, beverages or takeaway items so your team can search for familiar products during the test.</p></article>
@@ -222,7 +212,7 @@ const jsonLd = {
         <header class="zb-head zb-faq-l">
           <span class="zb-kicker">Buyer questions</span>
           <h2 id="restaurant-faq-title" class="zb-h2">Restaurant billing software FAQs</h2>
-          <p class="zb-sec-p">Clear answers on restaurant use cases, plan fit, Android devices, table service and connectivity before you start a trial.</p>
+          <p class="zb-sec-p">Clear answers on restaurant use cases, the two bundles, Android and Windows devices, table service, the software-only trial and connectivity.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
@@ -232,15 +222,20 @@ const jsonLd = {
       <div class="zb-wrap">
         <div class="zb-related">
           <h2 id="restaurant-related-title" class="zb-h2">Explore related Zipla Billing Machine workflows</h2>
-          <p class="zb-sec-p">Need a different food-business flow? See <a href="/cafe-pos-software/">cafe billing software</a>, <a href="/bakery-billing-software/">bakery billing software</a>, <a href="/qsr-billing-software/">QSR billing software</a>, <a href="/dhaba-billing-software/">dhaba billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. <a href="/pricing/">See current pricing</a> before starting a trial.</p>
+          <p class="zb-sec-p">Need a different food-business flow? See the <a href="/cafe-pos-software/">cafe billing machine</a>, <a href="/bakery-billing-software/">bakery billing software</a>, <a href="/qsr-billing-software/">QSR billing software</a>, <a href="/dhaba-billing-software/">dhaba billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
         </div>
       </div>
     </section>
 
     <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Test Zipla Billing Machine with the way your restaurant actually serves.</h2><p class="zb-demo-p">Start a 14-day free trial online, or talk to us on WhatsApp to see counter billing, kitchen workflow and plan fit in context.</p></div>
-          <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Talk to us on WhatsApp</a></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Book the restaurant billing machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. Already have a compatible printer? {TRIAL_SCOPE_NOTE}</p></div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+          </div>
         </div>
       </section>
   </main>

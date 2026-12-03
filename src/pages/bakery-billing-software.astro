@@ -4,13 +4,19 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
+import { bookAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, OFFLINE_ANSWER, BOOKING_POLICY,
+  TRIAL_SCOPE_NOTE, RENEWAL,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/business.css';
 
 const title = 'Bakery Billing Software for India | Weight Billing | Zipla Billing Machine';
-const description = 'Bakery billing software for India for items sold by weight, piece or fixed price. Manage counter billing, GST invoices and payment marking with Zipla Billing Machine.';
-const canonical = 'https://zipla.in/bakery-billing-software/';
+const description = `Bakery billing machine and software for India for items sold by weight, piece or fixed price, with GST invoices and payment marking. 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}.`;
+const path = '/bakery-billing-software/';
+const canonical = `https://zipla.in${path}`;
 
 const faqs = [
   {
@@ -31,42 +37,20 @@ const faqs = [
   },
   {
     question: 'Does Zipla Billing Machine work without internet at a bakery counter?',
-    answer: 'After the menu has loaded, you can create bills without an internet connection. UPI and online payments require connectivity. Full offline sync is on the roadmap.',
+    answer: OFFLINE_ANSWER,
   },
   {
     question: 'How is Zipla Billing Machine priced for a bakery?',
-    answer: 'The Complete plan is ₹4,999 per year or ₹11,999 for a 3-year prepaid term, with a 14-day free trial and no credit card required. It includes counter billing, inventory with low-stock alerts, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
+    answer: `${PRICE_ANSWER} The Complete plan software includes counter billing, inventory with low-stock alerts, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.`,
   },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': canonical,
-      url: canonical,
-      name: title,
-      description,
-      isPartOf: { '@id': 'https://zipla.in/#website' },
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-        { '@type': 'ListItem', position: 2, name: 'Bakery Billing Software', item: canonical },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Bakery Billing Software', path]]),
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -76,7 +60,7 @@ const jsonLd = {
 
   <main class="zb-page">
     <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span> Bakery Billing Software</span>
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Bakery Billing Software</span>
     </nav>
 
     <article class="bakery-page-article">
@@ -85,15 +69,16 @@ const jsonLd = {
         <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Bakery billing software for India</span>
         <h1 id="bakery-hero-title" class="zb-h1">Bakery <span class="zb-hl">Billing Software</span> for India</h1>
         <p class="zb-lede"><strong>Key takeaway:</strong> Bakery Billing Software for India with weight billing gives owner-led retail bakeries one checkout flow for items sold by weight, piece or fixed price, plus GST invoices, payment marking and day-close review.</p>
-        <p class="zb-lede"><strong>Quick answer:</strong> Zipla Billing Machine is bakery billing software for India with weight billing, built for counter teams that bill cakes by weight, breads by piece and packaged goods at fixed prices in the same customer transaction.</p>
+        <p class="zb-lede"><strong>Quick answer:</strong> {PRODUCT_NAME} is a bakery billing machine for India with weight billing: a 58mm Bluetooth printer with billing software for counter teams that bill cakes by weight, breads by piece and packaged goods at fixed prices in the same transaction. 3-Year Bundle {BUNDLE_3Y.priceText}; 1-Year Bundle {BUNDLE_1Y.priceText}.</p>
         <div class="zb-btnrow">
-          <a class="zb-btn zb-btn-gold zb-btn-lg" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
-          <a class="zb-btn zb-btn-ghost zb-btn-lg" href="/#demo">Talk to us on WhatsApp</a>
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
+          ))}
         </div>
-        <ul class="zb-ticks" aria-label="Trial details">
-          <li>no credit card required</li>
-          <li>No dedicated POS hardware to begin</li>
-          <li>Bluetooth printing supported</li>
+        <ul class="zb-ticks" aria-label="Device and printer support">
+          <li>Android &amp; Windows</li>
+          <li>58mm/80mm · Bluetooth or USB</li>
+          <li>Offline after the menu loads</li>
         </ul>
       </div>
       <figure class="zb-proof">
@@ -140,7 +125,7 @@ const jsonLd = {
         <header class="zb-head">
           <span class="zb-kicker">Mixed-basket billing explained</span>
           <h2 id="bakery-workflow-title" class="zb-h2">What is bakery billing software for a retail counter?</h2>
-          <p class="zb-sec-p">Bakery billing software is a POS workflow for one checkout flow across products priced by weight, piece or a fixed amount. It is for retail bakery counters where a customer can buy a cake by weight, bread by piece and packaged goods in the same transaction.</p>
+          <p class="zb-sec-p">Bakery billing software is a billing workflow for one checkout flow across products priced by weight, piece or a fixed amount. It is for retail bakery counters where a customer can buy a cake by weight, bread by piece and packaged goods in the same transaction.</p>
         </header>
         <div class="zb-steps">
           <div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Add the item</h3><p class="zb-steps-p">Select the bakery item from your menu, whether it is sold by weight, piece or fixed price.</p></div>
@@ -148,7 +133,7 @@ const jsonLd = {
           <div class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Close and share the bill</h3><p class="zb-steps-p">Apply a discount when needed, mark cash or UPI payment, then print or share the bill with the customer on WhatsApp.</p></div>
           <div class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Review day close</h3><p class="zb-steps-p">Review sales, item-wise quantities and the cash versus UPI payment split at the end of the day.</p></div>
         </div>
-        <p class="zb-sec-p zb-sec-p--links">Need a different food-business workflow? Use our <a href="/cafe-pos-software/">cafe POS billing software guide</a> for counter and table service, <a href="/restaurant-pos-software/">restaurant POS billing software guide</a> for KDS and table flow, or <a href="/sweet-shop-billing/">sweet shop billing software guide</a> for a sweets-led counter. See the <a href="/faq/">Zipla Billing Machine FAQ</a> for product and trial answers.</p>
+        <p class="zb-sec-p zb-sec-p--links">Need a different food-business workflow? Use our <a href="/cafe-pos-software/">cafe billing machine guide</a> for counter and table service, <a href="/restaurant-pos-software/">restaurant billing machine guide</a> for KDS and table flow, or <a href="/sweet-shop-billing/">sweet shop billing software guide</a> for a sweets-led counter. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundles</a>, or see the <a href="/faq/">Zipla Billing Machine FAQ</a>.</p>
       </div>
     </section>
 
@@ -179,21 +164,21 @@ const jsonLd = {
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Choose the right bakery workflow</span>
-          <h2 id="bakery-fit-title" class="zb-h2">Which Zipla Billing Machine plan fits a bakery billing workflow?</h2>
-          <p class="zb-sec-p"><strong>Short answer:</strong> The Complete plan covers a retail counter with billing and low-stock alerts as well as QR ordering, KDS and day-close visibility.</p>
+          <h2 id="bakery-fit-title" class="zb-h2">Which Zipla Billing Machine bundle fits a bakery billing workflow?</h2>
+          <p class="zb-sec-p"><strong>Short answer:</strong> Both bundles include the same printer and the Complete plan software, which covers a retail counter with billing and low-stock alerts as well as QR ordering, KDS and day-close visibility. They differ only in the software period.</p>
         </header>
         <div class="zb-decision">
-          <h3 class="zb-h3">Bakery Complete plan decision</h3>
+          <h3 class="zb-h3">Bakery bundle decision</h3>
           <p class="zb-sec-p">Choose around the service workflow you need to run—not around a generic feature checklist.</p>
           <div class="zb-table-wrap">
             <table class="zb-wf zb-wf--3">
               <thead>
-                <tr><th scope="col">Bakery situation</th><th scope="col">Relevant Zipla Billing Machine workflow</th><th scope="col">Plan to consider</th></tr>
+                <tr><th scope="col">Bakery situation</th><th scope="col">Relevant Zipla Billing Machine workflow</th><th scope="col">Option to consider</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Retail bakery counter</th><td>Counter billing for weight, piece and fixed-price items, plus inventory with low-stock alerts.</td><td><strong>Complete plan</strong><br />₹4,999/year</td></tr>
-                <tr><th scope="row">Bakery with seating or a kitchen handoff</th><td>Add table QR ordering, Kitchen Display System, Bluetooth KOT auto-print, sales analytics and day-close reports.</td><td><strong>Complete plan</strong><br />₹11,999 / 3 years prepaid</td></tr>
-                <tr><th scope="row">Before committing</th><td>Test a real mixed basket using your own menu, then check the counter and owner workflow.</td><td><strong>14-day free trial</strong><br />no credit card required</td></tr>
+                <tr><th scope="row">Retail bakery counter</th><td>Counter billing for weight, piece and fixed-price items, plus inventory with low-stock alerts.</td><td><strong>{BUNDLE_1Y.short}</strong><br />{BUNDLE_1Y.priceText}, then {RENEWAL.perYear}</td></tr>
+                <tr><th scope="row">Bakery with seating or a kitchen handoff</th><td>Add table QR ordering, Kitchen Display System, Bluetooth KOT auto-print, sales analytics and day-close reports.</td><td><strong>{BUNDLE_3Y.short}</strong><br />{BUNDLE_3Y.priceText} for 3 years</td></tr>
+                <tr><th scope="row">Already own a compatible printer</th><td>Test a real mixed basket using your own menu, then check the counter and owner workflow.</td><td><strong>Software-only plan</strong><br />{SOFTWARE_ONLY.perYear}, 14-day free trial</td></tr>
               </tbody>
             </table>
           </div>
@@ -209,10 +194,10 @@ const jsonLd = {
     <section class="zb-sec zb-band" aria-labelledby="bakery-trial-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Use the trial with a real mixed basket</span>
-          <h2 id="bakery-trial-title" class="zb-h2">What should a bakery test before choosing billing software?</h2>
-          <p class="zb-sec-p"><strong>Short answer:</strong> Test a real mixed basket, the customer bill, the payment marking and the owner’s day-close view before choosing a plan.</p>
-          <p class="zb-sec-p">The right bakery billing system should handle your actual counter basket—not just a polished sample screen. Use a few real menu items to check the flow before choosing a plan.</p>
+          <span class="zb-kicker">Software-only trial with a real mixed basket</span>
+          <h2 id="bakery-trial-title" class="zb-h2">What should a bakery test during the software-only free trial?</h2>
+          <p class="zb-sec-p"><strong>Short answer:</strong> Test a real mixed basket, the customer bill, the payment marking and the owner’s day-close view. {TRIAL_SCOPE_NOTE}</p>
+          <p class="zb-sec-p">The right bakery billing system should handle your actual counter basket—not just a polished sample screen. Use a few real menu items to check the flow.</p>
         </header>
         <div class="zb-steps">
           <div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Configure each price type</h3><p class="zb-steps-p">Set up a cake by weight, bread by piece and a boxed product at a fixed price using your own menu.</p></div>
@@ -228,7 +213,7 @@ const jsonLd = {
         <header class="zb-head zb-faq-l">
           <span class="zb-kicker">Buyer questions</span>
           <h2 id="bakery-faq-title" class="zb-h2">What do bakery owners ask before choosing billing software?</h2>
-          <p class="zb-sec-p"><strong>Short answer:</strong> These answers cover mixed-item billing, day close, connectivity, device use and plan pricing before you start a trial.</p>
+          <p class="zb-sec-p"><strong>Short answer:</strong> These answers cover mixed-item billing, day close, connectivity and bundle pricing.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
@@ -238,15 +223,20 @@ const jsonLd = {
       <div class="zb-wrap">
         <div class="zb-related">
           <h2 id="bakery-related-title" class="zb-h2">Which Zipla Billing Machine workflows are useful to compare?</h2>
-          <p class="zb-sec-p">For other food-business billing needs, see <a href="/sweet-shop-billing/">sweet shop billing software</a>, <a href="/cafe-pos-software/">cafe billing software</a>, <a href="/restaurant-pos-software/">restaurant billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. <a href="/pricing/">See current pricing</a> before starting a trial.</p>
+          <p class="zb-sec-p">For other food-business billing needs, see <a href="/sweet-shop-billing/">sweet shop billing software</a>, the <a href="/cafe-pos-software/">cafe billing machine</a>, the <a href="/restaurant-pos-software/">restaurant billing machine</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
         </div>
       </div>
     </section>
 
     <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Test Zipla Billing Machine with the way your bakery bills.</h2><p class="zb-demo-p">Start a 14-day free trial online, or talk to us on WhatsApp to see weight, piece and fixed-price billing in the same workflow.</p></div>
-          <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Talk to us on WhatsApp</a></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Book the bakery billing machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {BOOKING_POLICY}</p></div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+          </div>
         </div>
       </section>
     </article>

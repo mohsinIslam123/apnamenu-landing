@@ -1,3 +1,4 @@
+import { OFFLINE_NOTE, DEVICE_NOTE, BUNDLES_SENTENCE, RENEWAL_POLICY, SOFTWARE_ONLY } from '../lib/offer.js'
 function PosIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,7 +47,7 @@ const CAPABILITIES = [
   { icon: KdsIcon, label: 'Kitchen order queue' },
   { icon: QrIcon, label: 'Table QR Ordering' },
   { icon: QrIcon, label: 'Customer QR Home Ordering' },
-  { icon: HardwareIcon, label: '58mm/80mm Bluetooth printing' }
+  { icon: HardwareIcon, label: '58mm/80mm printing via Bluetooth or USB' }
 ]
 
 export default function QuickAnswer() {
@@ -77,18 +78,18 @@ export default function QuickAnswer() {
               Choose the workflow that matches your outlet: counter checkout, table service, customer home ordering, kitchen handoff, or weight- and piece-based billing.
             </p>
             <p className="zh-feat-p">
-              The Complete plan also supports Mobile POS, barcode scanning for packaged inventory, automatic GST calculation and online payments through the restaurant's own Razorpay account when internet is available.
+              The Complete plan also supports mobile billing, barcode scanning for packaged inventory, automatic GST calculation and online payments through the restaurant's own Razorpay account when internet is available.
             </p>
 
             <ul className="zh-chk">
-              <li><span><strong>Offline billing:</strong> After the menu loads, bills can be created without internet; UPI and online payments need a connection</span></li>
-              <li><span><strong>Supported setup:</strong> Use an Android phone, tablet, or Windows PC with compatible 58mm or 80mm Bluetooth thermal printing</span></li>
-              <li><span><strong>Mobile POS:</strong> Use Zipla Billing Machine on supported mobile devices with staff roles</span></li>
+              <li><span><strong>Offline billing:</strong> {OFFLINE_NOTE}</span></li>
+              <li><span><strong>Supported setup:</strong> {DEVICE_NOTE}</span></li>
+              <li><span><strong>Mobile billing:</strong> Use Zipla Billing Machine on Android phones and tablets with staff roles</span></li>
               <li><span><strong>Barcode inventory:</strong> Scan packaged products to add them to inventory</span></li>
               <li><span><strong>Automatic GST:</strong> The configured GST rate is applied when the bill is generated</span></li>
               <li><span><strong>Online payments:</strong> Connect your own Razorpay account; internet is required</span></li>
               <li><span><strong>Bill sharing:</strong> Share bills with customers on WhatsApp when a digital copy is needed</span></li>
-              <li><span><strong>Complete plan:</strong> ₹4,999/year or ₹11,999 for 3 years prepaid, covering the listed counter, table, customer QR and kitchen workflows</span></li>
+              <li><span><strong>Pricing:</strong> {BUNDLES_SENTENCE} {RENEWAL_POLICY} The software-only plan is {SOFTWARE_ONLY.perYear} with a {SOFTWARE_ONLY.trial}. See the <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>.</span></li>
             </ul>
           </div>
 
@@ -110,7 +111,7 @@ export default function QuickAnswer() {
                 <tr>
                   <th scope="row">Counter rush: bill, payment marking and GST invoice in one checkout</th>
                   <td>
-                    The <strong>Complete plan</strong> covers counter POS billing, GST invoices and payment-mode tracking.{' '}
+                    The <strong>Complete plan</strong> covers counter billing, GST invoices and payment-mode tracking.{' '}
                     <a href="#pricing">See plan pricing &rarr;</a>
                   </td>
                 </tr>

@@ -4,6 +4,8 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
+import { bookAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, TRIAL_SCOPE_NOTE, BOOKING_POLICY_SHORT } from '../../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
 import '../../styles/machine-m.css';
@@ -13,21 +15,23 @@ import '../../styles/reading.css';
 
 const title = 'Restaurant Billing & POS Guides for India | Zipla Billing Machine Blog';
 const description = 'Restaurant Billing & POS Guides for India for restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners evaluating billing workflows.';
-const canonical = 'https://zipla.in/blog/';
+const path = '/blog/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
 
 const faqs = [
-  { question: 'Who are these restaurant billing and POS guides for?', answer: 'They are for Indian restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners who want to understand billing workflows before choosing a plan or setting up a counter.' },
+  { question: 'Who are these restaurant billing and POS guides for?', answer: 'They are for Indian restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners who want to understand billing workflows before choosing a bundle or setting up a counter.' },
   { question: 'Which guide should a dhaba owner read first?', answer: 'Start with the restaurant and dhaba GST invoice guide, then compare the dedicated dhaba billing software workflow with the way your counter and kitchen operate.' },
   { question: 'Do these guides replace professional GST advice?', answer: 'No. Use them to understand product and billing-workflow questions. For current tax obligations, filing and legal decisions, verify the applicable requirement with the GST Portal and a qualified tax professional.' },
-  { question: 'What should an owner test before choosing Zipla Billing Machine?', answer: 'Use a small version of your real menu, create a bill, mark a payment mode, test printing or sharing bills with customers on WhatsApp, and test the kitchen handoff only when it is relevant to your plan.' },
+  { question: 'What should an owner test before choosing Zipla Billing Machine?', answer: 'Use a small version of your real menu, create a bill, mark a payment mode, test printing or sharing bills with customers on WhatsApp, and test the kitchen handoff only when it is relevant to your outlet.' },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, isPartOf: { '@id': 'https://zipla.in/#website' }, about: { '@id': 'https://zipla.in/#software' }, inLanguage: 'en-IN', dateModified: '2026-09-22', breadcrumb: { '@id': `${canonical}#breadcrumb` } },
-    { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' }, { '@type': 'ListItem', position: 2, name: 'Blog', item: canonical }] },
-    { '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Blog', path]]),
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -42,8 +46,8 @@ const jsonLd = {
           <h1 id="blog-title" class="zb-h1">Restaurant Billing & POS <span class="zb-hl">Guides</span> for India</h1>
           <p class="zb-lede"><strong>Key takeaway:</strong> Restaurant Billing & POS Guides for India help food-business owners understand billing, GST-invoice, counter, kitchen and plan-selection questions before they test a workflow.</p>
           <p class="zb-lede"><strong>Quick answer:</strong> This Zipla Billing Machine blog is for Indian restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners who want practical, product-specific guidance without unsupported claims or generic software comparisons.</p>
-          <p class="zi-note"><strong>Who this is for:</strong> owners and counter, kitchen or service teams in Indian food businesses. <strong>Use these guides when:</strong> you are choosing a billing workflow or preparing a small real-menu trial.</p>
-          <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime="2026-09-22">22 September 2026</time>. Product and plan details on this page are checked against the current Zipla Billing Machine website.</p>
+          <p class="zi-note"><strong>Who this is for:</strong> owners and counter, kitchen or service teams in Indian food businesses. <strong>Use these guides when:</strong> you are choosing a billing workflow or comparing the <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>.</p>
+          <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Product and plan details on this page are checked against the current Zipla Billing Machine website.</p>
         </div>
         <MachineCard />
       </section>
@@ -98,13 +102,14 @@ const jsonLd = {
               <li class="zb-steps-i"><strong>Choose the service model.</strong> Start with restaurant, cafe, QSR, dhaba, bakery or sweet-shop guidance based on how customers order and how the kitchen receives work.</li>
               <li class="zb-steps-i"><strong>Set up familiar menu items.</strong> Add a few genuine products and prices rather than judging the workflow only from a sample screen.</li>
               <li class="zb-steps-i"><strong>Run one customer bill.</strong> Mark cash, UPI or card, then test Bluetooth printing or share the bill with the customer on WhatsApp when relevant.</li>
-              <li class="zb-steps-i"><strong>Check the relevant kitchen handoff.</strong> If the outlet uses a kitchen queue or table QR ordering, test KDS and QR ordering during the Complete plan trial.</li>
+              <li class="zb-steps-i"><strong>Check the relevant kitchen handoff.</strong> If the outlet uses a kitchen queue or table QR ordering, test KDS and QR ordering with the Complete plan software.</li>
             </ol>
             <aside class="zr-facts" aria-label="Verified Zipla Billing Machine plan facts">
               <h3 class="zb-h3">Verified Zipla plan facts</h3>
               <ul class="zb-chk">
-                <li><strong>Complete plan:</strong> ₹4,999 per year or ₹11,999 for 3 years prepaid; includes the listed counter billing, GST bills, inventory low-stock alerts, payment tracking, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.</li>
-                <li><strong>Trial:</strong> 14 days with no credit card required, so an owner can check fit with a small real-menu workflow.</li>
+                <li><strong>Bundles:</strong> 3-Year Bundle {BUNDLE_3Y.priceText} and 1-Year Bundle {BUNDLE_1Y.priceText}, each with the same 58mm Bluetooth thermal printer; {BOOKING_POLICY_SHORT}. Renewal {RENEWAL.perYear}.</li>
+                <li><strong>Complete plan software:</strong> comes with both bundles and the software-only plan; includes the listed counter billing, GST bills, inventory low-stock alerts, payment tracking, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.</li>
+                <li><strong>Trial:</strong> {TRIAL_SCOPE_NOTE}</li>
               </ul>
             </aside>
           </div>
@@ -118,8 +123,8 @@ const jsonLd = {
             <h2 id="blog-proof-title" class="zb-h2">What can an owner verify in a Zipla Billing Machine workflow?</h2>
             <p class="zb-sec-p"><strong>Short answer:</strong> Use the guides with an actual Zipla Billing Machine screen and your own menu. That is more useful than relying on a generic feature list.</p>
             <p class="zb-sec-p"><strong>Product-test example:</strong> create a bill from familiar menu items, mark a payment mode and review the result in the actual product. This is a workflow example, not a customer case study or an outcome claim.</p>
-            <p class="zb-sec-p">For a real counter test, add familiar menu items, create one customer bill, mark cash, UPI or card, and then check whether the owner-review information fits the Complete plan. If your business needs a kitchen handoff, test the KDS workflow during the same trial.</p>
-            <p class="zb-sec-p">Need product-specific answers before a test? Read the <a href="/faq/">Zipla Billing Machine FAQ</a> for confirmed features, device use, printing, trial and plan information.</p>
+            <p class="zb-sec-p">For a real counter test, add familiar menu items, create one customer bill, mark cash, UPI or card, and then check whether the owner-review information fits your outlet. If your business needs a kitchen handoff, test the KDS workflow in the same session.</p>
+            <p class="zb-sec-p">Need product-specific answers before a test? Read the <a href="/faq/">Zipla Billing Machine FAQ</a> for confirmed features, device use, printing, bundles and trial information.</p>
           </div>
           <figure class="zb-fig"><img src="/screenshots/ss-gst-invoice.webp" alt="Actual Zipla Billing Machine GST invoice screen used as product reference in billing guides" loading="lazy" decoding="async" width="1232" height="860" /><figcaption>Original Zipla Billing Machine GST invoice screenshot used as product reference. It shows an interface example, not a customer testimonial or performance claim.</figcaption></figure>
         </div>
@@ -148,8 +153,13 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Use the right guide with your real food-business workflow.</h2><p class="zb-demo-p">Start with the guide that matches your service model, then use the 14-day Zipla Billing Machine trial with a small version of your own menu.</p></div>
-          <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Talk to us on WhatsApp</a></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Use the right guide with your real food-business workflow.</h2><p class="zb-demo-p">Start with the guide that matches your service model, then book the 3-Year Bundle ({BUNDLE_3Y.priceText}) or 1-Year Bundle ({BUNDLE_1Y.priceText}) on WhatsApp. Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+          </div>
         </div>
       </section>
     </article>

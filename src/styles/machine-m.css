@@ -23,6 +23,11 @@
 .zp .zm-card-p { font-family: var(--zp-font-head); font-weight: 700; color: var(--zp-ink); white-space: nowrap; }
 .zp .zm-card-a { display: inline-flex; align-items: center; min-height: var(--zp-tap); font-family: var(--zp-font-body); font-size: var(--zp-fs-small); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--zp-leader); }
 .zp .zm-card-a:hover { text-decoration-color: currentColor; }
+.zp .zm-card-s { margin: 4px 0 0; font-size: var(--zp-fs-xs); line-height: 1.4; color: var(--zp-ink-2); }
+/* the actions take the full card width under the picture and the text, so two booking buttons fit on a 320 px phone */
+.zp .zm-card-act { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+.zp .zm-card-act .zm-buy-b { flex: 1 1 0; min-width: 0; padding-left: 12px; padding-right: 12px; }
+.zp .zm-card-act .zm-card-a { flex: 1 0 100%; }
 /* the card shows the printer only, no sample bill and no phone (OFFER.md 3.4) */
 .zp .zm-stage--solo .zm-mach { left: 18%; bottom: 2%; }
 
@@ -38,13 +43,18 @@
 
 /* ---------- the offer card (OFFER.md 3.8) ---------- */
 .zp .zm-offer-sec { padding-top: var(--zp-sec); padding-bottom: var(--zp-sec); }
-.zp .zm-ocard { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 520px; padding: 20px; border: 1.5px solid var(--zp-gold); border-radius: var(--zp-r-xl); background: var(--zp-cream); }
+/* two bundle cards: side by side when there is room, stacked on phones */
+.zp .zm-ocards { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.zp .zm-ocards-note { margin: 14px 0 0; max-width: 46em; font-size: var(--zp-fs-small); line-height: 1.5; color: var(--zp-ink-2); }
+.zp .zm-ocard { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1.5px solid var(--zp-gold); border-radius: var(--zp-r-xl); background: var(--zp-cream); }
 .zp .zm-ocard-k { margin: 0; font-family: var(--zp-font-mono); font-size: var(--zp-fs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--zp-ink-3); }
 .zp .zm-ocard-t { margin: 0; font-family: var(--zp-font-head); font-size: var(--zp-fs-h3); font-weight: 700; line-height: 1.2; }
 .zp .zm-ocard-p { margin: 0; font-family: var(--zp-font-head); font-size: 44px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
 .zp .zm-ocard-d { margin: 0; font-size: var(--zp-fs-small); line-height: 1.5; color: var(--zp-ink-2); }
 .zp .zm-ocard-b { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 0; border-radius: var(--zp-r-lg); background: var(--zp-gold); color: var(--zp-ink); font-family: var(--zp-font-body); font-size: var(--zp-fs-sub); font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; transition: background-color var(--zp-t-fast); }
 .zp .zm-ocard-b:hover { background: var(--zp-gold-hover); }
+.zp .zm-ocard-b.zm-buy-b--alt { background: transparent; box-shadow: inset 0 0 0 1.5px var(--zp-ink); }
+.zp .zm-ocard-b.zm-buy-b--alt:hover { background: var(--zp-paper-2); }
 
 /* ---------- wide screens ---------- */
 @media (min-width: 900px) {

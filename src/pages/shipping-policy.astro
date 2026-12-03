@@ -10,14 +10,27 @@ import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
 
-// Stage 5b. The text of this page is Kabir's, word for word (Stage 5b prompt). No page-specific JSON-LD: the shared Layout graph only.
-// Same shell as Privacy, Terms and Refund: the slim machine band (OFFER.md 3.5), then the reading column.
-const title = 'Zipla Billing Machine Shipping Policy';
-const description = 'Dispatch and delivery of the Zipla Billing Machine: free delivery across India by DTDC, dispatch within 24 to 48 hours of payment.';
-const canonical = 'https://zipla.in/shipping-policy/';
+import { BUNDLE_3Y, BUNDLE_1Y, BOOKING_TOKEN, TOKEN_REFUND_POLICY, TAX_NOTE, CONTACT, PRODUCT_NAME } from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, pageDate, formatDate } from '../lib/seo.js';
+
+// December 2026 release: booking moved to WhatsApp (₹1,000 token, balance paid on a live packaging video) for both bundles.
+// Prices and policy wording come from src/lib/offer.js. Same shell as Privacy, Terms and Refund: the slim machine band, then the reading column.
+const path = '/shipping-policy/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
+const title = `${PRODUCT_NAME} Shipping Policy`;
+const description = `Booking, dispatch and delivery of the ${PRODUCT_NAME}: ${BOOKING_TOKEN.text} booking token on WhatsApp, balance paid on a live packaging video, free delivery across India by DTDC.`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Shipping Policy', path]]),
+  ],
+};
 ---
 
-<Layout zp title={title} description={description} canonical={canonical}>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
   <Header />
 
   <main class="zb-page">
@@ -26,14 +39,17 @@ const canonical = 'https://zipla.in/shipping-policy/';
     <article class="zb-wrap zr-body zr-body--top">
       <div class="zr-read">
         <h1 class="zb-h1 zr-h1">Zipla Billing Machine <span class="zb-hl">Shipping Policy</span></h1>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time></p>
         <p>We ship the Zipla Billing Machine by DTDC to all of India. Shipping is free.</p>
-        <p>Your order is dispatched within 24 to 48 hours of payment. Delivery takes 3 to 4 working days after dispatch.</p>
-        <p>The price of ₹4,999 includes everything. You pay no tax or extra charge at delivery.</p>
-        <p>You enter your delivery address on the Razorpay payment page.</p>
-        <p>If the machine arrives damaged, report it within 48 hours of delivery with an unboxing video and photos. We send a free replacement.</p>
+        <p>This policy applies to both bundles: the 3-Year Bundle ({BUNDLE_3Y.priceText}) and the 1-Year Bundle ({BUNDLE_1Y.priceText}).</p>
+        <p>You book on WhatsApp with a {BOOKING_TOKEN.text} booking token and share your delivery address in the same chat. Before dispatch, we show your machine being packed on a live video. You pay the remaining amount after that video, and the machine is dispatched only after the full amount is paid.</p>
+        <p>{TOKEN_REFUND_POLICY}</p>
+        <p>Your order is dispatched within 24 to 48 hours of full payment. Delivery takes 3 to 4 working days after dispatch.</p>
+        <p>{TAX_NOTE} You pay no extra charge at delivery.</p>
+        <p>If the machine arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos. We send a free replacement.</p>
         <p>See what comes in the box on the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a> page.</p>
         <div class="zr-contact">
-          <p>Contact: <a href="mailto:kabir@zipla.in">kabir@zipla.in</a></p>
+          <p>Contact: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
         </div>
       </div>
     </article>

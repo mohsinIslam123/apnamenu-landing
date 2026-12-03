@@ -1,12 +1,12 @@
-import { BUY_NOW_URL } from '../constants.js'
+import { bookAttrs, PRODUCT_NAME, BUNDLES, BOOKING_POLICY_SHORT, NO_HARDWARE_TRIAL, RENEWAL, DELIVERY_POLICY } from '../lib/offer.js'
 
-// Round 7 machine band, size L (OFFER.md 3.3, tokens/DESIGN_SYSTEM.md 14).
-// The business pages (Stage 3) use it. Pricing (Stage 4) uses the same band.
-// It has no heading: the titles are <p> elements (BRIEF R5). Every string, price and link is from OFFER.md section 3.
+// Machine band, size L. The business pages, the product page and Pricing use it.
+// It has no heading: the titles are <p> elements. Prices, labels and booking links come from src/lib/offer.js only.
+// The two bundles are listed in the locked order: 3-Year first, 1-Year second. Each books on WhatsApp with its own prefilled message.
 // The sample bill is real text inside an element with role="img" and an aria-label (decoration with a text equivalent).
-// The printer photo is the first large picture of the page: eager, fetchpriority high, width and height set (BRIEF R9).
-// `seePricing` is true by default. OFFER.md 3.3: "The Pricing page has no See pricing link", so /pricing/ passes false.
-export default function MachineBand({ seePricing = true }) {
+// The printer photo is the first large picture of the page: eager, fetchpriority high, width and height set.
+// `seePricing` and `compareLink` are true by default; /pricing/ and /zipla-billing-machine/ turn off the link to themselves.
+export default function MachineBand({ seePricing = true, compareLink = true }) {
   return (
     <div className="zm-r">
       <div className="zm-stage">
@@ -44,7 +44,7 @@ export default function MachineBand({ seePricing = true }) {
         <div className="zm-phoneh">
           <img
             src="/images/screen-dashboard.webp"
-            alt="Zipla Billing Machine dashboard on a phone with Revenue Analytics, Terminal POS Billing, Live Kitchen Display and Customer Menu"
+            alt="Zipla Billing Machine dashboard on a phone with Revenue Analytics, Counter Billing, Live Kitchen Display and Customer Menu"
             width="720"
             height="1465"
             loading="eager"
@@ -53,13 +53,22 @@ export default function MachineBand({ seePricing = true }) {
         </div>
       </div>
       <div className="zm-buy">
-        <div className="zm-buy-t">
-          <span className="zm-buy-n"><span className="zm-dot" aria-hidden="true" />Zipla Billing Machine</span>
-          <span className="zm-buy-p">₹4,999</span>
-        </div>
-        <p className="zm-buy-d">With 12 months of billing software. Delivery in 3 to 4 working days after dispatch.</p>
+        <span className="zm-buy-n"><span className="zm-dot" aria-hidden="true" />{PRODUCT_NAME}</span>
+        <ul className="zm-bundles">
+          {BUNDLES.map((b, i) => (
+            <li className="zm-bundle" key={b.id}>
+              <div className="zm-bundle-t">
+                <span className="zm-bundle-n">{b.short}{b.badge && <span className="zm-bundle-tag">{b.badge}</span>}</span>
+                <span className="zm-bundle-p">{b.priceText}</span>
+              </div>
+              <p className="zm-bundle-d">{b.includes}</p>
+              <a className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'machine_band')}>{b.bookLabel}</a>
+            </li>
+          ))}
+        </ul>
+        <p className="zm-buy-d">{BOOKING_POLICY_SHORT}. {NO_HARDWARE_TRIAL} Software renewal after the included term: {RENEWAL.perYear}. {DELIVERY_POLICY}</p>
         <div className="zm-buy-a">
-          <a className="btn btn-gold zm-buy-b" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
+          {compareLink && <a className="zm-buy-link" href="/zipla-billing-machine/">Compare Zipla Billing Machine bundles</a>}
           {seePricing && <a className="zm-buy-link" href="/pricing/">See pricing</a>}
         </div>
       </div>
