@@ -4,7 +4,7 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, TRIAL_SCOPE_NOTE, BOOKING_POLICY } from '../../lib/offer.js';
+import { bookAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, TRIAL_SCOPE_NOTE, BOOKING_POLICY } from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
@@ -184,7 +184,7 @@ const jsonLd = {
           <div class="zb-demo-l"><h2 class="zb-demo-h">Book a Zipla Billing Machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {BOOKING_POLICY}</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
           </div>

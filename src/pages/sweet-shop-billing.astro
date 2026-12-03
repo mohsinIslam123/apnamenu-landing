@@ -4,7 +4,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import {
+import { bookAttrs,
   PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, OFFLINE_ANSWER, DEVICE_ANSWER, BOOKING_POLICY,
   TRIAL_SCOPE_NOTE, RENEWAL,
 } from '../lib/offer.js';
@@ -76,7 +76,7 @@ const jsonLd = {
           <p class="zb-lede"><strong>Quick answer:</strong> {PRODUCT_NAME} is a sweet shop billing machine for Indian mithai, namkeen and gift-box counters: a 58mm Bluetooth printer with billing software where one customer bill can combine products sold by weight and at a fixed price. 3-Year Bundle {BUNDLE_3Y.priceText}; 1-Year Bundle {BUNDLE_1Y.priceText}.</p>
           <div class="zb-btnrow">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
             ))}
           </div>
           <ul class="zb-ticks" aria-label="Device and printer support">
@@ -233,7 +233,7 @@ const jsonLd = {
           <div class="zb-demo-l"><h2 class="zb-demo-h">Book the sweet shop billing machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {BOOKING_POLICY}</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
           </div>

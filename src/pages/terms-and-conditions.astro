@@ -13,7 +13,7 @@ import '../styles/reading.css';
 import {
   BUNDLE_3Y, BUNDLE_1Y, SOFTWARE_ONLY, RENEWAL, BOOKING_POLICY, SETUP_POLICY, TAX_NOTE, NO_HARDWARE_TRIAL, CONTACT, ONSITE_VISIT,
 } from '../lib/offer.js';
-import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../lib/seo.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, formatDateMDY } from '../lib/seo.js';
 
 const title = "Zipla Billing Machine Terms and Conditions for Users in India";
 const description = "Read the Zipla Billing Machine Terms and Conditions for users in India, including eligibility, the software-only trial, bundle pricing, booking, refunds, acceptable use, privacy and account termination.";
@@ -50,7 +50,7 @@ const jsonLd = {
       <div class="zr-read">
         <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine</p>
         <h1 class="zb-h1 zr-h1">Zipla Billing Machine <span class="zb-hl">Terms and Conditions</span></h1>
-        <p class="zi-dateline">Last updated: <time datetime={updated}>{formatDate(updated)}</time> &nbsp;|&nbsp; Effective: August 13, 2026</p>
+        <p class="zi-dateline">Last updated &amp; effective for new orders: <time datetime={updated}>{formatDateMDY(updated)}</time>. Existing subscribers receive 15 days' prior email notice for material changes per Section 12.</p>
         <p><strong>Key takeaway:</strong> These Terms and Conditions explain the service, hardware bundle, software-only trial, subscription, refund, acceptable-use, account and contact terms stated for Zipla Billing Machine.</p>
         <p><strong>Who this is for:</strong> people who visit, register for or use Zipla Billing Machine on behalf of a business. <strong>Use these Terms when:</strong> you want to understand the conditions that apply before booking a bundle, starting the software-only trial, subscribing, managing an account or contacting ZIPLA.</p>
 

@@ -46,6 +46,8 @@ export const RENEWAL = { amount: 4999, text: inr(4999), perYear: `${inr(4999)}/y
 export const BOOKING_POLICY = `Book on WhatsApp with a ${BOOKING_TOKEN.text} booking token; pay the remaining amount after you see your machine packed on a live video, before dispatch.`;
 export const BOOKING_POLICY_SHORT = `${BOOKING_TOKEN.text} booking token, rest paid on a live packaging video before dispatch`;
 export const NO_HARDWARE_TRIAL = 'Hardware bundles have no free trial.';
+/** Booking-token refund rule, shown verbatim on Shipping, Refund, Pricing and the product page. */
+export const TOKEN_REFUND_POLICY = `The ${BOOKING_TOKEN.text} booking token is 100% refundable if cancelled before dispatch confirmation on the live packaging video. Once dispatched, cancellation or refusal on delivery is subject to actual two-way shipping/RTO deductions.`;
 export const SETUP_POLICY = `Guided online setup included; optional Delhi NCR in-person visit at ${ONSITE_VISIT.text}`;
 export const DELIVERY_POLICY = 'Free delivery across India, 3 to 4 working days after dispatch.';
 export const WARRANTY_POLICY = '1-year manufacturing warranty on the printer motherboard, with repair support. Physical, water and burn damage are not covered.';
@@ -59,6 +61,8 @@ function bundle({ years, amount, softwareTerm, softwareShort, badge }) {
   const name = `${years}-Year ${PRODUCT_NAME} Bundle`;
   return {
     id: `${years}y`,
+    // GA4 bundle_id, e.g. "3yr_11999". Layout.astro reads it from data-bundle on booking links (see bookAttrs).
+    trackingId: `${years}yr_${amount}`,
     years,
     amount,
     priceText,
@@ -76,6 +80,17 @@ function bundle({ years, amount, softwareTerm, softwareShort, badge }) {
       + `I understand I pay a ${BOOKING_TOKEN.text} booking token now and the remaining amount after a live packaging video, before dispatch.`
     ),
   };
+}
+
+/**
+ * Data attributes for a WhatsApp booking link, spread onto the <a>: {...bookAttrs(b, 'hero')}.
+ * Layout.astro sends one GA4 bundle_booking_click { bundle_id, value, currency: 'INR', cta_location } per click on these
+ * links (consent-gated), instead of the generic whatsapp_click. cta_location names the section, not the page.
+ */
+export const CTA_LOCATIONS = ['hero', 'pricing', 'product_page', 'offer_card', 'machine_band', 'machine_card', 'sticky_bar', 'final_cta'];
+export function bookAttrs(b, location) {
+  if (!CTA_LOCATIONS.includes(location)) throw new Error(`bookAttrs: unknown cta_location "${location}"`);
+  return { 'data-bundle': b.trackingId, 'data-bundle-value': String(b.amount), 'data-cta-location': location };
 }
 
 export const BUNDLE_3Y = bundle({ years: 3, amount: 11999, softwareTerm: '3 years', softwareShort: '3 years', badge: 'Best value' });

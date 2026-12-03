@@ -4,7 +4,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineCard from '../components/MachineCard.jsx';
 import FaqList from '../components/FaqList.jsx';
-import {
+import { bookAttrs,
   PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_ANSWER, OFFLINE_NOTE,
   PRINTER_BUNDLED, PRINTER_COMPAT, IPHONE_NOTE, BOOKING_POLICY, DELIVERY_POLICY, SETUP_POLICY,
   TRIAL_SCOPE_NOTE, CONTACT, REVIEWS_NOTE,
@@ -136,7 +136,7 @@ const jsonLd = {
           <div class="zb-demo-l"><h2 class="zb-demo-h">Ready to book your Zipla Billing Machine?</h2><p class="zb-demo-p">{BOOKING_POLICY} Already have a compatible printer? Start the software-only free trial.</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
             <p class="zi-demo-small">For support, email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>

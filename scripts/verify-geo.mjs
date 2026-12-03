@@ -226,11 +226,16 @@ for (const [p, html] of pages) {
 
 // ---------- 4. WhatsApp and checkout integrity ----------
 const bundleLinksSeen = { '3-Year': 0, '1-Year': 0 };
+// GA4 tracking attributes on booking links (bookAttrs in src/lib/offer.js); Layout.astro turns them into bundle_booking_click.
+const BUNDLE_TRACKING = { 3: { id: '3yr_11999', value: '11999' }, 1: { id: '1yr_4999', value: '4999' } };
+const CTA_LOCATIONS = new Set(['hero', 'pricing', 'product_page', 'offer_card', 'machine_band', 'machine_card', 'sticky_bar', 'final_cta']);
 for (const [p, html] of pages) {
   for (const tag of tagsOf(html, 'a')) {
     const href = attr(tag, 'href') || '';
     if (/rzp\.io|razorpay\.me|pages\.razorpay\.com|checkout\.razorpay/i.test(href)) fail('whatsapp', `${p} still links to a Razorpay checkout: ${href}`);
-    if (!/^https?:\/\/(wa\.me|api\.whatsapp\.com\/send|web\.whatsapp\.com\/send)/i.test(href)) continue;
+    const isWhatsApp = /^https?:\/\/(wa\.me|api\.whatsapp\.com\/send|web\.whatsapp\.com\/send)/i.test(href);
+    if (!isWhatsApp && attr(tag, 'data-bundle') !== null) fail('tracking', `${p} data-bundle on a link that is not a WhatsApp booking link: ${href}`);
+    if (!isWhatsApp) continue;
     check();
     if (!href.startsWith(WA_PREFIX)) { fail('whatsapp', `${p} WhatsApp link does not start with ${WA_PREFIX}: ${href}`); continue; }
     const raw = href.slice(WA_PREFIX.length);
@@ -247,10 +252,23 @@ for (const [p, html] of pages) {
       bundleLinksSeen[`${bundle[1]}-Year`] += 1;
       if (bundle[2] !== expectedPrice) fail('whatsapp', `${p} ${bundle[1]}-Year booking message has price ₹${bundle[2]}, expected ₹${expectedPrice}`);
       if (!message.includes('₹1,000') || !/live packaging video/i.test(message)) fail('whatsapp', `${p} booking message lacks the ₹1,000 token or the live packaging video`);
+      check();
+      const want = BUNDLE_TRACKING[bundle[1]];
+      if (attr(tag, 'data-bundle') !== want.id) fail('tracking', `${p} ${bundle[1]}-Year booking link has data-bundle="${attr(tag, 'data-bundle')}", expected "${want.id}"`);
+      if (attr(tag, 'data-bundle-value') !== want.value) fail('tracking', `${p} ${bundle[1]}-Year booking link has data-bundle-value="${attr(tag, 'data-bundle-value')}", expected "${want.value}"`);
+      if (!CTA_LOCATIONS.has(attr(tag, 'data-cta-location') || '')) fail('tracking', `${p} ${bundle[1]}-Year booking link has data-cta-location="${attr(tag, 'data-cta-location')}"`);
+    } else if (attr(tag, 'data-bundle') !== null) {
+      fail('tracking', `${p} non-booking WhatsApp link carries data-bundle (it would send bundle_booking_click): ${message}`);
     }
   }
   check();
-  if (/https?:\/\/rzp\.io\/[^"'\s<]+/i.test(removeScriptsStylesComments(html))) fail('whatsapp', `${p} still contains an rzp.io link outside scripts`);
+  if (/rzp\.io/i.test(html)) fail('whatsapp', `${p} still contains "rzp.io" (links and scripts both count)`);
+  check();
+  if (!html.includes("'bundle_booking_click'") || /buy_now_click/.test(html)) fail('tracking', `${p} click tracking must send bundle_booking_click and no buy_now_click`);
+}
+for (const file of files.filter((f) => /\.(js|css|xml|txt|json)$/.test(f))) {
+  check();
+  if (/rzp\.io/i.test(readFileSync(file, 'utf8'))) fail('whatsapp', `${file} contains "rzp.io"`);
 }
 check();
 if (!bundleLinksSeen['3-Year'] || !bundleLinksSeen['1-Year']) fail('whatsapp', `booking links missing: ${JSON.stringify(bundleLinksSeen)}`);
@@ -414,6 +432,30 @@ for (const p of contentPages) {
   const terms = visibleText(pages.get('/terms-and-conditions/') || '');
   const TAX = 'All listed prices are final. ZIPLA is an MSME Udyam-registered micro-enterprise and is currently not GST-registered; no GST is charged on invoices.';
   if (!terms.includes(TAX)) fail('stale', '/terms-and-conditions/ lacks the exact tax clause');
+  check();
+  const NOTICE = "Last updated & effective for new orders: December 4, 2026. Existing subscribers receive 15 days' prior email notice for material changes per Section 12.";
+  // visibleText turns tags into spaces ("2026</time>." reads "2026 ."), so drop whitespace before punctuation first.
+  if (!terms.replace(/\s+([.,;:])/g, '$1').includes(NOTICE)) fail('stale', '/terms-and-conditions/ lacks the exact effective-date notice');
+  if (/Effective:\s*August 13, 2026/.test(terms)) fail('stale', '/terms-and-conditions/ still shows "Effective: August 13, 2026"');
+}
+{
+  // The token refund rule, word for word, on every page that states the booking terms; no other wording anywhere.
+  const TOKEN_RULE = 'The ₹1,000 booking token is 100% refundable if cancelled before dispatch confirmation on the live packaging video. Once dispatched, cancellation or refusal on delivery is subject to actual two-way shipping/RTO deductions.';
+  for (const p of ['/shipping-policy/', '/refund-policy/', '/pricing/', '/zipla-billing-machine/']) {
+    check();
+    if (!visibleText(pages.get(p) || '').includes(TOKEN_RULE)) fail('token-refund', `${p} lacks the exact booking-token refund rule`);
+  }
+  for (const [p, html] of pages) {
+    check();
+    const text = visibleText(html);
+    const variants = (text.match(/booking token is/gi) || []).length;
+    const exact = text.split(TOKEN_RULE).length - 1;
+    if (variants !== exact) fail('token-refund', `${p} states the booking-token refund rule in other words (${variants} mentions, ${exact} exact)`);
+  }
+  for (const [p, html] of pages) {
+    check();
+    if (/no (?:return and no )?refund[^.]{0,40}after the hardware is dispatched/i.test(visibleText(html))) fail('token-refund', `${p} says there is no refund after dispatch, which contradicts the token rule`);
+  }
 }
 for (const p of ['/cafe-pos-software/', '/restaurant-pos-software/', '/bakery-billing-software/', '/sweet-shop-billing/', '/qsr-billing-software/', '/dhaba-billing-software/']) {
   check();
@@ -467,6 +509,9 @@ for (const p of ['/', '/pricing/', '/faq/']) {
       if (!lastmods.has(url)) fail('sitemap', `${url} is not in the sitemaps`);
       else if (!validIso(lastmods.get(url))) fail('sitemap', `${url} has no valid ISO lastmod (${lastmods.get(url)})`);
     }
+    check();
+    const termsLastmod = lastmods.get(`${SITE}/terms-and-conditions/`) || '';
+    if (!termsLastmod.startsWith('2026-12-04')) fail('sitemap', `/terms-and-conditions/ lastmod is ${termsLastmod}, expected 2026-12-04`);
     for (const [loc, lastmod] of lastmods) {
       check();
       if (!validIso(lastmod)) fail('sitemap', `${loc} has no valid ISO lastmod`);

@@ -1,4 +1,4 @@
-import { PRODUCT_NAME, BUNDLES, BOOKING_TOKEN } from '../lib/offer.js'
+import { bookAttrs, PRODUCT_NAME, BUNDLES, BOOKING_TOKEN } from '../lib/offer.js'
 
 // Machine band, size S: a slim band above the H1. The legal and account pages use it.
 // No heading and no sample bill. Both bundles in the locked order (3-Year first) with compact labels for 360 px phones.
@@ -27,7 +27,7 @@ export default function MachineBandS() {
         </div>
         <div className="zm-band-act">
           {BUNDLES.map((b, i) => (
-            <a key={b.id} className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{`Book ${b.years}-Yr`}</a>
+            <a key={b.id} className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'machine_band')}>{`Book ${b.years}-Yr`}</a>
           ))}
           <a className="zm-band-a" href="/pricing/">See pricing</a>
         </div>

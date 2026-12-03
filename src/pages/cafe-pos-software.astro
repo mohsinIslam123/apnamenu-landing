@@ -4,7 +4,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import {
+import { bookAttrs,
   PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, TRIAL_SCOPE_NOTE, PRICE_ANSWER, TRIAL_ANSWER,
   DEVICE_ANSWER, OFFLINE_ANSWER, PRINTER_COMPAT, BOOKING_POLICY,
 } from '../lib/offer.js';
@@ -78,7 +78,7 @@ const jsonLd = {
         <p id="cafe-summary" class="zb-lede">{summary}</p>
         <div class="zb-btnrow">
           {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
           ))}
         </div>
         <p class="zb-sec-p">{BOOKING_POLICY}</p>
@@ -224,7 +224,7 @@ const jsonLd = {
           <div class="zb-demo-l"><h2 class="zb-demo-h">Book the cafe billing machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. Already have a compatible printer? {TRIAL_SCOPE_NOTE}</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
           </div>

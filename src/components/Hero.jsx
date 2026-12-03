@@ -1,4 +1,4 @@
-import { PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, BOOKING_POLICY, NO_HARDWARE_TRIAL, SOFTWARE_ONLY, ASK_WHATSAPP_URL } from '../lib/offer.js'
+import { bookAttrs, PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, BOOKING_POLICY, NO_HARDWARE_TRIAL, SOFTWARE_ONLY, ASK_WHATSAPP_URL } from '../lib/offer.js'
 
 function BoltIcon() {
   return (
@@ -122,7 +122,7 @@ export default function Hero({ takeaway, media }) {
           </div>
           <div className="zh-cta">
             {BUNDLES.map((b, i) => (
-              <a key={b.id} className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold zh-btn-lg' : 'zh-btn zh-btn-ghost zh-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+              <a key={b.id} className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold zh-btn-lg' : 'zh-btn zh-btn-ghost zh-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
             ))}
           </div>
           <p className="zh-book-note">{BOOKING_POLICY} <a className="zh-lnk" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a></p>

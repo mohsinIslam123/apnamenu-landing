@@ -1,4 +1,4 @@
-import { PRODUCT_NAME, BUNDLES, BUNDLES_SENTENCE, RENEWAL_POLICY, NO_HARDWARE_TRIAL, BOOKING_POLICY, SETUP_POLICY, SOFTWARE_ONLY, OFFLINE_NOTE, DEVICE_NOTE, ASK_WHATSAPP_URL } from '../lib/offer.js'
+import { bookAttrs, PRODUCT_NAME, BUNDLES, BUNDLES_SENTENCE, RENEWAL_POLICY, NO_HARDWARE_TRIAL, BOOKING_POLICY, SETUP_POLICY, SOFTWARE_ONLY, OFFLINE_NOTE, DEVICE_NOTE, ASK_WHATSAPP_URL } from '../lib/offer.js'
 
 // Software features, grouped. The same Complete plan software comes with both hardware bundles and with the software-only plan.
 const FEATURE_GROUPS = [
@@ -51,7 +51,7 @@ export default function Pricing() {
             <p className="zh-ocard-t">{b.name}</p>
             <p className="zh-ocard-p">{b.priceText}</p>
             <p className="zh-ocard-d">{b.includes}. {RENEWAL_POLICY} {NO_HARDWARE_TRIAL}</p>
-            <a className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold' : 'zh-btn zh-btn-ghost'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            <a className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold' : 'zh-btn zh-btn-ghost'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'pricing')}>{b.bookLabel}</a>
           </article>
         ))}
       </div>

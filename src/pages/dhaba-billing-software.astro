@@ -4,7 +4,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import {
+import { bookAttrs,
   PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, OFFLINE_ANSWER, DEVICE_ANSWER, TRIAL_ANSWER,
   BOOKING_POLICY, TRIAL_SCOPE_NOTE, RENEWAL,
 } from '../lib/offer.js';
@@ -42,7 +42,7 @@ const jsonLd = {
     <section class="zb-wrap zb-hero" aria-labelledby="dhaba-hero-title">
       <div class="zb-hero-top"><span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Dhaba billing software for India</span><h1 id="dhaba-hero-title" class="zb-h1">Dhaba <span class="zb-hl">Billing Software</span> India</h1><p class="zb-lede"><strong>Key takeaway:</strong> Dhaba Billing Software India gives owner-led highway and neighbourhood eateries one workflow for customer bills, GST invoices, payment-mode tracking and end-of-day review.</p><p class="zb-lede"><strong>Quick answer:</strong> {PRODUCT_NAME} is a dhaba billing machine for Indian eateries: a 58mm Bluetooth printer with billing software for counter billing, cash/UPI/card payment marking, GST invoices and kitchen handoff. 3-Year Bundle {BUNDLE_3Y.priceText}; 1-Year Bundle {BUNDLE_1Y.priceText}.</p><div class="zb-btnrow">
   {BUNDLES.map((b, i) => (
-    <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+    <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
   ))}
 </div><ul class="zb-ticks" aria-label="Device and printer support">
   <li>Android &amp; Windows</li>
@@ -65,7 +65,7 @@ const jsonLd = {
           <div class="zb-demo-l"><h2 class="zb-demo-h">Book the dhaba billing machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {BOOKING_POLICY}</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
           </div>

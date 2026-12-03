@@ -1,4 +1,4 @@
-import { PRODUCT_NAME, BUNDLES, BOOKING_TOKEN, NO_HARDWARE_TRIAL } from '../lib/offer.js'
+import { bookAttrs, PRODUCT_NAME, BUNDLES, BOOKING_TOKEN, NO_HARDWARE_TRIAL } from '../lib/offer.js'
 
 // Machine band, size M: a card. FAQ, Contact, the blog index and the guides use it.
 // On a phone the card is drawn above the H1, from 900 px beside it (CSS grid areas in machine-m.css).
@@ -29,7 +29,7 @@ export default function MachineCard() {
         </div>
         <div className="zm-card-act">
           {BUNDLES.map((b, i) => (
-            <a key={b.id} className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{`Book ${b.years}-Yr`}</a>
+            <a key={b.id} className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'machine_card')}>{`Book ${b.years}-Yr`}</a>
           ))}
           <a className="zm-card-a" href="/zipla-billing-machine/">Compare bundles</a>
         </div>

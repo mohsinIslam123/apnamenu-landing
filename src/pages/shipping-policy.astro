@@ -10,7 +10,7 @@ import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
 
-import { BUNDLE_3Y, BUNDLE_1Y, BOOKING_TOKEN, TAX_NOTE, CONTACT, PRODUCT_NAME } from '../lib/offer.js';
+import { BUNDLE_3Y, BUNDLE_1Y, BOOKING_TOKEN, TOKEN_REFUND_POLICY, TAX_NOTE, CONTACT, PRODUCT_NAME } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, pageDate, formatDate } from '../lib/seo.js';
 
 // December 2026 release: booking moved to WhatsApp (₹1,000 token, balance paid on a live packaging video) for both bundles.
@@ -43,6 +43,7 @@ const jsonLd = {
         <p>We ship the Zipla Billing Machine by DTDC to all of India. Shipping is free.</p>
         <p>This policy applies to both bundles: the 3-Year Bundle ({BUNDLE_3Y.priceText}) and the 1-Year Bundle ({BUNDLE_1Y.priceText}).</p>
         <p>You book on WhatsApp with a {BOOKING_TOKEN.text} booking token and share your delivery address in the same chat. Before dispatch, we show your machine being packed on a live video. You pay the remaining amount after that video, and the machine is dispatched only after the full amount is paid.</p>
+        <p>{TOKEN_REFUND_POLICY}</p>
         <p>Your order is dispatched within 24 to 48 hours of full payment. Delivery takes 3 to 4 working days after dispatch.</p>
         <p>{TAX_NOTE} You pay no extra charge at delivery.</p>
         <p>If the machine arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos. We send a free replacement.</p>

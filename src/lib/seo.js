@@ -63,6 +63,12 @@ export function formatDate(iso) {
   return `${d} ${months[m - 1]} ${y}`;
 }
 
+/** "2026-12-04" -> "December 4, 2026" (the Terms notice uses this order). */
+export function formatDateMDY(iso) {
+  const [day, month, year] = formatDate(iso).split(' ');
+  return `${month} ${day}, ${year}`;
+}
+
 /** "2026-12-04" -> "December 2026". */
 export function formatMonth(iso) {
   return formatDate(iso).replace(/^\d+ /, '');

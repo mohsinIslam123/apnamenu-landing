@@ -6,8 +6,8 @@ import MachineBand from '../components/MachineBand.jsx';
 import OfferStrip from '../components/OfferStrip.jsx';
 import OfferCard from '../components/OfferCard.jsx';
 import FaqList from '../components/FaqList.jsx';
-import {
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, BOOKING_TOKEN, BOOKING_POLICY, SETUP_POLICY,
+import { bookAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, BOOKING_TOKEN, BOOKING_POLICY, TOKEN_REFUND_POLICY, SETUP_POLICY,
   WARRANTY_POLICY, DELIVERY_POLICY, RENEWAL_POLICY, NO_HARDWARE_TRIAL, TRIAL_SCOPE_NOTE, THREE_YEAR_COST_1Y_ROUTE_TEXT,
   THREE_YEAR_SAVING_TEXT, PRICE_ANSWER, TRIAL_ANSWER, OFFLINE_ANSWER, ASK_WHATSAPP_URL, TAX_NOTE,
 } from '../lib/offer.js';
@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     question: 'How do I book a bundle and pay?',
-    answer: `${BOOKING_POLICY} ${DELIVERY_POLICY}`,
+    answer: `${BOOKING_POLICY} ${TOKEN_REFUND_POLICY} ${DELIVERY_POLICY}`,
   },
   {
     question: 'Is setup included?',
@@ -86,7 +86,7 @@ const jsonLd = {
         <p class="zb-lede"><strong>In plain language:</strong> A restaurant billing machine and billing software help a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
         <div class="zb-btnrow">
           {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
           ))}
         </div>
         <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Free delivery across India. All listed prices are final.</p>
@@ -115,7 +115,7 @@ const jsonLd = {
               <tr><th scope="row">{BUNDLE_1Y.name} + 2 renewals</th><td>{BUNDLE_1Y.priceText} + {RENEWAL.text} + {RENEWAL.text} = {THREE_YEAR_COST_1Y_ROUTE_TEXT} over 3 years.</td></tr>
               <tr><th scope="row">3-year saving with the 3-Year Bundle</th><td>{THREE_YEAR_SAVING_TEXT}</td></tr>
               <tr><th scope="row">After the included term</th><td>{RENEWAL.perYear} for the billing software, for either bundle.</td></tr>
-              <tr><th scope="row">Booking</th><td>{BOOKING_TOKEN.text} token on WhatsApp; the remaining amount is paid after a live packaging video, before dispatch.</td></tr>
+              <tr><th scope="row">Booking</th><td>{BOOKING_TOKEN.text} token on WhatsApp; the remaining amount is paid after a live packaging video, before dispatch. {TOKEN_REFUND_POLICY}</td></tr>
               <tr><th scope="row">Delivery</th><td>{DELIVERY_POLICY}</td></tr>
               <tr><th scope="row">Setup</th><td>{SETUP_POLICY}.</td></tr>
               <tr><th scope="row">Printer warranty</th><td>{WARRANTY_POLICY} See the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
@@ -259,7 +259,7 @@ const jsonLd = {
         <div class="zb-demo-l"><h2 class="zb-demo-h">Book your Zipla Billing Machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {BOOKING_POLICY}</p></div>
         <div class="zb-demo-r">
           {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
           ))}
           <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
         </div>

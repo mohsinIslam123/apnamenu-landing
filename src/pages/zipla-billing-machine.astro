@@ -4,8 +4,8 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import {
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, BOOKING_POLICY, BOOKING_TOKEN, NO_HARDWARE_TRIAL,
+import { bookAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, BOOKING_POLICY, TOKEN_REFUND_POLICY, BOOKING_TOKEN, NO_HARDWARE_TRIAL,
   SETUP_POLICY, DELIVERY_POLICY, WARRANTY_POLICY, SOFTWARE_ONLY, TRIAL_ANSWER, DEVICE_NOTE, IPHONE_NOTE,
   OFFLINE_NOTE, REVIEWS_NOTE, PRINTER_COMPAT, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT, ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
@@ -29,7 +29,7 @@ const faqs = [
   { question: `What is the ${PRODUCT_NAME}?`, answer: summary },
   { question: 'What is the difference between the 3-Year and the 1-Year Bundle?', answer: `Only the software period. Both bundles include the same 58mm Bluetooth thermal printer, box contents and 1-year motherboard warranty. The 3-Year Bundle (${BUNDLE_3Y.priceText}) includes 3 years of billing software; the 1-Year Bundle (${BUNDLE_1Y.priceText}) includes 12 months. Over 3 years the 1-Year Bundle plus two renewals at ${RENEWAL.perYear} costs ${THREE_YEAR_COST_1Y_ROUTE_TEXT}, so the 3-Year Bundle saves ${THREE_YEAR_SAVING_TEXT}.` },
   { question: `Is there a free trial of the ${PRODUCT_NAME}?`, answer: TRIAL_ANSWER },
-  { question: 'How do I book and pay?', answer: `${BOOKING_POLICY} ${DELIVERY_POLICY}` },
+  { question: 'How do I book and pay?', answer: `${BOOKING_POLICY} ${TOKEN_REFUND_POLICY} ${DELIVERY_POLICY}` },
   { question: 'Which phones, PCs and printers does it work with?', answer: `${DEVICE_NOTE} The printer in both bundles is a 58mm Bluetooth thermal printer.` },
   { question: 'Does it work without internet?', answer: OFFLINE_NOTE },
   { question: 'What comes in the box, and what is the warranty?', answer: `Both bundles ship the same box: a 58mm Bluetooth thermal printer, a charging cable/charger and 2 sample thermal paper rolls. ${WARRANTY_POLICY}` },
@@ -60,10 +60,10 @@ const jsonLd = {
         <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Billing machine for Indian food businesses</span>
         <h1 id="zbm-title" class="zb-h1">{PRODUCT_NAME}: 58mm Bluetooth Thermal Printer with Billing Software</h1>
         <p id="zbm-summary" class="zb-lede">{summary}</p>
-        <p class="zb-lede"><strong>How to buy:</strong> {NO_HARDWARE_TRIAL} {BOOKING_POLICY}</p>
+        <p class="zb-lede"><strong>How to buy:</strong> {NO_HARDWARE_TRIAL} {BOOKING_POLICY} {TOKEN_REFUND_POLICY}</p>
         <div class="zb-btnrow">
           {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
           ))}
         </div>
         <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
@@ -101,7 +101,7 @@ const jsonLd = {
         </div>
         <div class="zb-btnrow">
           {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'product_page')}>{b.bookLabel}</a>
           ))}
         </div>
       </div>
@@ -225,7 +225,7 @@ const jsonLd = {
         <div class="zb-demo-l"><h2 class="zb-demo-h">Book the Zipla Billing Machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}, with free delivery and a 1-year motherboard warranty. {BOOKING_POLICY}</p></div>
         <div class="zb-demo-r">
           {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
           ))}
           <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
         </div>
