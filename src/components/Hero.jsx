@@ -45,7 +45,7 @@ export default function Hero({ takeaway, media }) {
         <p className="zh-eyebrow zh-eyebrow--sub">For Indian food businesses</p>
         <h1 id="hero-title" className="zh-h1">Restaurant <span className="zh-hl">Billing Software</span> for India</h1>
         <p className="zh-sub">Billing, GST invoices, QR ordering and KDS for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas.</p>
-        <p className="zh-sub2">{PRODUCT_NAME} is a 58mm Bluetooth thermal printer bundled with billing software: {BUNDLE_3Y.priceText} for the 3-Year Bundle or {BUNDLE_1Y.priceText} for the 1-Year Bundle. The software is simple, fast billing for your Android phone or Windows PC.</p>
+        <p className="zh-sub2">{PRODUCT_NAME} is a 58mm Bluetooth thermal printer bundled with {BUNDLE_1Y.softwareTerm} of billing software for {BUNDLE_1Y.priceText}. Simple, fast billing for your Android phone or Windows PC.</p>
       </div>
 
       <div className="zh-hero-more">

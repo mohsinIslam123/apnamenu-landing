@@ -139,8 +139,21 @@ for (const p of KEY_PAGES) {
     if (!text.includes(needle)) fail('content', `${p} visible text lacks "${needle}"`);
   }
   // Locked order: the 3-Year price appears before the 1-Year price in the page body.
-  const body = visibleText(html.slice(html.indexOf('<main')));
+  // The Homepage Hero is the one exception (1-Year first); on / the order is checked on the page with the Hero removed,
+  // and the Hero's own order and entry-price copy are asserted separately below and in the checkout section.
+  const mainHtml = html.slice(html.indexOf('<main'));
+  const orderHtml = p === '/' ? mainHtml.replace(/<section\b[^>]*\bzh-hero\b[\s\S]*?<\/section>/, '') : mainHtml;
+  if (p === '/' && orderHtml === mainHtml) fail('content', '/ has no Hero section (.zh-hero)');
+  const body = visibleText(orderHtml);
   if (body.indexOf('11,999') > body.indexOf('4,999')) fail('content', `${p}: ₹4,999 appears before ₹11,999 (3-Year must come first)`);
+  if (p === '/') {
+    // Entry price: the Hero intro paragraph and the meta description lead with ₹4,999 and do not state ₹11,999.
+    const intro = (mainHtml.match(/<p\b[^>]*\bzh-sub2\b[^>]*>([\s\S]*?)<\/p>/) || [])[1];
+    const metaDesc = attr(tagsOf(html, 'meta').find((t) => /\sname="description"/i.test(t)) || '', 'content') || '';
+    for (const [where, value] of [['Hero intro paragraph', intro ? visibleText(intro) : ''], ['meta description', metaDesc]]) {
+      if (!value.includes('₹4,999') || value.includes('11,999')) fail('content', `/ ${where} must show ₹4,999 and not ₹11,999: "${value}"`);
+    }
+  }
 }
 
 for (const [p, id] of [['/zipla-billing-machine/', 'zbm-summary'], ['/cafe-pos-software/', 'cafe-summary']]) {
