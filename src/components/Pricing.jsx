@@ -1,4 +1,4 @@
-import { bookAttrs, PRODUCT_NAME, BUNDLES, BUNDLES_SENTENCE, RENEWAL_POLICY, NO_HARDWARE_TRIAL, BOOKING_POLICY, SETUP_POLICY, SOFTWARE_ONLY, OFFLINE_NOTE, DEVICE_NOTE, ASK_WHATSAPP_URL } from '../lib/offer.js'
+import { buyAttrs, PRODUCT_NAME, BUNDLES, BUNDLES_SENTENCE, RENEWAL_POLICY, NO_HARDWARE_TRIAL, PAYMENT_POLICY, SETUP_POLICY, SOFTWARE_ONLY, OFFLINE_NOTE, DEVICE_NOTE, ASK_WHATSAPP_URL } from '../lib/offer.js'
 
 // Software features, grouped. The same Complete plan software comes with both hardware bundles and with the software-only plan.
 const FEATURE_GROUPS = [
@@ -51,11 +51,11 @@ export default function Pricing() {
             <p className="zh-ocard-t">{b.name}</p>
             <p className="zh-ocard-p">{b.priceText}</p>
             <p className="zh-ocard-d">{b.includes}. {RENEWAL_POLICY} {NO_HARDWARE_TRIAL}</p>
-            <a className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold' : 'zh-btn zh-btn-ghost'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'pricing')}>{b.bookLabel}</a>
+            <a className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold' : 'zh-btn zh-btn-ghost'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'pricing')}>{b.buyLabel}</a>
           </article>
         ))}
       </div>
-      <p className="zh-pay">{BOOKING_POLICY} {SETUP_POLICY}. Read the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and bundle comparison</a>.</p>
+      <p className="zh-pay">{PAYMENT_POLICY} {SETUP_POLICY}. Read the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and bundle comparison</a>.</p>
 
       <div className="zh-cp">
         <span className="zh-kicker zh-cp-tag">SOFTWARE-ONLY PLAN</span>

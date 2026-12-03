@@ -1,4 +1,4 @@
-import { bookAttrs, PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, BOOKING_POLICY, NO_HARDWARE_TRIAL, SOFTWARE_ONLY, ASK_WHATSAPP_URL } from '../lib/offer.js'
+import { buyAttrs, PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, PAYMENT_POLICY, NO_HARDWARE_TRIAL, SOFTWARE_ONLY, ASK_WHATSAPP_URL } from '../lib/offer.js'
 
 function BoltIcon() {
   return (
@@ -26,8 +26,8 @@ function Plus() {
 
 // Home hero. DOM order: text first (H1 first), then the machine stage, then the offer block, then the product figure.
 // On phones CSS grid areas draw the machine stage first. The offer block lists both hardware bundles in the locked order
-// (3-Year first, 1-Year second), each booked on WhatsApp; the software-only plan and its free trial sit in a closed row below.
-// Every price, label and booking link comes from src/lib/offer.js.
+// (3-Year first, 1-Year second), each bought on its own Razorpay payment page; the software-only plan and its free trial sit in a closed row below.
+// Every price, label and Razorpay link comes from src/lib/offer.js.
 // "media" carries the responsive WebP sets (srcSet + sizes) built once in src/lib/heroMedia.js; the printer set is the same object
 // that Layout.astro uses for the LCP <link rel="preload">, so both sides always match. Without it the hero uses the original files.
 export default function Hero({ takeaway, media }) {
@@ -122,10 +122,10 @@ export default function Hero({ takeaway, media }) {
           </div>
           <div className="zh-cta">
             {BUNDLES.map((b, i) => (
-              <a key={b.id} className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold zh-btn-lg' : 'zh-btn zh-btn-ghost zh-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'hero')}>{b.bookLabel}</a>
+              <a key={b.id} className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold zh-btn-lg' : 'zh-btn zh-btn-ghost zh-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
             ))}
           </div>
-          <p className="zh-book-note">{BOOKING_POLICY} <a className="zh-lnk" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a></p>
+          <p className="zh-book-note">{PAYMENT_POLICY} <a className="zh-lnk" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a></p>
         </div>
         <div className="zh-other">
           <p className="zh-other-l">Already have a 58mm or 80mm thermal printer?</p>

@@ -2,7 +2,7 @@
 // Layout.astro renders one @graph per page from these nodes; astro.config.mjs reads PAGE_LASTMOD for the sitemap.
 import {
   PRODUCT_NAME, ENTERPRISE_NAME, CONTACT, BUNDLES, SOFTWARE_ONLY, PRINTER_BUNDLED, PRINTER_COMPAT,
-  WARRANTY_POLICY, BOOKING_POLICY, RENEWAL_POLICY,
+  WARRANTY_POLICY, PAYMENT_POLICY, RENEWAL_POLICY,
 } from './offer.js';
 
 export const SITE = 'https://zipla.in';
@@ -148,7 +148,7 @@ export const productNode = {
   offers: BUNDLES.map((b) => ({
     '@type': 'Offer',
     name: b.name,
-    description: `${b.includes}. ${BOOKING_POLICY}`,
+    description: `${b.includes}. ${PAYMENT_POLICY}`,
     url: PRODUCT_URL,
     price: String(b.amount),
     priceCurrency: 'INR',

@@ -1,3 +1,3 @@
 // Contact and WhatsApp helpers. The values live in src/lib/offer.js (single source); this file re-exports them for older imports.
-// The old single-price "Buy now" checkout link was removed in December 2026: hardware bundles are booked on WhatsApp (offer.js).
+// Hardware bundles are bought on their own Razorpay payment pages (RAZORPAY_3YR_URL and RAZORPAY_1YR_URL in offer.js).
 export { WHATSAPP_NUMBER, waLink, ASK_WHATSAPP_URL } from './lib/offer.js'

@@ -11,12 +11,12 @@ import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
 import {
-  BUNDLE_3Y, BUNDLE_1Y, SOFTWARE_ONLY, RENEWAL, BOOKING_POLICY, SETUP_POLICY, TAX_NOTE, NO_HARDWARE_TRIAL, CONTACT, ONSITE_VISIT,
+  BUNDLE_3Y, BUNDLE_1Y, SOFTWARE_ONLY, RENEWAL, PAYMENT_POLICY, CANCEL_POLICY, SETUP_POLICY, TAX_NOTE, NO_HARDWARE_TRIAL, CONTACT, ONSITE_VISIT,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, formatDateMDY } from '../lib/seo.js';
 
 const title = "Zipla Billing Machine Terms and Conditions for Users in India";
-const description = "Read the Zipla Billing Machine Terms and Conditions for users in India, including eligibility, the software-only trial, bundle pricing, booking, refunds, acceptable use, privacy and account termination.";
+const description = "Read the Zipla Billing Machine Terms and Conditions for users in India, including eligibility, the software-only trial, bundle pricing, payment, refunds, acceptable use, privacy and account termination.";
 const path = "/terms-and-conditions/";
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
@@ -52,7 +52,7 @@ const jsonLd = {
         <h1 class="zb-h1 zr-h1">Zipla Billing Machine <span class="zb-hl">Terms and Conditions</span></h1>
         <p class="zi-dateline">Last updated &amp; effective for new orders: <time datetime={updated}>{formatDateMDY(updated)}</time>. Existing subscribers receive 15 days' prior email notice for material changes per Section 12.</p>
         <p><strong>Key takeaway:</strong> These Terms and Conditions explain the service, hardware bundle, software-only trial, subscription, refund, acceptable-use, account and contact terms stated for Zipla Billing Machine.</p>
-        <p><strong>Who this is for:</strong> people who visit, register for or use Zipla Billing Machine on behalf of a business. <strong>Use these Terms when:</strong> you want to understand the conditions that apply before booking a bundle, starting the software-only trial, subscribing, managing an account or contacting ZIPLA.</p>
+        <p><strong>Who this is for:</strong> people who visit, register for or use Zipla Billing Machine on behalf of a business. <strong>Use these Terms when:</strong> you want to understand the conditions that apply before buying a bundle, starting the software-only trial, subscribing, managing an account or contacting ZIPLA.</p>
 
         <p>These Terms and Conditions ("Terms") govern your access to and use of <strong>Zipla Billing Machine</strong>, operated by ZIPLA ("we", "us", "our"), accessible at <a href="https://app.zipla.in">app.zipla.in</a> and via our Android application.</p>
 
@@ -83,7 +83,7 @@ const jsonLd = {
         <p>After the trial period ends, you must subscribe to a paid plan to continue using the service. Trial accounts that are not converted to paid plans will be automatically deactivated. Trial data may be retained for 30 days after deactivation, after which it will be permanently deleted.</p>
 
         <h2>4. How do Zipla Billing Machine subscriptions and payments work?</h2>
-        <p><strong>Short answer:</strong> These Terms list the hardware bundle prices, the software renewal and software-only price, booking and payment details and manual renewal terms below.</p>
+        <p><strong>Short answer:</strong> These Terms list the hardware bundle prices, the software renewal and software-only price, payment details and manual renewal terms below.</p>
 
         <h3>a) What are the Zipla Billing Machine prices?</h3>
         <ul>
@@ -95,8 +95,8 @@ const jsonLd = {
         </ul>
         <p>All prices are in Indian Rupees (INR). {TAX_NOTE} Pricing is subject to change with at least 30 days advance notice to existing subscribers.</p>
 
-        <h3>b) How are bundle bookings and subscription payments processed?</h3>
-        <p>Hardware bundles are booked on WhatsApp. {BOOKING_POLICY} See the <a href="/shipping-policy/">Shipping Policy</a> for dispatch and delivery.</p>
+        <h3>b) How are bundle purchases and subscription payments processed?</h3>
+        <p>{PAYMENT_POLICY} {CANCEL_POLICY} See the <a href="/shipping-policy/">Shipping Policy</a> for dispatch and delivery.</p>
         <p>Online subscription payments are processed through <strong>Razorpay</strong>, a licensed payment aggregator in India. We do not store your payment card or UPI credentials. By making a payment, you also agree to Razorpay's <a href="https://razorpay.com/terms/" target="_blank" rel="noopener">Terms of Service</a>.</p>
 
         <h3>c) Do subscriptions renew automatically?</h3>

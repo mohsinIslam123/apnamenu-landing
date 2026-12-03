@@ -1,8 +1,8 @@
-import { bookAttrs, PRODUCT_NAME, BUNDLES, BOOKING_POLICY_SHORT, NO_HARDWARE_TRIAL, RENEWAL, DELIVERY_POLICY } from '../lib/offer.js'
+import { buyAttrs, PRODUCT_NAME, BUNDLES, PAYMENT_POLICY_SHORT, NO_HARDWARE_TRIAL, RENEWAL, DELIVERY_POLICY } from '../lib/offer.js'
 
 // Machine band, size L. The business pages, the product page and Pricing use it.
-// It has no heading: the titles are <p> elements. Prices, labels and booking links come from src/lib/offer.js only.
-// The two bundles are listed in the locked order: 3-Year first, 1-Year second. Each books on WhatsApp with its own prefilled message.
+// It has no heading: the titles are <p> elements. Prices, labels and Razorpay links come from src/lib/offer.js only.
+// The two bundles are listed in the locked order: 3-Year first, 1-Year second. Each links to its own fixed-price Razorpay payment page.
 // The sample bill is real text inside an element with role="img" and an aria-label (decoration with a text equivalent).
 // The printer photo is the first large picture of the page: eager, fetchpriority high, width and height set.
 // `seePricing` and `compareLink` are true by default; /pricing/ and /zipla-billing-machine/ turn off the link to themselves.
@@ -62,11 +62,11 @@ export default function MachineBand({ seePricing = true, compareLink = true }) {
                 <span className="zm-bundle-p">{b.priceText}</span>
               </div>
               <p className="zm-bundle-d">{b.includes}</p>
-              <a className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'machine_band')}>{b.bookLabel}</a>
+              <a className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'machine_band')}>{b.buyLabel}</a>
             </li>
           ))}
         </ul>
-        <p className="zm-buy-d">{BOOKING_POLICY_SHORT}. {NO_HARDWARE_TRIAL} Software renewal after the included term: {RENEWAL.perYear}. {DELIVERY_POLICY}</p>
+        <p className="zm-buy-d">{PAYMENT_POLICY_SHORT}. {NO_HARDWARE_TRIAL} Software renewal after the included term: {RENEWAL.perYear}. {DELIVERY_POLICY}</p>
         <div className="zm-buy-a">
           {compareLink && <a className="zm-buy-link" href="/zipla-billing-machine/">Compare Zipla Billing Machine bundles</a>}
           {seePricing && <a className="zm-buy-link" href="/pricing/">See pricing</a>}

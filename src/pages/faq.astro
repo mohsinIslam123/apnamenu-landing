@@ -4,9 +4,9 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineCard from '../components/MachineCard.jsx';
 import FaqList from '../components/FaqList.jsx';
-import { bookAttrs,
+import { buyAttrs,
   PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_ANSWER, OFFLINE_NOTE,
-  PRINTER_BUNDLED, PRINTER_COMPAT, IPHONE_NOTE, BOOKING_POLICY, DELIVERY_POLICY, SETUP_POLICY,
+  PRINTER_BUNDLED, PRINTER_COMPAT, IPHONE_NOTE, PAYMENT_POLICY, DELIVERY_POLICY, SETUP_POLICY,
   TRIAL_SCOPE_NOTE, CONTACT, REVIEWS_NOTE,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../lib/seo.js';
@@ -17,7 +17,7 @@ import '../styles/business.css';
 import '../styles/inner.css';
 
 const title = 'Restaurant Billing Software India FAQ | Zipla Billing Machine';
-const description = `Zipla Billing Machine FAQ: 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}, booking, GST invoices, QR ordering, KDS, printing, offline billing and the software-only free trial.`;
+const description = `Zipla Billing Machine FAQ: 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}, payment, GST invoices, QR ordering, KDS, printing, offline billing and the software-only free trial.`;
 const path = '/faq/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
@@ -27,7 +27,7 @@ const faqs = [
   { question: 'Who can use Zipla Billing Machine?', answer: 'Zipla Billing Machine is for Indian restaurants, cafes, bakeries, sweet shops, QSRs and dhabas. The suitable workflow depends on whether you run a counter, table service, a kitchen handoff or weight-based billing.' },
   { question: 'What does the Complete plan include?', answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, GST and Non-GST Invoice Print with automatic GST calculation, mobile billing on Android, barcode scanning to add packaged products to inventory, menu and item management, inventory with low-stock alerts, cash/UPI/card payment tracking, online payments through the restaurant\'s own Razorpay account when online, supported thermal printing, WhatsApp bill sharing, staff roles, table QR ordering, Customer QR Home Ordering, live order status tracking, cashier-to-kitchen order handoff, Kitchen Display System, Bluetooth KOT auto-print, sales analytics, day-close reports and offline billing after the menu loads.' },
   { question: 'How much does Zipla Billing Machine cost?', answer: PRICE_ANSWER },
-  { question: 'How do I book a Zipla Billing Machine?', answer: `${BOOKING_POLICY} ${DELIVERY_POLICY} ${SETUP_POLICY}.` },
+  { question: 'How do I buy a Zipla Billing Machine?', answer: `${PAYMENT_POLICY} ${DELIVERY_POLICY} ${SETUP_POLICY}.` },
   { question: 'Is there a free trial?', answer: TRIAL_ANSWER },
   { question: 'Can Zipla Billing Machine create GST invoices?', answer: 'Yes. Zipla Billing Machine creates GST invoices with the configured GSTIN and TAX INVOICE header, and uses configured CGST and SGST tax rates.' },
   { question: 'Can Zipla Billing Machine track cash, UPI and card payments?', answer: 'Yes. During billing, a payment can be marked as cash, UPI or card. The payment split is available in the day-close report.' },
@@ -68,7 +68,7 @@ const jsonLd = {
         <div class="zm-hero-top">
           <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine help centre</p>
           <h1 class="zb-h1">Restaurant Billing Software India: Zipla Billing Machine <span class="zb-hl">Questions Answered</span></h1>
-          <p id="faq-summary" class="zb-lede"><strong>Key takeaway:</strong> {PRODUCT_NAME} comes in two bundles with the same 58mm Bluetooth printer: 3-Year {BUNDLE_3Y.priceText} and 1-Year {BUNDLE_1Y.priceText}, booked on WhatsApp. The software-only plan is {SOFTWARE_ONLY.perYear} with a 14-day free trial. This FAQ answers the confirmed product, booking, billing, device and printing questions.</p>
+          <p id="faq-summary" class="zb-lede"><strong>Key takeaway:</strong> {PRODUCT_NAME} comes in two bundles with the same 58mm Bluetooth printer: 3-Year {BUNDLE_3Y.priceText} and 1-Year {BUNDLE_1Y.priceText}, bought online with full payment on Razorpay. The software-only plan is {SOFTWARE_ONLY.perYear} with a 14-day free trial. This FAQ answers the confirmed product, payment, billing, device and printing questions.</p>
           <p class="zb-lede"><strong>Quick answer:</strong> The Complete plan covers counter billing, configured GST invoices, payment marking, menu management, inventory, Table QR Ordering and Customer QR Home Ordering, live order status tracking, cashier-to-kitchen handoff, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</p>
           <p class="zi-note"><strong>Who this FAQ is for:</strong> restaurant, cafe, bakery, sweet-shop, QSR and dhaba owners and teams in India. <strong>Use it when:</strong> you are deciding whether a counter, kitchen, table-service or weight-based billing workflow fits your outlet.</p>
           <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Prices and terms on this page match the current Pricing page.</p>
@@ -133,10 +133,10 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Ready to book your Zipla Billing Machine?</h2><p class="zb-demo-p">{BOOKING_POLICY} Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Ready to buy your Zipla Billing Machine?</h2><p class="zb-demo-p">{PAYMENT_POLICY} Already have a compatible printer? Start the software-only free trial.</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
             <p class="zi-demo-small">For support, email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</p>

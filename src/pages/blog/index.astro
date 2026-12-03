@@ -4,7 +4,7 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { bookAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, TRIAL_SCOPE_NOTE, BOOKING_POLICY_SHORT } from '../../lib/offer.js';
+import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, TRIAL_SCOPE_NOTE, PAYMENT_POLICY_SHORT } from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
@@ -107,7 +107,7 @@ const jsonLd = {
             <aside class="zr-facts" aria-label="Verified Zipla Billing Machine plan facts">
               <h3 class="zb-h3">Verified Zipla plan facts</h3>
               <ul class="zb-chk">
-                <li><strong>Bundles:</strong> 3-Year Bundle {BUNDLE_3Y.priceText} and 1-Year Bundle {BUNDLE_1Y.priceText}, each with the same 58mm Bluetooth thermal printer; {BOOKING_POLICY_SHORT}. Renewal {RENEWAL.perYear}.</li>
+                <li><strong>Bundles:</strong> 3-Year Bundle {BUNDLE_3Y.priceText} and 1-Year Bundle {BUNDLE_1Y.priceText}, each with the same 58mm Bluetooth thermal printer; {PAYMENT_POLICY_SHORT}. Renewal {RENEWAL.perYear}.</li>
                 <li><strong>Complete plan software:</strong> comes with both bundles and the software-only plan; includes the listed counter billing, GST bills, inventory low-stock alerts, payment tracking, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.</li>
                 <li><strong>Trial:</strong> {TRIAL_SCOPE_NOTE}</li>
               </ul>
@@ -153,10 +153,10 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Use the right guide with your real food-business workflow.</h2><p class="zb-demo-p">Start with the guide that matches your service model, then book the 3-Year Bundle ({BUNDLE_3Y.priceText}) or 1-Year Bundle ({BUNDLE_1Y.priceText}) on WhatsApp. Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Use the right guide with your real food-business workflow.</h2><p class="zb-demo-p">Start with the guide that matches your service model, then buy the 3-Year Bundle ({BUNDLE_3Y.priceText}) or 1-Year Bundle ({BUNDLE_1Y.priceText}) online. Already have a compatible printer? Start the software-only free trial.</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria} {...bookAttrs(b, 'final_cta')}>{b.bookLabel}</a>
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
             ))}
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
           </div>

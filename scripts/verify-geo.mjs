@@ -2,7 +2,7 @@
 // Post-build verification of the static output in dist/. Zero dependencies, no network calls.
 // Usage: npm run build && node scripts/verify-geo.mjs   (exits 1 on any failure)
 //
-// Checks: static content and FAQs, metadata parity, internal links, WhatsApp/checkout links, JSON-LD,
+// Checks: static content and FAQs, metadata parity, internal links, Razorpay Buy links and chat links, JSON-LD,
 // banned words and privacy, stale promises, robots.txt and sitemaps.
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -224,54 +224,84 @@ for (const [p, html] of pages) {
   }
 }
 
-// ---------- 4. WhatsApp and checkout integrity ----------
-const bundleLinksSeen = { '3-Year': 0, '1-Year': 0 };
-// GA4 tracking attributes on booking links (bookAttrs in src/lib/offer.js); Layout.astro turns them into bundle_booking_click.
-const BUNDLE_TRACKING = { 3: { id: '3yr_11999', value: '11999' }, 1: { id: '1yr_4999', value: '4999' } };
+// ---------- 4. Razorpay checkout and WhatsApp integrity ----------
+// Hardware bundles are bought on one fixed-price Razorpay payment page each. The expected URLs are written out here on
+// purpose: the checker is an independent oracle for src/lib/offer.js, so a wrong or swapped link cannot pass by agreeing with itself.
+const CHECKOUT = {
+  '3yr_11999': { years: 3, price: '11,999', value: '11999', url: 'https://pages.razorpay.com/pl_U7hrZEeHFbaLhd/view' },
+  '1yr_4999': { years: 1, price: '4,999', value: '4999', url: 'https://rzp.io/rzp/ygTqBnl' },
+};
 const CTA_LOCATIONS = new Set(['hero', 'pricing', 'product_page', 'offer_card', 'machine_band', 'machine_card', 'sticky_bar', 'final_cta']);
+const isCheckoutHref = (href) => /^https?:\/\/(rzp\.io|pages\.razorpay\.com|razorpay\.me)\//i.test(href) || /checkout\.razorpay\.com/i.test(href);
+const hasNoopener = (tag) => /rel="[^"]*\bnoopener\b[^"]*\bnoreferrer\b|rel="[^"]*\bnoreferrer\b[^"]*\bnoopener\b/.test(tag);
+const linkText = (html, tag) => {
+  const i = html.indexOf(tag);
+  const end = html.indexOf('</a>', i);
+  return i === -1 || end === -1 ? '' : decodeEntities(html.slice(i + tag.length, end).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+};
+const checkoutSeen = { '3yr_11999': 0, '1yr_4999': 0 };
+const checkoutUrls = { '3yr_11999': new Set(), '1yr_4999': new Set() };
 for (const [p, html] of pages) {
+  const order = [];
   for (const tag of tagsOf(html, 'a')) {
     const href = attr(tag, 'href') || '';
-    if (/rzp\.io|razorpay\.me|pages\.razorpay\.com|checkout\.razorpay/i.test(href)) fail('whatsapp', `${p} still links to a Razorpay checkout: ${href}`);
-    const isWhatsApp = /^https?:\/\/(wa\.me|api\.whatsapp\.com\/send|web\.whatsapp\.com\/send)/i.test(href);
-    if (!isWhatsApp && attr(tag, 'data-bundle') !== null) fail('tracking', `${p} data-bundle on a link that is not a WhatsApp booking link: ${href}`);
-    if (!isWhatsApp) continue;
+    const bundleId = attr(tag, 'data-bundle');
     check();
-    if (!href.startsWith(WA_PREFIX)) { fail('whatsapp', `${p} WhatsApp link does not start with ${WA_PREFIX}: ${href}`); continue; }
-    const raw = href.slice(WA_PREFIX.length);
-    let message = '';
-    try {
-      message = decodeURIComponent(raw);
-      if (encodeURIComponent(message) !== raw) fail('whatsapp', `${p} WhatsApp text is not encodeURIComponent output: ${href}`);
-    } catch { fail('whatsapp', `${p} WhatsApp text has invalid percent-encoding: ${href}`); continue; }
-    if (!message.trim()) fail('whatsapp', `${p} WhatsApp link has an empty message`);
-    if (/target="_blank"/.test(tag) && !/rel="[^"]*noopener[^"]*noreferrer|rel="[^"]*noreferrer[^"]*noopener/.test(tag)) fail('whatsapp', `${p} new-tab WhatsApp link lacks rel="noopener noreferrer"`);
-    const bundle = message.match(/book the (3|1)-Year Zipla Billing Machine Bundle \(₹([\d,]+)\)/i);
-    if (bundle) {
-      const expectedPrice = bundle[1] === '3' ? '11,999' : '4,999';
-      bundleLinksSeen[`${bundle[1]}-Year`] += 1;
-      if (bundle[2] !== expectedPrice) fail('whatsapp', `${p} ${bundle[1]}-Year booking message has price ₹${bundle[2]}, expected ₹${expectedPrice}`);
-      if (!message.includes('₹1,000') || !/live packaging video/i.test(message)) fail('whatsapp', `${p} booking message lacks the ₹1,000 token or the live packaging video`);
-      check();
-      const want = BUNDLE_TRACKING[bundle[1]];
-      if (attr(tag, 'data-bundle') !== want.id) fail('tracking', `${p} ${bundle[1]}-Year booking link has data-bundle="${attr(tag, 'data-bundle')}", expected "${want.id}"`);
-      if (attr(tag, 'data-bundle-value') !== want.value) fail('tracking', `${p} ${bundle[1]}-Year booking link has data-bundle-value="${attr(tag, 'data-bundle-value')}", expected "${want.value}"`);
-      if (!CTA_LOCATIONS.has(attr(tag, 'data-cta-location') || '')) fail('tracking', `${p} ${bundle[1]}-Year booking link has data-cta-location="${attr(tag, 'data-cta-location')}"`);
-    } else if (attr(tag, 'data-bundle') !== null) {
-      fail('tracking', `${p} non-booking WhatsApp link carries data-bundle (it would send bundle_booking_click): ${message}`);
+    if (isCheckoutHref(href)) {
+      const want = CHECKOUT[bundleId];
+      if (!want) { fail('checkout', `${p} Razorpay link without a valid data-bundle (${bundleId}): ${href}`); continue; }
+      checkoutSeen[bundleId] += 1;
+      checkoutUrls[bundleId].add(href);
+      order.push(bundleId);
+      if (href !== want.url) fail('checkout', `${p} ${bundleId} Buy link points to ${href}, expected ${want.url}`);
+      if (!/^https:\/\//.test(href)) fail('checkout', `${p} Buy link is not https: ${href}`);
+      if (attr(tag, 'target') !== '_blank' || !hasNoopener(tag)) fail('checkout', `${p} ${bundleId} Buy link needs target="_blank" rel="noopener noreferrer"`);
+      if (attr(tag, 'data-bundle-value') !== want.value) fail('tracking', `${p} ${bundleId} Buy link has data-bundle-value="${attr(tag, 'data-bundle-value')}", expected "${want.value}"`);
+      if (!CTA_LOCATIONS.has(attr(tag, 'data-cta-location') || '')) fail('tracking', `${p} ${bundleId} Buy link has data-cta-location="${attr(tag, 'data-cta-location')}"`);
+      const text = linkText(html, tag);
+      const other = Object.values(CHECKOUT).find((c) => c !== want);
+      if (!/^Buy\b/.test(text)) fail('checkout', `${p} ${bundleId} Buy link text must start with "Buy": "${text}"`);
+      if (text.includes(`₹${other.price}`)) fail('checkout', `${p} ${bundleId} Buy link shows the other bundle's price: "${text}"`);
+      if (/₹/.test(text) && !text.includes(`₹${want.price}`)) fail('checkout', `${p} ${bundleId} Buy link shows the wrong price: "${text}"`);
+    } else if (bundleId !== null) {
+      fail('tracking', `${p} data-bundle on a link that is not a Razorpay Buy link: ${href}`);
+    }
+    // Chat links are for pre-sale questions and support only: never a purchase, never tracked as a bundle.
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com\/send|web\.whatsapp\.com\/send)/i.test(href)) {
+      if (!href.startsWith(WA_PREFIX)) { fail('whatsapp', `${p} WhatsApp link does not start with ${WA_PREFIX}: ${href}`); continue; }
+      const raw = href.slice(WA_PREFIX.length);
+      let message = '';
+      try {
+        message = decodeURIComponent(raw);
+        if (encodeURIComponent(message) !== raw) fail('whatsapp', `${p} WhatsApp text is not encodeURIComponent output: ${href}`);
+      } catch { fail('whatsapp', `${p} WhatsApp text has invalid percent-encoding: ${href}`); continue; }
+      if (!/^Hi, I have a question about the Zipla Billing Machine\.$/.test(message)) fail('whatsapp', `${p} WhatsApp link must be the pre-sale question link, got: ${message}`);
+      if (/target="_blank"/.test(tag) && !hasNoopener(tag)) fail('whatsapp', `${p} new-tab WhatsApp link lacks rel="noopener noreferrer"`);
     }
   }
+  // 3-Year before 1-Year wherever both appear, and both on the pages that sell.
   check();
-  if (/rzp\.io/i.test(html)) fail('whatsapp', `${p} still contains "rzp.io" (links and scripts both count)`);
+  const first3 = order.indexOf('3yr_11999'); const first1 = order.indexOf('1yr_4999');
+  if (first3 !== -1 && first1 !== -1 && first1 < first3) fail('checkout', `${p} lists the 1-Year Buy link before the 3-Year one`);
+  if (['/', '/pricing/', '/zipla-billing-machine/'].includes(p) && (first3 === -1 || first1 === -1)) fail('checkout', `${p} must have a Buy link for both bundles`);
+  // Click tracking script (inline in every page): buy_now_click for Buy links, whatsapp_click for chat links, nothing from the old flow.
   check();
-  if (!html.includes("'bundle_booking_click'") || /buy_now_click/.test(html)) fail('tracking', `${p} click tracking must send bundle_booking_click and no buy_now_click`);
-}
-for (const file of files.filter((f) => /\.(js|css|xml|txt|json)$/.test(f))) {
-  check();
-  if (/rzp\.io/i.test(readFileSync(file, 'utf8'))) fail('whatsapp', `${file} contains "rzp.io"`);
+  if (!html.includes("'buy_now_click'") || !html.includes("'whatsapp_click'") || /bundle_booking_click/.test(html)) fail('tracking', `${p} click tracking must send buy_now_click and whatsapp_click and no bundle_booking_click`);
 }
 check();
-if (!bundleLinksSeen['3-Year'] || !bundleLinksSeen['1-Year']) fail('whatsapp', `booking links missing: ${JSON.stringify(bundleLinksSeen)}`);
+if (!checkoutSeen['3yr_11999'] || !checkoutSeen['1yr_4999']) fail('checkout', `Buy links missing: ${JSON.stringify(checkoutSeen)}`);
+check();
+for (const id of Object.keys(CHECKOUT)) if (checkoutUrls[id].size !== 1) fail('checkout', `${id} must use exactly one Razorpay URL, found ${[...checkoutUrls[id]].join(', ') || 'none'}`);
+if ([...checkoutUrls['3yr_11999']][0] === [...checkoutUrls['1yr_4999']][0]) fail('checkout', 'the 3-Year and 1-Year Buy links use the same Razorpay URL');
+// Razorpay checkout hosts may only appear as those two URLs: in markup, scripts, JSON-LD, anywhere in the build.
+for (const file of files.filter((f) => /\.(html|js|css|xml|txt|json)$/.test(f))) {
+  check();
+  const content = readFileSync(file, 'utf8');
+  const allowed = new Set(Object.values(CHECKOUT).map((c) => c.url));
+  for (const m of content.matchAll(/https?:\/\/(?:rzp\.io|pages\.razorpay\.com|razorpay\.me)\/[^"'`\s<>)\\,;]*/gi)) {
+    if (!allowed.has(m[0])) fail('checkout', `${file} contains a Razorpay checkout URL that is not one of the two bundle pages: ${m[0]}`);
+  }
+}
 
 // ---------- 5. JSON-LD ----------
 const FORBIDDEN_TYPES = new Set(['AggregateRating', 'Review']);
@@ -425,8 +455,9 @@ for (const p of contentPages) {
   if (!/48 hours of delivery[^.]{0,40}uncut unboxing video/i.test(refund)) fail('stale', '/refund-policy/ lacks the 48-hour uncut unboxing video rule');
   check();
   const shipping = visibleText(pages.get('/shipping-policy/') || '', { sentenceBreaks: true });
-  if (/Razorpay payment page/i.test(shipping)) fail('stale', '/shipping-policy/ still mentions the Razorpay payment page');
-  if (!/₹1,000 booking token/.test(shipping) || !/live video/i.test(shipping)) fail('stale', '/shipping-policy/ lacks the ₹1,000 token and live packaging video');
+  if (!/Razorpay payment page/i.test(shipping) || !/enter your delivery address/i.test(shipping)) fail('stale', '/shipping-policy/ must say the delivery address is entered on the Razorpay payment page');
+  if (!/dispatched within 24 to 48 hours of payment confirmation/i.test(shipping)) fail('stale', '/shipping-policy/ lacks "dispatched within 24 to 48 hours of payment confirmation"');
+  if (!/₹11,999/.test(shipping) || !/₹4,999/.test(shipping) || !/Shipping is free/i.test(shipping)) fail('stale', '/shipping-policy/ must state free shipping for both the ₹11,999 and ₹4,999 bundles');
   if (!/48 hours of delivery[^.]{0,40}uncut unboxing video/i.test(shipping)) fail('stale', '/shipping-policy/ lacks the 48-hour uncut unboxing video rule');
   check();
   const terms = visibleText(pages.get('/terms-and-conditions/') || '');
@@ -439,22 +470,41 @@ for (const p of contentPages) {
   if (/Effective:\s*August 13, 2026/.test(terms)) fail('stale', '/terms-and-conditions/ still shows "Effective: August 13, 2026"');
 }
 {
-  // The token refund rule, word for word, on every page that states the booking terms; no other wording anywhere.
-  const TOKEN_RULE = 'The ₹1,000 booking token is 100% refundable if cancelled before dispatch confirmation on the live packaging video. Once dispatched, cancellation or refusal on delivery is subject to actual two-way shipping/RTO deductions.';
-  for (const p of ['/shipping-policy/', '/refund-policy/', '/pricing/', '/zipla-billing-machine/']) {
+  // One cancellation rule for hardware, word for word, wherever it is stated. No second wording of "no refund" anywhere.
+  const CANCEL = 'Cancel before dispatch for a full refund. Once the Zipla Billing Machine has been dispatched or delivered, or its licence has been activated, there is no return and no refund, apart from the 48-hour transit-damage cover and the 1-year motherboard warranty.';
+  for (const p of ['/refund-policy/', '/pricing/', '/zipla-billing-machine/', '/terms-and-conditions/']) {
     check();
-    if (!visibleText(pages.get(p) || '').includes(TOKEN_RULE)) fail('token-refund', `${p} lacks the exact booking-token refund rule`);
+    if (!visibleText(pages.get(p) || '').includes(CANCEL)) fail('cancel-policy', `${p} lacks the exact hardware cancellation rule`);
   }
   for (const [p, html] of pages) {
     check();
     const text = visibleText(html);
-    const variants = (text.match(/booking token is/gi) || []).length;
-    const exact = text.split(TOKEN_RULE).length - 1;
-    if (variants !== exact) fail('token-refund', `${p} states the booking-token refund rule in other words (${variants} mentions, ${exact} exact)`);
+    const mentions = (text.match(/no return and no refund/gi) || []).length;
+    const exact = text.split(CANCEL).length - 1;
+    if (mentions !== exact) fail('cancel-policy', `${p} states the no-refund-after-dispatch rule in other words (${mentions} mentions, ${exact} exact)`);
+    if (/\bRTO\b|two-way shipping|refundable if cancelled/i.test(text)) fail('cancel-policy', `${p} still has the old refund/RTO wording`);
   }
+  check();
+  const terms2 = visibleText(pages.get('/terms-and-conditions/') || '');
+  for (const need of ['₹11,999', '₹4,999', '₹4,999/year', '₹1,999', '14-day free trial']) if (!terms2.includes(need)) fail('stale', `/terms-and-conditions/ lacks "${need}"`);
+}
+{
+  // The private payment arrangement must never reach the public site: markup, metadata, JSON-LD, scripts, assets.
+  const LEAKS = [/booking\s+token/i, /\b1,000\s*token/i, /\b500\s*token/i, /packaging\s+video/i, /PASTE_11999_RAZORPAY_URL/];
   for (const [p, html] of pages) {
     check();
-    if (/no (?:return and no )?refund[^.]{0,40}after the hardware is dispatched/i.test(visibleText(html))) fail('token-refund', `${p} says there is no refund after dispatch, which contradicts the token rule`);
+    for (const re of LEAKS) { const m = html.match(re); if (m) fail('private-terms', `${p} contains "${m[0]}"`); }
+    // "book ... on WhatsApp": checked per sentence of the visible text and, bounded by tags, in raw markup (aria-labels, meta, JSON-LD).
+    for (const sentence of visibleText(html, { sentenceBreaks: true }).split('. ')) {
+      if (/book\s+.*on\s+whatsapp/i.test(sentence)) fail('private-terms', `${p} sells hardware on WhatsApp: "${sentence.slice(0, 120)}"`);
+    }
+    const raw = html.match(/\bbook(?:ing|ed)?\b[^<>]{0,80}?\bon\s+whatsapp/i);
+    if (raw) fail('private-terms', `${p} markup says "${raw[0]}"`);
+  }
+  for (const file of files.filter((f) => /\.(js|css|xml|txt|json)$/.test(f))) {
+    check();
+    const content = readFileSync(file, 'utf8');
+    for (const re of LEAKS) { const m = content.match(re); if (m) fail('private-terms', `${file} contains "${m[0]}"`); }
   }
 }
 for (const p of ['/cafe-pos-software/', '/restaurant-pos-software/', '/bakery-billing-software/', '/sweet-shop-billing/', '/qsr-billing-software/', '/dhaba-billing-software/']) {
