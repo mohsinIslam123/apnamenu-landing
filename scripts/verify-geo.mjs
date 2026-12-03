@@ -243,6 +243,7 @@ const checkoutSeen = { '3yr_11999': 0, '1yr_4999': 0 };
 const checkoutUrls = { '3yr_11999': new Set(), '1yr_4999': new Set() };
 for (const [p, html] of pages) {
   const order = [];
+  const heroOrder = []; // Homepage Hero Buy links only; every other Buy link goes in `order`
   for (const tag of tagsOf(html, 'a')) {
     const href = attr(tag, 'href') || '';
     const bundleId = attr(tag, 'data-bundle');
@@ -252,7 +253,7 @@ for (const [p, html] of pages) {
       if (!want) { fail('checkout', `${p} Razorpay link without a valid data-bundle (${bundleId}): ${href}`); continue; }
       checkoutSeen[bundleId] += 1;
       checkoutUrls[bundleId].add(href);
-      order.push(bundleId);
+      if (p === '/' && attr(tag, 'data-cta-location') === 'hero') heroOrder.push(bundleId); else order.push(bundleId);
       if (href !== want.url) fail('checkout', `${p} ${bundleId} Buy link points to ${href}, expected ${want.url}`);
       if (!/^https:\/\//.test(href)) fail('checkout', `${p} Buy link is not https: ${href}`);
       if (attr(tag, 'target') !== '_blank' || !hasNoopener(tag)) fail('checkout', `${p} ${bundleId} Buy link needs target="_blank" rel="noopener noreferrer"`);
@@ -280,10 +281,13 @@ for (const [p, html] of pages) {
     }
   }
   // 3-Year before 1-Year wherever both appear, and both on the pages that sell.
+  // The one exception is the Homepage Hero (data-cta-location="hero" on /): exactly 1-Year left, 3-Year right.
   check();
   const first3 = order.indexOf('3yr_11999'); const first1 = order.indexOf('1yr_4999');
   if (first3 !== -1 && first1 !== -1 && first1 < first3) fail('checkout', `${p} lists the 1-Year Buy link before the 3-Year one`);
-  if (['/', '/pricing/', '/zipla-billing-machine/'].includes(p) && (first3 === -1 || first1 === -1)) fail('checkout', `${p} must have a Buy link for both bundles`);
+  const seen3 = first3 !== -1 || heroOrder.includes('3yr_11999'); const seen1 = first1 !== -1 || heroOrder.includes('1yr_4999');
+  if (['/', '/pricing/', '/zipla-billing-machine/'].includes(p) && (!seen3 || !seen1)) fail('checkout', `${p} must have a Buy link for both bundles`);
+  if (p === '/' && heroOrder.join(',') !== '1yr_4999,3yr_11999') fail('checkout', `/ Hero must have exactly two Buy links, 1-Year (left) then 3-Year (right); found: ${heroOrder.join(', ') || 'none'}`);
   // Click tracking script (inline in every page): buy_now_click for Buy links, whatsapp_click for chat links, nothing from the old flow.
   check();
   if (!html.includes("'buy_now_click'") || !html.includes("'whatsapp_click'") || /bundle_booking_click/.test(html)) fail('tracking', `${p} click tracking must send buy_now_click and whatsapp_click and no bundle_booking_click`);

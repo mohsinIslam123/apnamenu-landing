@@ -17,6 +17,7 @@ banned words, stale promises, robots.txt and sitemaps. Fix the source, never the
 
 - Every price, bundle, policy sentence and WhatsApp link comes from `src/lib/offer.js`. Never hardcode ₹ amounts in pages.
 - Bundles: 3-Year ₹11,999 (always shown first), 1-Year ₹4,999. Same 58mm Bluetooth printer, box and 1-year motherboard warranty.
+  Only exception: the Homepage Hero shows 1-Year left (primary) and 3-Year right (secondary), and its price slip lists only the 1-Year row. Each button's label, URL and `data-bundle` come from one bundle object in `offer.js` and move together. `verify-geo.mjs` enforces this order for `data-cta-location="hero"` on `/` only.
 - Software renewal and software-only plan: ₹4,999/year. There is no ₹11,999 software-only or renewal price.
 - Hardware bundles are bought by direct Razorpay full-payment checkout on the website (`RAZORPAY_3YR_URL` for ₹11,999,
   `RAZORPAY_1YR_URL` for ₹4,999; two different fixed-price pages that also collect the delivery address). No free trial on hardware.
