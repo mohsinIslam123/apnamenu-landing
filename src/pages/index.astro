@@ -18,7 +18,7 @@ import Footer from '../components/Footer.jsx';
 import '../index.css';
 import '../styles/home.css';
 import { getHeroMedia } from '../lib/heroMedia.js';
-import { PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y } from '../lib/offer.js';
+import { PRODUCT_NAME, BUNDLE_1Y } from '../lib/offer.js';
 import { webPageNode, faqNode } from '../lib/seo.js';
 
 // Responsive WebP sets for the hero. The same printer object feeds the <link rel="preload"> (Layout) and the <img> (Hero).
@@ -29,11 +29,11 @@ const CUSTOMER_VIDEOS = [];
 const PAGE_TITLE = 'Restaurant Billing Software for India | Zipla Billing Machine';
 
 const PAGE_DESCRIPTION =
-  `${PRODUCT_NAME} for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas: a 58mm Bluetooth printer with billing software. 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}.`;
+  `${PRODUCT_NAME} for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas: a 58mm Bluetooth printer with billing software. 1-Year Bundle ${BUNDLE_1Y.priceText}.`;
 
 // Answer-first summary shown in the hero (45 to 60 words, checked by scripts/verify-geo.mjs).
 const TOP_TAKEAWAY =
-  `${PRODUCT_NAME} is a 58mm Bluetooth thermal printer with billing software for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas: counter billing, GST invoices, payment tracking, QR ordering and kitchen workflows. The 3-Year Bundle costs ${BUNDLE_3Y.priceText} and the 1-Year Bundle ${BUNDLE_1Y.priceText}, bought online with full payment on Razorpay.`;
+  `${PRODUCT_NAME} is a 58mm Bluetooth thermal printer with ${BUNDLE_1Y.softwareTerm} of billing software for ${BUNDLE_1Y.priceText}, built for Indian restaurants, cafes, bakeries, sweet shops, QSRs, and dhabas. It prints bills offline after menu load on Android and Windows, and supports 58mm and 80mm Bluetooth or USB printers.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',

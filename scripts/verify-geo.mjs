@@ -139,8 +139,32 @@ for (const p of KEY_PAGES) {
     if (!text.includes(needle)) fail('content', `${p} visible text lacks "${needle}"`);
   }
   // Locked order: the 3-Year price appears before the 1-Year price in the page body.
-  const body = visibleText(html.slice(html.indexOf('<main')));
+  // The Homepage Hero is the one exception (1-Year first); on / the order is checked on the page with the Hero removed,
+  // and the Hero's own order and entry-price copy are asserted separately below and in the checkout section.
+  const mainHtml = html.slice(html.indexOf('<main'));
+  const orderHtml = p === '/' ? mainHtml.replace(/<section\b[^>]*\bzh-hero\b[\s\S]*?<\/section>/, '') : mainHtml;
+  if (p === '/' && orderHtml === mainHtml) fail('content', '/ has no Hero section (.zh-hero)');
+  const body = visibleText(orderHtml);
   if (body.indexOf('11,999') > body.indexOf('4,999')) fail('content', `${p}: ₹4,999 appears before ₹11,999 (3-Year must come first)`);
+  if (p === '/') {
+    // Entry price: the Hero intro paragraph, the Hero "Short answer", the WebPage abstract and the meta description lead
+    // with ₹4,999 and do not state ₹11,999. The Short answer and the abstract are the same 45 to 60 word text.
+    const intro = (mainHtml.match(/<p\b[^>]*\bzh-sub2\b[^>]*>([\s\S]*?)<\/p>/) || [])[1];
+    const metaDesc = attr(tagsOf(html, 'meta').find((t) => /\sname="description"/i.test(t)) || '', 'content') || '';
+    for (const [where, value] of [['Hero intro paragraph', intro ? visibleText(intro) : ''], ['meta description', metaDesc]]) {
+      if (!value.includes('₹4,999') || value.includes('11,999')) fail('content', `/ ${where} must show ₹4,999 and not ₹11,999: "${value}"`);
+    }
+    const shortRaw = (mainHtml.match(/<p\b[^>]*\bzh-takeaway\b[^>]*>([\s\S]*?)<\/p>/) || [])[1];
+    const shortAnswer = shortRaw ? visibleText(shortRaw).replace(/^Short answer:\s*/i, '') : '';
+    const homeNode = graphNodes(html).find((n) => typeOf(n) === 'WebPage' && n.url === 'https://zipla.in/');
+    const abstract = homeNode && typeof homeNode.abstract === 'string' ? homeNode.abstract : '';
+    for (const [where, value] of [['Hero "Short answer"', shortAnswer], ['WebPage abstract', abstract]]) {
+      const words = wordCount(value);
+      if (words < 45 || words > 60) fail('content', `/ ${where} has ${words} words (45 to 60 required): "${value}"`);
+      if (!value.includes('₹4,999') || value.includes('11,999')) fail('content', `/ ${where} must show ₹4,999 and not ₹11,999: "${value}"`);
+    }
+    if (shortAnswer !== abstract) fail('content', `/ Hero "Short answer" and WebPage abstract differ: "${shortAnswer}" vs "${abstract}"`);
+  }
 }
 
 for (const [p, id] of [['/zipla-billing-machine/', 'zbm-summary'], ['/cafe-pos-software/', 'cafe-summary']]) {
