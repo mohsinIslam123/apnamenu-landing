@@ -4,6 +4,8 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
+import { BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, OFFLINE_NOTE, TRIAL_SCOPE_NOTE, PRINTER_BUNDLED } from '../../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
 import '../../styles/machine-m.css';
@@ -13,25 +15,24 @@ import '../../styles/reading.css';
 
 const title = 'Restaurant POS vs Billing Software in India: What Is the Difference? | Zipla Billing Machine';
 const description = 'Understand the difference between restaurant POS and billing software in India, and check which workflow fits your counter, table service, QR ordering and kitchen needs.';
-const canonical = 'https://zipla.in/blog/restaurant-pos-vs-billing-software/';
+const path = '/blog/restaurant-pos-vs-billing-software/';
+const canonical = `https://zipla.in${path}`;
+const published = '2026-09-22';
+const updated = pageDate(path);
 
 const faqs = [
   { question: 'What is the difference between billing software and a restaurant POS?', answer: 'Billing software mainly focuses on creating bills and recording payments. A restaurant POS can connect billing with menu setup, order flow, kitchen handoff, QR ordering and owner review, depending on the product.' },
   { question: 'Does every restaurant need KDS or QR ordering?', answer: 'No. A counter-only outlet may begin with billing and payment tracking. KDS or QR ordering is relevant when the outlet’s actual service flow needs a kitchen queue or customer-led ordering.' },
-  { question: 'Is Zipla Billing Machine a restaurant POS or billing software?', answer: 'Zipla Billing Machine is restaurant POS and billing software for Indian food businesses. Billing is the primary workflow, with QR ordering, KDS/KOT, printing and day-close review supporting different outlet needs.' },
+  { question: 'Is Zipla Billing Machine a restaurant POS or billing software?', answer: `Zipla Billing Machine is a billing machine for Indian food businesses: a ${PRINTER_BUNDLED} with billing software that also covers common restaurant POS workflows. Billing is the primary workflow, with QR ordering, KDS/KOT, printing and day-close review supporting different outlet needs. It comes as a 3-Year Bundle (${BUNDLE_3Y.priceText}) or a 1-Year Bundle (${BUNDLE_1Y.priceText}).` },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, isPartOf: { '@id': 'https://zipla.in/#website' }, about: { '@id': 'https://zipla.in/#software' }, inLanguage: 'en-IN', dateModified: '2026-09-22', breadcrumb: { '@id': `${canonical}#breadcrumb` } },
-    { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://zipla.in/blog/' },
-      { '@type': 'ListItem', position: 3, name: 'Restaurant POS vs Billing Software', item: canonical },
-    ] },
-    { '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, url: canonical, datePublished: '2026-09-22', dateModified: '2026-09-22', author: { '@id': 'https://zipla.in/#organization' }, publisher: { '@id': 'https://zipla.in/#organization' }, inLanguage: 'en-IN' },
-    { '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Blog', '/blog/'], ['Restaurant POS vs Billing Software', path]]),
+    { '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, url: canonical, datePublished: published, dateModified: updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -47,7 +48,7 @@ const jsonLd = {
           <p class="zr-meta"><span class="zr-tag">Comparison guide</span></p>
           <h1 class="zb-h1">Restaurant POS vs Billing Software in India: <span class="zb-hl">What Is the Difference?</span></h1>
         <p class="zb-lede"><strong>Short answer:</strong> Billing software focuses mainly on creating invoices and recording payments. A restaurant POS can connect billing with menu setup, order flow, kitchen handoff, QR ordering and daily review. The right choice depends on what your team actually needs during service.</p>
-        <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime="2026-09-22">22 September 2026</time> · A practical guide for Indian food businesses.</p>
+        <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time> · A practical guide for Indian food businesses.</p>
         </div>
         <MachineCard />
       </header>
@@ -80,9 +81,9 @@ const jsonLd = {
           <tr><th scope="row">Owner review</th><td>May stop at transaction records.</td><td>Can include sales analytics and day-close reports when available.</td></tr>
         </tbody></table></div>
         <h2>Where does Zipla Billing Machine fit?</h2>
-        <p>Zipla Billing Machine is restaurant POS and billing software for Indian restaurants, cafés, QSRs, bakeries, sweet shops and dhabas. Counter billing and configured GST invoices are the primary foundation. Depending on the outlet’s workflow, the Complete plan also covers payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</p>
+        <p>Zipla Billing Machine is a billing machine for Indian restaurants, cafés, QSRs, bakeries, sweet shops and dhabas: a 58mm Bluetooth thermal printer with billing software that also covers common restaurant POS workflows. It comes as a 3-Year Bundle ({BUNDLE_3Y.priceText}) or a 1-Year Bundle ({BUNDLE_1Y.priceText}); see the <a href="/zipla-billing-machine/">Zipla Billing Machine bundle comparison</a>. Counter billing and configured GST invoices are the primary foundation. Depending on the outlet’s workflow, the Complete plan software also covers payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</p>
         <p>Table QR ordering is for a dine-in table flow. Customer QR Home Ordering is a separate path where a customer can enter contact and delivery details and track the order status. Do not treat these as the same use case.</p>
-        <p>Connectivity also matters: after the menu has loaded, bills can be created without an active internet connection, while UPI and other online payments require connectivity. Read the <a href="/restaurant-pos-software/">restaurant billing software page</a> and <a href="/faq/">full FAQ</a> for the product-specific details.</p>
+        <p>Connectivity also matters: {OFFLINE_NOTE} Read the <a href="/restaurant-pos-software/">restaurant billing machine page</a> and <a href="/faq/">full FAQ</a> for the product-specific details.</p>
 
         <h2>Which option should you choose?</h2>
         <h3>Choose billing-first when:</h3><p>Your outlet mainly needs menu selection, GST invoices, payment marking and bill delivery from a counter.</p>
@@ -95,8 +96,13 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Compare the workflow with your own menu</h2><p class="zb-demo-p">See the current Complete plan terms, start a 14-day trial or talk to us on WhatsApp about your service flow.</p></div>
-          <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="/pricing/">See Pricing</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Book a Zipla Billing Machine on WhatsApp</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {TRIAL_SCOPE_NOTE}</p></div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+          </div>
         </div>
       </section>
     </article>

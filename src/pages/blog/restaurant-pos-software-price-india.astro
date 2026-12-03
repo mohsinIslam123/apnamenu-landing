@@ -4,6 +4,11 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
+import {
+  BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, PRICE_ANSWER, TRIAL_ANSWER, PRINTER_COMPAT, IPHONE_NOTE,
+  OFFLINE_NOTE, BOOKING_POLICY, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT,
+} from '../../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
 import '../../styles/machine-m.css';
@@ -12,26 +17,25 @@ import '../../styles/inner.css';
 import '../../styles/reading.css';
 
 const title = 'Restaurant Billing Software Price in India: What to Check Before Buying | Zipla Billing Machine';
-const description = 'A practical guide to comparing restaurant billing software prices in India: plan terms, trial fit, billing, QR ordering, kitchen workflows, printing and support.';
-const canonical = 'https://zipla.in/blog/restaurant-pos-software-price-india/';
+const description = `A practical guide to comparing restaurant billing software prices in India, with current Zipla Billing Machine prices (${BUNDLE_3Y.priceText} and ${BUNDLE_1Y.priceText} bundles): billing, QR ordering, kitchen workflows, printing and support.`;
+const path = '/blog/restaurant-pos-software-price-india/';
+const canonical = `https://zipla.in${path}`;
+const published = '2026-09-22';
+const updated = pageDate(path);
 
 const faqs = [
-  { question: 'How much does Zipla Billing Machine cost in India?', answer: 'The Zipla Billing Machine, a 58mm Bluetooth printer with 12 months of billing software, costs ₹4,999. The software-only Complete plan costs ₹4,999 per year or ₹11,999 for 3 years prepaid.' },
-  { question: 'Can I test a restaurant POS before paying?', answer: 'Yes. Zipla Billing Machine offers a 14-day free trial with no credit card required. Test a small version of your own menu and service workflow.' },
+  { question: 'How much does Zipla Billing Machine cost in India?', answer: PRICE_ANSWER },
+  { question: 'Can I test a restaurant POS before paying?', answer: TRIAL_ANSWER },
   { question: 'What should I test besides the price?', answer: 'Test one real bill, payment marking, GST invoice output, relevant printing, QR ordering or kitchen handoff, and the owner review needed after service.' },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', '@id': canonical, url: canonical, name: title, description, isPartOf: { '@id': 'https://zipla.in/#website' }, about: { '@id': 'https://zipla.in/#software' }, inLanguage: 'en-IN', dateModified: '2026-09-22', breadcrumb: { '@id': `${canonical}#breadcrumb` } },
-    { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://zipla.in/blog/' },
-      { '@type': 'ListItem', position: 3, name: 'Restaurant Billing Software Price in India', item: canonical },
-    ] },
-    { '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, url: canonical, datePublished: '2026-09-22', dateModified: '2026-09-22', author: { '@id': 'https://zipla.in/#organization' }, publisher: { '@id': 'https://zipla.in/#organization' }, inLanguage: 'en-IN' },
-    { '@type': 'FAQPage', '@id': `${canonical}#faq`, mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Blog', '/blog/'], ['Restaurant Billing Software Price in India', path]]),
+    { '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, url: canonical, datePublished: published, dateModified: updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -47,7 +51,7 @@ const jsonLd = {
           <p class="zr-meta"><span class="zr-tag">Buying guide</span></p>
           <h1 class="zb-h1">Restaurant Billing Software Price in India: <span class="zb-hl">What to Check Before Buying</span></h1>
         <p class="zb-lede"><strong>Short answer:</strong> Compare restaurant billing software on the workflow it supports, not only the displayed price. Check billing, GST invoice output, payment marking, relevant kitchen or QR features, printing, trial terms and support before you commit.</p>
-        <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime="2026-09-22">22 September 2026</time> · For Indian restaurant, café, QSR, bakery, sweet-shop and dhaba owners.</p>
+        <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time> · For Indian restaurant, café, QSR, bakery, sweet-shop and dhaba owners.</p>
         </div>
         <MachineCard />
       </header>
@@ -65,25 +69,26 @@ const jsonLd = {
           <li>Does the outlet need table QR ordering, Customer QR Home Ordering or a kitchen queue?</li>
           <li>Can the team print on a compatible Bluetooth thermal printer or share a bill on WhatsApp?</li>
           <li>What can the owner review after service, such as sales and payment-mode information?</li>
-          <li>Is there a trial long enough to test the outlet’s own menu?</li>
+          <li>Is there a trial long enough to test the outlet’s own menu, and does it cover hardware or only software?</li>
         </ol>
 
         <h2>What is Zipla Billing Machine pricing?</h2>
-        <p>Zipla Billing Machine has one current software-only Complete plan for the listed restaurant workflows:</p>
-        <div class="zr-fact"><strong>₹4,999 per year</strong><span>or ₹11,999 for 3 years prepaid</span><span>14-day free trial · No credit card required</span></div>
-        <p>The Complete plan covers counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports. See the full <a href="/pricing/">Zipla Billing Machine pricing page</a> for the current terms.</p>
+        <p>Zipla Billing Machine is sold as two hardware bundles with the same 58mm Bluetooth thermal printer, plus a software-only plan for owners who already have a compatible printer:</p>
+        <div class="zr-fact"><strong>{BUNDLE_3Y.short}: {BUNDLE_3Y.priceText}</strong><span>{BUNDLE_1Y.short}: {BUNDLE_1Y.priceText}</span><span>Renewal and software-only plan: {RENEWAL.perYear}</span></div>
+        <p>Over 3 years, the 1-Year Bundle plus two renewals costs {THREE_YEAR_COST_1Y_ROUTE_TEXT}; the 3-Year Bundle costs {BUNDLE_3Y.priceText}, saving {THREE_YEAR_SAVING_TEXT}. {BOOKING_POLICY} Only the software-only plan has a 14-day free trial (no credit card required); the hardware bundles have no free trial.</p>
+        <p>The same Complete plan software comes with both bundles. It covers counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports. See the <a href="/zipla-billing-machine/">Zipla Billing Machine bundle comparison</a> and the full <a href="/pricing/">pricing page</a> for the current terms.</p>
 
         <h2>Seven checks to make before choosing</h2>
         <h3>1. Test the real menu</h3><p>Add a small set of genuine items, prices and categories. A sample screen cannot tell you whether your actual menu is easy for staff to use.</p>
         <h3>2. Test one complete bill</h3><p>Create one customer bill, mark the payment mode and review the invoice output. Include the tax and business details your outlet actually uses.</p>
         <h3>3. Check the kitchen handoff</h3><p>If your team uses a kitchen queue, test KDS and Bluetooth KOT auto-print during the same workflow. If it is a counter-only outlet, do not pay for a workflow you will not use.</p>
         <h3>4. Check QR ordering fit</h3><p>Table QR ordering and Customer QR Home Ordering are different use cases. Decide whether the order starts at a table or from a customer’s home before comparing plans.</p>
-        <h3>5. Check printer compatibility</h3><p>Confirm the printer connection and paper size you intend to use. Zipla Billing Machine supports compatible 58mm and 80mm Bluetooth thermal printers.</p>
-        <h3>6. Understand connectivity limits</h3><p>After the menu has loaded, bills can be created without an active internet connection. UPI and other online payments require connectivity.</p>
+        <h3>5. Check printer compatibility</h3><p>Confirm the printer connection and paper size you intend to use. The bundles include a 58mm Bluetooth printer, and the Zipla Billing Machine software also works with compatible {PRINTER_COMPAT} on Android and Windows. {IPHONE_NOTE}</p>
+        <h3>6. Understand connectivity limits</h3><p>{OFFLINE_NOTE}</p>
         <h3>7. Check owner review</h3><p>After the shift, review the sales analytics and day-close information that the owner or manager needs. This is part of the buying decision, not an afterthought.</p>
         <h2>Is a cheaper POS always the better choice?</h2>
-        <p>No. The right comparison is the total fit for the outlet: plan price, included workflow, setup effort, printing, support and the time required for staff to use it correctly. A transparent trial is more useful than choosing from a price table alone.</p>
-        <p>For a product-specific comparison, read the <a href="/restaurant-pos-software/">restaurant billing software guide</a> and the <a href="/faq/">Zipla Billing Machine FAQ</a>. For GST questions, use the separate <a href="/blog/restaurant-dhaba-gst-invoice-guide-2026/">restaurant and dhaba GST invoice guide</a>.</p>
+        <p>No. The right comparison is the total fit for the outlet: plan price, included workflow, setup effort, printing, support and the time required for staff to use it correctly. Testing the workflow with your own menu is more useful than choosing from a price table alone.</p>
+        <p>For a product-specific comparison, read the <a href="/restaurant-pos-software/">restaurant billing machine guide</a> and the <a href="/faq/">Zipla Billing Machine FAQ</a>. For GST questions, use the separate <a href="/blog/restaurant-dhaba-gst-invoice-guide-2026/">restaurant and dhaba GST invoice guide</a>.</p>
 
         <h2>Frequently asked questions</h2>
           <FaqList faqs={faqs} heading="h3" />
@@ -92,8 +97,13 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Test the plan with your own menu</h2><p class="zb-demo-p">Start a 14-day free trial without a credit card, or discuss your counter, QR and kitchen workflow on WhatsApp.</p></div>
-          <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/pricing/">See Pricing</a></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Book a Zipla Billing Machine on WhatsApp</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+          </div>
         </div>
       </section>
     </article>

@@ -43,7 +43,7 @@ const jsonLd = {
 };
 ---
 
-<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} playstoreAppName>
   <Header />
 
   <main class="zb-page">
@@ -51,16 +51,16 @@ const jsonLd = {
 
     <article class="zb-wrap zr-body zr-body--top">
       <div class="zr-read">
-        <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla POS</p>
-        <h1 class="zb-h1 zr-h1">Delete your <span class="zb-hl">Zipla POS account</span> and data</h1>
+        <p class="zb-eyebrow" data-playstore-app-name><span class="zb-dot" aria-hidden="true"></span>Zipla POS</p>
+        <h1 class="zb-h1 zr-h1" data-playstore-app-name>Delete your <span class="zb-hl">Zipla POS account</span> and data</h1>
         <p class="zi-dateline">Last updated: <time datetime="2026-12-02">December 2, 2026</time></p>
-        <p><strong>App name:</strong> Zipla POS &nbsp;|&nbsp; <strong>Developer:</strong> ZIPLA</p>
-        <p>This page explains how the owner of a Zipla POS restaurant account can request deletion of the account and its data. You do not need to sign in to read this page. There are two ways to request deletion: inside the app, or by email.</p>
+        <p data-playstore-app-name><strong>App name:</strong> Zipla POS &nbsp;|&nbsp; <strong>Developer:</strong> ZIPLA</p>
+        <p data-playstore-app-name>This page explains how the owner of a Zipla POS restaurant account can request deletion of the account and its data. You do not need to sign in to read this page. There are two ways to request deletion: inside the app, or by email.</p>
 
-        <h2>Option 1: Delete your account inside the Zipla POS app</h2>
+        <h2 data-playstore-app-name>Option 1: Delete your account inside the Zipla POS app</h2>
         <p>Only the restaurant owner can request deletion. You will need your Restaurant Slug and Owner Admin PIN.</p>
         <ol>
-          <li>Sign in to Zipla POS with your <strong>Restaurant Slug</strong> and <strong>Owner Admin PIN</strong>.</li>
+          <li data-playstore-app-name>Sign in to Zipla POS with your <strong>Restaurant Slug</strong> and <strong>Owner Admin PIN</strong>.</li>
           <li>Go to <strong>Restaurant Settings</strong> &rarr; <strong>Account &amp; Data</strong>.</li>
           <li>Enter the exact registered <strong>Restaurant Name</strong> and re-enter your <strong>Owner Admin PIN</strong>.</li>
           <li>Tap <strong>Request account deletion</strong>.</li>
@@ -110,7 +110,7 @@ const jsonLd = {
         <p>Tax and invoice records are retained only if, and only for as long as, Indian law requires it.</p>
 
         <h2>Related information</h2>
-        <p>Read the <a href="/privacy-policy/">Zipla POS Privacy Policy</a> for how ZIPLA handles data, or the <a href="/terms-and-conditions/">Terms and Conditions</a>. For any question about this page, email <a href="mailto:support@zipla.in">support@zipla.in</a>.</p>
+        <p data-playstore-app-name>Read the <a href="/privacy-policy/">Zipla POS Privacy Policy</a> for how ZIPLA handles data, or the <a href="/terms-and-conditions/">Terms and Conditions</a>. For any question about this page, email <a href="mailto:support@zipla.in">support@zipla.in</a>.</p>
 
         <div class="zi-back">
           <a href="/" class="zi-backlink">&larr; Back to ZIPLA home</a>

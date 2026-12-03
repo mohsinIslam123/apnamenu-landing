@@ -1,4 +1,4 @@
-import { BUY_NOW_URL, ASK_WHATSAPP_URL } from '../constants.js'
+import { PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, BOOKING_POLICY, NO_HARDWARE_TRIAL, SOFTWARE_ONLY, ASK_WHATSAPP_URL } from '../lib/offer.js'
 
 function BoltIcon() {
   return (
@@ -24,19 +24,10 @@ function Plus() {
   )
 }
 
-function ChatIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </svg>
-  )
-}
-
-// Round 7 Home hero (decisions D1 and D3). DOM order: the repo's text first (H1 first, BRIEF A5), then the machine stage,
-// then the offer block, then the repo's own product figure. On phones CSS grid areas draw the machine stage first.
-// The offer block is drawn above the repo's "Short answer" paragraph on every width (phones from 2026-11-06, from 900 px since Stage 2). DOM order unchanged.
-// Home hero trim (2026-11-06): no "Complete plan" paragraph, no second WhatsApp button, no "14-day free trial" tick. The plans sit in two closed rows ("Other plans").
-// The repo owns every sentence and button. OFFER.md owns the machine eyebrow, the machine paragraph and the offer block.
+// Home hero. DOM order: text first (H1 first), then the machine stage, then the offer block, then the product figure.
+// On phones CSS grid areas draw the machine stage first. The offer block lists both hardware bundles in the locked order
+// (3-Year first, 1-Year second), each booked on WhatsApp; the software-only plan and its free trial sit in a closed row below.
+// Every price, label and booking link comes from src/lib/offer.js.
 // "media" carries the responsive WebP sets (srcSet + sizes) built once in src/lib/heroMedia.js; the printer set is the same object
 // that Layout.astro uses for the LCP <link rel="preload">, so both sides always match. Without it the hero uses the original files.
 export default function Hero({ takeaway, media }) {
@@ -50,7 +41,7 @@ export default function Hero({ takeaway, media }) {
         <p className="zh-eyebrow zh-eyebrow--sub">For Indian food businesses</p>
         <h1 id="hero-title" className="zh-h1">Restaurant <span className="zh-hl">Billing Software</span> for India</h1>
         <p className="zh-sub">Billing, GST invoices, QR ordering and KDS for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas.</p>
-        <p className="zh-sub2">Zipla Billing Machine is a 58mm Bluetooth thermal printer with 12 months of billing software for ₹4,999. The software is simple, fast billing made for your phone.</p>
+        <p className="zh-sub2">{PRODUCT_NAME} is a 58mm Bluetooth thermal printer bundled with billing software: {BUNDLE_3Y.priceText} for the 3-Year Bundle or {BUNDLE_1Y.priceText} for the 1-Year Bundle. The software is simple, fast billing for your Android phone or Windows PC.</p>
       </div>
 
       <div className="zh-hero-more">
@@ -97,7 +88,7 @@ export default function Hero({ takeaway, media }) {
               src={dashboard.src}
               srcSet={dashboard.srcSet}
               sizes={dashboard.sizes}
-              alt="Zipla Billing Machine dashboard on a phone with Revenue Analytics, Terminal POS Billing, Live Kitchen Display and Customer Menu"
+              alt="Zipla Billing Machine dashboard on a phone with Revenue Analytics, Counter Billing, Live Kitchen Display and Customer Menu"
               width={dashboard.width}
               height={dashboard.height}
               loading="eager"
@@ -110,43 +101,46 @@ export default function Hero({ takeaway, media }) {
       <div className="zh-buy" id="buy">
         <div className="zh-offer">
           <div className="zh-pp-head">
-            <p className="zh-pills-l">Zipla Billing Machine with 12 months of billing software</p>
+            <p className="zh-pills-l">{PRODUCT_NAME} bundles</p>
             <a className="zh-lnk zh-pp-link" href="/pricing/">See pricing</a>
           </div>
           <div className="zh-rc">
             <div className="zh-slip">
-              <div className="zh-slip-t">Zipla Billing Machine</div>
+              <div className="zh-slip-t">{PRODUCT_NAME}</div>
               <div className="zh-rule" />
               <div className="zh-slip-r"><span>1 × 58mm Bluetooth printer</span><span className="zh-lead" aria-hidden="true" /><span className="zh-slip-tag">included</span></div>
-              <div className="zh-slip-r"><span>1 × Billing software, 12 months</span></div>
               <div className="zh-rule" />
-              <div className="zh-slip-tot"><span className="zh-slip-tl">Total</span><span className="zh-slip-n">₹4,999</span></div>
-              <p className="zh-slip-note">To continue after 1 year, the billing software is ₹4,999 a year. <a className="zh-lnk" href="/zipla-billing-machine/">Specifications and comparison</a></p>
+              {BUNDLES.map((b) => (
+                <div className="zh-slip-tot zh-slip-tot--b" key={b.id}>
+                  <span className="zh-slip-tl">{b.short}<small className="zh-slip-sw">{b.softwareTerm} software{b.badge ? ` · ${b.badge}` : ''}</small></span>
+                  <span className="zh-slip-n">{b.priceText}</span>
+                </div>
+              ))}
+              <p className="zh-slip-note">Software renewal after the included term: {RENEWAL.perYear}. {NO_HARDWARE_TRIAL} <a className="zh-lnk" href="/zipla-billing-machine/">Compare the Zipla Billing Machine bundles</a></p>
             </div>
             <div className="zh-zig" aria-hidden="true" />
           </div>
           <div className="zh-cta">
-            <a className="btn btn-gold zh-btn zh-btn-gold zh-btn-lg" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
-            <a className="zh-btn zh-btn-ghost zh-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><ChatIcon /> Ask on WhatsApp</a>
+            {BUNDLES.map((b, i) => (
+              <a key={b.id} className={i === 0 ? 'btn btn-gold zh-btn zh-btn-gold zh-btn-lg' : 'zh-btn zh-btn-ghost zh-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            ))}
           </div>
+          <p className="zh-book-note">{BOOKING_POLICY} <a className="zh-lnk" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a></p>
         </div>
         <div className="zh-other">
-          <p className="zh-other-l">Other plans</p>
+          <p className="zh-other-l">Already have a 58mm or 80mm thermal printer?</p>
           <details className="zh-faq">
-            <summary>Software only: Complete plan, 1 year<Plus /></summary>
-            <div className="zh-faq-a">₹4,999/year.</div>
-          </details>
-          <details className="zh-faq">
-            <summary>Software only: Complete plan, 3 years prepaid<Plus /></summary>
-            <div className="zh-faq-a">₹11,999 for 3 years prepaid.</div>
+            <summary>Software-only plan: {SOFTWARE_ONLY.perYear}<Plus /></summary>
+            <div className="zh-faq-a">{SOFTWARE_ONLY.perYear}, {SOFTWARE_ONLY.forWho}. Starts with a {SOFTWARE_ONLY.trial}. <a className="zh-lnk" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a></div>
           </details>
         </div>
         <ul className="zh-facts">
-          <li><span aria-hidden="true">✓</span> Offline billing after menu loads; online payments need internet</li>
+          <li><span aria-hidden="true">✓</span> Offline billing after the menu loads; online payments need internet</li>
         </ul>
         <ul className="zh-chips">
-          <li>Supported thermal printing</li>
-          <li>Android, tablet &amp; Windows PC</li>
+          <li>Android &amp; Windows</li>
+          <li>58mm/80mm · Bluetooth or USB</li>
+          <li>No Bluetooth printing on iPhone</li>
         </ul>
       </div>
 

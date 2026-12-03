@@ -1,3 +1,17 @@
+# zipla.in crawler rules. The whole site is public: no Disallow rules.
+# Search and AI answer crawlers named explicitly, so their access is unambiguous.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+Allow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://zipla.in/sitemap-index.xml

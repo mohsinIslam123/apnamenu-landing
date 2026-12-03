@@ -1,13 +1,13 @@
 const WORKFLOWS = [
   {
     id: 'counter-billing',
-    title: 'Counter POS Billing',
+    title: 'Counter Billing',
     plan: 'Complete plan',
     summary: 'Build the customer order, record the payment mode and create the GST invoice from the counter.',
     // The live laptop picture of this step (ss-new-order.webp) is replaced by the three phone screens below.
     // Its label and caption stay as the caption of the screens (Kabir's decision 2: no other visible text changes).
     screensCaption: { label: 'Actual Zipla Billing Machine screen', text: 'Actual Zipla Billing Machine counter billing screen.' },
-    screensLabel: 'Counter POS Billing screens',
+    screensLabel: 'Counter Billing screens',
     screens: [
       {
         src: '/images/screen-new-order.webp',

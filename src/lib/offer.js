@@ -1,0 +1,121 @@
+// Single source of truth for every price, bundle, booking link and offer policy on zipla.in.
+// Pages, components, JSON-LD (src/lib/seo.js) and the legal pages import from here. Do not hardcode a price anywhere else:
+// scripts/verify-geo.mjs fails the build output if the published facts drift.
+//
+// Locked facts (December 2026):
+// - Hardware bundles: 3-Year Bundle ₹11,999 (shown first) and 1-Year Bundle ₹4,999 (shown second). Same 58mm Bluetooth
+//   thermal printer, box contents and 1-year motherboard warranty; only the included software period differs.
+// - Software renewal after the included term, and the software-only plan: ₹4,999/year.
+// - Booking: ₹1,000 token on WhatsApp, remaining amount paid on a live packaging video before dispatch. No free trial on hardware.
+// - Software-only plan (for owners with a compatible printer): 14-day free trial, no credit card required.
+// - Guided online setup included; optional in-person onboarding visit in Delhi NCR at ₹1,999.
+
+export const PRODUCT_NAME = 'Zipla Billing Machine';
+export const ENTERPRISE_NAME = 'ZIPLA';
+
+// ---------- contact (public business contacts only) ----------
+export const WHATSAPP_NUMBER = '917817851009';
+export const WHATSAPP_DISPLAY = '+91 7817851009';
+export const CONTACT = {
+  email: 'kabir@zipla.in',
+  supportEmail: 'support@zipla.in',
+  phoneDisplay: WHATSAPP_DISPLAY,
+  phoneHref: 'tel:+917817851009',
+  alias: 'Kabir',
+  region: 'Ghaziabad, Uttar Pradesh (Delhi NCR), India',
+  registration: 'MSME Udyam-registered micro-enterprise',
+};
+
+/** WhatsApp chat link with a prefilled, URL-encoded message. The only wa.me builder on the site. */
+export function waLink(message) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+/** General question on WhatsApp (not a booking). */
+export const ASK_WHATSAPP_URL = waLink(`Hi, I have a question about the ${PRODUCT_NAME}.`);
+
+// ---------- money ----------
+// Plain digit grouping (no ICU dependency). Every amount on the site is under ₹1 lakh, where Indian and Western grouping match.
+const inr = (amount) => `₹${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
+
+export const BOOKING_TOKEN = { amount: 1000, text: inr(1000) };
+export const ONSITE_VISIT = { amount: 1999, text: inr(1999) };
+export const RENEWAL = { amount: 4999, text: inr(4999), perYear: `${inr(4999)}/year` };
+
+// ---------- policies (plain sentences, reused verbatim) ----------
+export const BOOKING_POLICY = `Book on WhatsApp with a ${BOOKING_TOKEN.text} booking token; pay the remaining amount after you see your machine packed on a live video, before dispatch.`;
+export const BOOKING_POLICY_SHORT = `${BOOKING_TOKEN.text} booking token, rest paid on a live packaging video before dispatch`;
+export const NO_HARDWARE_TRIAL = 'Hardware bundles have no free trial.';
+export const SETUP_POLICY = `Guided online setup included; optional Delhi NCR in-person visit at ${ONSITE_VISIT.text}`;
+export const DELIVERY_POLICY = 'Free delivery across India, 3 to 4 working days after dispatch.';
+export const WARRANTY_POLICY = '1-year manufacturing warranty on the printer motherboard, with repair support. Physical, water and burn damage are not covered.';
+export const RENEWAL_POLICY = `After the included term, the billing software renews at ${RENEWAL.perYear}.`;
+/** Exact tax wording, also used verbatim in the Terms and Conditions. ZIPLA is not GST-registered: never add taxID/vatID. */
+export const TAX_NOTE = 'All listed prices are final. ZIPLA is an MSME Udyam-registered micro-enterprise and is currently not GST-registered; no GST is charged on invoices.';
+
+// ---------- the two hardware bundles. Order is locked: 3-Year first, 1-Year second. ----------
+function bundle({ years, amount, softwareTerm, softwareShort, badge }) {
+  const priceText = inr(amount);
+  const name = `${years}-Year ${PRODUCT_NAME} Bundle`;
+  return {
+    id: `${years}y`,
+    years,
+    amount,
+    priceText,
+    name,
+    short: `${years}-Year Bundle`,
+    compact: `${years}-Yr ${priceText}`,
+    badge,
+    softwareTerm,
+    softwareShort,
+    includes: `58mm Bluetooth thermal printer + ${softwareTerm} of billing software`,
+    bookLabel: `Book ${years}-Year Bundle on WhatsApp`,
+    bookAria: `Book the ${name} (${priceText}) on WhatsApp`,
+    bookUrl: waLink(
+      `Hi, I want to book the ${name} (${priceText}): 58mm Bluetooth thermal printer + ${softwareTerm} of billing software. `
+      + `I understand I pay a ${BOOKING_TOKEN.text} booking token now and the remaining amount after a live packaging video, before dispatch.`
+    ),
+  };
+}
+
+export const BUNDLE_3Y = bundle({ years: 3, amount: 11999, softwareTerm: '3 years', softwareShort: '3 years', badge: 'Best value' });
+export const BUNDLE_1Y = bundle({ years: 1, amount: 4999, softwareTerm: '12 months', softwareShort: '12 months', badge: null });
+export const BUNDLES = [BUNDLE_3Y, BUNDLE_1Y];
+
+// Derived, for the cost comparison: 1-Year Bundle plus two renewals versus the 3-Year Bundle.
+export const THREE_YEAR_COST_1Y_ROUTE = BUNDLE_1Y.amount + 2 * RENEWAL.amount; // 14,997
+export const THREE_YEAR_SAVING = THREE_YEAR_COST_1Y_ROUTE - BUNDLE_3Y.amount; // 2,998
+export const THREE_YEAR_COST_1Y_ROUTE_TEXT = inr(THREE_YEAR_COST_1Y_ROUTE);
+export const THREE_YEAR_SAVING_TEXT = inr(THREE_YEAR_SAVING);
+
+/** Compact dual-bundle line for tight mobile strips: "3-Yr ₹11,999 · 1-Yr ₹4,999". */
+export const BUNDLES_COMPACT = BUNDLES.map((b) => b.compact).join(' · ');
+
+// ---------- software-only plan ----------
+export const SOFTWARE_ONLY = {
+  name: 'Software-only plan',
+  amount: RENEWAL.amount,
+  priceText: RENEWAL.text,
+  perYear: RENEWAL.perYear,
+  trial: '14-day free trial (no credit card required)',
+  trialCta: 'Start 14-Day Free Trial (No Credit Card Required)',
+  registerUrl: 'https://app.zipla.in/register',
+  forWho: 'for owners who already have a compatible 58mm or 80mm thermal printer',
+};
+export const TRIAL_SCOPE_NOTE = `The 14-day free trial (no credit card required) is for the ${SOFTWARE_ONLY.perYear} software-only plan, ${SOFTWARE_ONLY.forWho}. ${NO_HARDWARE_TRIAL}`;
+
+// ---------- capability facts (bundled printer and software compatibility are kept apart on purpose) ----------
+export const PRINTER_BUNDLED = '58mm Bluetooth thermal printer';
+export const PRINTER_COMPAT = '58mm and 80mm thermal printers via Bluetooth or USB';
+export const DEVICES = 'Android phones and tablets, and Windows PCs and laptops';
+export const IPHONE_NOTE = 'Bluetooth thermal printing is not supported on iPhone.';
+export const DEVICE_NOTE = `The billing software runs on ${DEVICES}, and prints to ${PRINTER_COMPAT}. ${IPHONE_NOTE}`;
+export const OFFLINE_NOTE = 'After the menu has loaded with internet, bills can be created offline. UPI and Razorpay online payments need internet (the restaurant connects its own Razorpay account), and full multi-device offline sync is not included.';
+export const REVIEWS_NOTE = 'After a Table QR or Customer Home QR order is completed, the customer is prompted to leave a Google Review.';
+
+// ---------- composed answers reused by FAQs on several pages ----------
+export const BUNDLES_SENTENCE = `${PRODUCT_NAME} comes in two bundles: the 3-Year Bundle at ${BUNDLE_3Y.priceText} and the 1-Year Bundle at ${BUNDLE_1Y.priceText}. Both include the same ${PRINTER_BUNDLED}, with 3 years or 12 months of billing software.`;
+export const PRICE_ANSWER = `${BUNDLES_SENTENCE} ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL} If you already own a compatible printer, the software-only plan costs ${SOFTWARE_ONLY.perYear} and starts with a ${SOFTWARE_ONLY.trial}.`;
+export const TRIAL_ANSWER = `Only the software-only plan has a free trial: 14 days, no credit card required, ${SOFTWARE_ONLY.forWho}. ${NO_HARDWARE_TRIAL} You book a bundle on WhatsApp with a ${BOOKING_TOKEN.text} token and pay the rest after a live packaging video, before dispatch.`;
+export const DEVICE_ANSWER = `Yes. ${DEVICE_NOTE}`;
+export const OFFLINE_ANSWER = OFFLINE_NOTE;

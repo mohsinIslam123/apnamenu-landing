@@ -3,41 +3,46 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
-import { BUY_NOW_URL, ASK_WHATSAPP_URL } from '../constants.js';
+import FaqList from '../components/FaqList.jsx';
+import {
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, BOOKING_POLICY, BOOKING_TOKEN, NO_HARDWARE_TRIAL,
+  SETUP_POLICY, DELIVERY_POLICY, WARRANTY_POLICY, SOFTWARE_ONLY, TRIAL_ANSWER, DEVICE_NOTE, IPHONE_NOTE,
+  OFFLINE_NOTE, REVIEWS_NOTE, PRINTER_COMPAT, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT, ASK_WHATSAPP_URL,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/machine-m.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 
-const title = 'Zipla Billing Machine | 58mm Bluetooth Printer + Billing Software';
-const description = 'Specifications, in-the-box list and an honest comparison for the Zipla Billing Machine: a 58mm Bluetooth thermal printer with 12 months of billing software for ₹4,999.';
-const canonical = 'https://zipla.in/zipla-billing-machine/';
+const path = '/zipla-billing-machine/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
+const title = `${PRODUCT_NAME}: 3-Year ${BUNDLE_3Y.priceText} & 1-Year ${BUNDLE_1Y.priceText} Bundles`;
+const description = `${PRODUCT_NAME}: 58mm Bluetooth thermal printer + billing software. 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}. Android and Windows, 58mm/80mm printers via Bluetooth or USB, offline billing after the menu loads.`;
+
+// Answer-first summary (45 to 60 words, checked by scripts/verify-geo.mjs).
+const summary = `${PRODUCT_NAME} is a 58mm Bluetooth thermal printer bundled with billing software for small Indian restaurants, cafes, bakeries, sweet shops, QSRs, dhabas and food counters. The 3-Year Bundle costs ${BUNDLE_3Y.priceText}; the 1-Year Bundle costs ${BUNDLE_1Y.priceText}. Its software runs on Android and Windows, prints to 58mm or 80mm printers via Bluetooth or USB, and bills offline once the menu loads.`;
+
+const faqs = [
+  { question: `What is the ${PRODUCT_NAME}?`, answer: summary },
+  { question: 'What is the difference between the 3-Year and the 1-Year Bundle?', answer: `Only the software period. Both bundles include the same 58mm Bluetooth thermal printer, box contents and 1-year motherboard warranty. The 3-Year Bundle (${BUNDLE_3Y.priceText}) includes 3 years of billing software; the 1-Year Bundle (${BUNDLE_1Y.priceText}) includes 12 months. Over 3 years the 1-Year Bundle plus two renewals at ${RENEWAL.perYear} costs ${THREE_YEAR_COST_1Y_ROUTE_TEXT}, so the 3-Year Bundle saves ${THREE_YEAR_SAVING_TEXT}.` },
+  { question: `Is there a free trial of the ${PRODUCT_NAME}?`, answer: TRIAL_ANSWER },
+  { question: 'How do I book and pay?', answer: `${BOOKING_POLICY} ${DELIVERY_POLICY}` },
+  { question: 'Which phones, PCs and printers does it work with?', answer: `${DEVICE_NOTE} The printer in both bundles is a 58mm Bluetooth thermal printer.` },
+  { question: 'Does it work without internet?', answer: OFFLINE_NOTE },
+  { question: 'What comes in the box, and what is the warranty?', answer: `Both bundles ship the same box: a 58mm Bluetooth thermal printer, a charging cable/charger and 2 sample thermal paper rolls. ${WARRANTY_POLICY}` },
+  { question: 'Who sets it up?', answer: `${SETUP_POLICY}. The guided online setup walks you through pairing the printer and loading your menu.` },
+  { question: 'Does it help collect Google Reviews?', answer: `${REVIEWS_NOTE} No review QR code is printed on paper bills.` },
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': canonical,
-      url: canonical,
-      name: title,
-      description,
-      isPartOf: { '@id': 'https://zipla.in/#website' },
-      about: { '@id': 'https://zipla.in/#product' },
-      mainEntity: { '@id': 'https://zipla.in/#product' },
-      inLanguage: 'en-IN',
-      dateModified: '2026-11-30',
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-        { '@type': 'ListItem', position: 2, name: 'Zipla Billing Machine', item: canonical },
-      ],
-    },
+    webPageNode({ path, name: title, description, extra: { mainEntity: { '@id': PRODUCT_ID } } }),
+    breadcrumbNode(path, [[PRODUCT_NAME, path]]),
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -47,29 +52,67 @@ const jsonLd = {
 
   <main class="zb-page">
     <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span>Zipla Billing Machine</span>
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>{PRODUCT_NAME}</span>
     </nav>
 
     <section class="zb-wrap zb-hero zb-hero--solo" aria-labelledby="zbm-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Hardware bundle for Indian food businesses</span>
-        <h1 id="zbm-title" class="zb-h1">Zipla Billing Machine — 58mm Bluetooth Thermal Printer + 12 Months Billing Software</h1>
-        <p id="zbm-summary" class="zb-lede">The Zipla Billing Machine is a 58mm portable Bluetooth thermal printer bundled with 12 months of billing software for ₹4,999. It is made for Indian cafes, bakeries, sweet shops, QSRs, restaurants and dhabas that print counter bills from an Android phone or tablet, with 6 to 8 hours of battery backup and a 1-year motherboard warranty.</p>
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Billing machine for Indian food businesses</span>
+        <h1 id="zbm-title" class="zb-h1">{PRODUCT_NAME}: 58mm Bluetooth Thermal Printer with Billing Software</h1>
+        <p id="zbm-summary" class="zb-lede">{summary}</p>
+        <p class="zb-lede"><strong>How to buy:</strong> {NO_HARDWARE_TRIAL} {BOOKING_POLICY}</p>
         <div class="zb-btnrow">
-          <a class="zb-btn zb-btn-gold zb-btn-lg" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy Now</a>
-          <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a>
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+          ))}
         </div>
-        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime="2026-11-30">30 November 2026</time>.</p>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
       </div>
-      <MachineBand seePricing={true} />
+      <MachineBand seePricing={true} compareLink={false} />
     </section>
 
-    <section id="specifications" class="zb-sec zb-band" aria-labelledby="zbm-specs-title">
+    <section id="bundles" class="zb-sec zb-band" aria-labelledby="zbm-bundles-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Bundle comparison</span>
+          <h2 id="zbm-bundles-title" class="zb-h2">Which Zipla Billing Machine bundle should you choose?</h2>
+          <p class="zb-sec-p">Both bundles ship the same printer and box. Only the included software period changes. The 3-Year Bundle is the better value if you plan to bill for more than a year.</p>
+        </header>
+        <div class="zb-table-wrap" style="overflow-x: auto;">
+          <table class="zb-wf zb-wf--3" style="min-width: 560px;">
+            <caption class="zi-caption">Zipla Billing Machine 3-Year Bundle compared with the 1-Year Bundle</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">{BUNDLE_3Y.short} (Best value)</th><th scope="col">{BUNDLE_1Y.short}</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Price</th><td><strong>{BUNDLE_3Y.priceText}</strong></td><td><strong>{BUNDLE_1Y.priceText}</strong></td></tr>
+              <tr><th scope="row">Printer</th><td>58mm Bluetooth thermal printer</td><td>Same 58mm Bluetooth thermal printer</td></tr>
+              <tr><th scope="row">Billing software included</th><td>3 years</td><td>12 months</td></tr>
+              <tr><th scope="row">Software renewal after the included term</th><td>{RENEWAL.perYear}</td><td>{RENEWAL.perYear}</td></tr>
+              <tr><th scope="row">Cost over 3 years</th><td>{BUNDLE_3Y.priceText}</td><td>{THREE_YEAR_COST_1Y_ROUTE_TEXT} ({BUNDLE_1Y.priceText} + two renewals); the 3-Year Bundle saves {THREE_YEAR_SAVING_TEXT}</td></tr>
+              <tr><th scope="row">Payment</th><td colspan="2">{BOOKING_TOKEN.text} booking token on WhatsApp; the remaining amount is paid after a live packaging video, before dispatch</td></tr>
+              <tr><th scope="row">Free trial</th><td colspan="2">None on hardware bundles. The software-only plan has a {SOFTWARE_ONLY.trial}.</td></tr>
+              <tr><th scope="row">Devices and printers</th><td colspan="2">Software on Android and Windows; prints to {PRINTER_COMPAT}. {IPHONE_NOTE}</td></tr>
+              <tr><th scope="row">Setup</th><td colspan="2">{SETUP_POLICY}</td></tr>
+              <tr><th scope="row">Warranty</th><td colspan="2">1-year motherboard warranty on the printer, for both bundles</td></tr>
+              <tr><th scope="row">Delivery</th><td colspan="2">{DELIVERY_POLICY}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="zb-btnrow">
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="specifications" class="zb-sec" aria-labelledby="zbm-specs-title">
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Specifications</span>
           <h2 id="zbm-specs-title" class="zb-h2">What are the Zipla Billing Machine specifications and what comes in the box?</h2>
-          <p class="zb-sec-p">These are the confirmed specifications of the bundle. For the cost over several years, see the <a href="/pricing/">pricing page</a>.</p>
+          <p class="zb-sec-p">These specifications apply to both bundles. For every plan and the cost over several years, see the <a href="/pricing/">pricing page</a>.</p>
         </header>
         <div class="zb-table-wrap" style="overflow-x: auto;">
           <table class="zb-wf zb-wf--2">
@@ -78,60 +121,97 @@ const jsonLd = {
               <tr><th scope="col">Item</th><th scope="col">Detail</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Bundle price</th><td>₹4,999: the printer and 12 months of billing software</td></tr>
-              <tr><th scope="row">Printer type</th><td>58mm portable Bluetooth thermal printer</td></tr>
-              <tr><th scope="row">Connection</th><td>Bluetooth. Pair it in your Android Bluetooth settings, then select the printer inside the billing screen.</td></tr>
-              <tr><th scope="row">Battery backup</th><td>6 to 8 hours. It works during power cuts, and your phone or tablet runs on its own battery.</td></tr>
+              <tr><th scope="row">Bundle prices</th><td>{BUNDLE_3Y.short}: {BUNDLE_3Y.priceText}. {BUNDLE_1Y.short}: {BUNDLE_1Y.priceText}.</td></tr>
+              <tr><th scope="row">Bundled printer</th><td>58mm portable Bluetooth thermal printer</td></tr>
+              <tr><th scope="row">Connection</th><td>Bluetooth. Pair it in your Android or Windows Bluetooth settings, then select the printer inside the billing screen.</td></tr>
+              <tr><th scope="row">Other printers the software supports</th><td>{PRINTER_COMPAT}, including compatible printers you already own. {IPHONE_NOTE}</td></tr>
+              <tr><th scope="row">Battery backup</th><td>6 to 8 hours. It works during power cuts, and your phone, tablet or laptop runs on its own battery.</td></tr>
               <tr><th scope="row">Ink or cartridge</th><td>None required</td></tr>
               <tr><th scope="row">Paper</th><td>Standard 58mm thermal paper rolls, available at local stationery shops and online</td></tr>
-              <tr><th scope="row">In the box</th><td>58mm Bluetooth thermal printer, charging cable/charger, 2 sample thermal paper rolls</td></tr>
-              <tr><th scope="row">Billing software</th><td>12 months included. After that: ₹4,999/year or ₹11,999 for 3 years.</td></tr>
-              <tr><th scope="row">Warranty</th><td>1-year manufacturing warranty on the printer motherboard, with repair support. Physical damage, water damage and burn damage are not covered. Full terms are in the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
-              <tr><th scope="row">Delivery</th><td>Free delivery, with no extra charge at delivery. Dispatch and delivery times are in the <a href="/shipping-policy/">Shipping Policy</a>.</td></tr>
-              <tr><th scope="row">On-site setup and hidden fees</th><td>₹0</td></tr>
+              <tr><th scope="row">In the box</th><td>58mm Bluetooth thermal printer, charging cable/charger, 2 sample thermal paper rolls (same for both bundles)</td></tr>
+              <tr><th scope="row">Billing software</th><td>3 years (3-Year Bundle) or 12 months (1-Year Bundle) included. After that: {RENEWAL.perYear}.</td></tr>
+              <tr><th scope="row">Warranty</th><td>{WARRANTY_POLICY} Full terms are in the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
+              <tr><th scope="row">Delivery</th><td>{DELIVERY_POLICY} Details are in the <a href="/shipping-policy/">Shipping Policy</a>.</td></tr>
+              <tr><th scope="row">Setup</th><td>{SETUP_POLICY}</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section id="comparison" class="zb-sec" aria-labelledby="zbm-compare-title">
+    <section id="comparison" class="zb-sec zb-band" aria-labelledby="zbm-compare-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Honest comparison</span>
-          <h2 id="zbm-compare-title" class="zb-h2">How does the Zipla Billing Machine compare with other ways to bill?</h2>
-          <p class="zb-sec-p">This is a general comparison of common billing setups for a small Indian food counter. Prices and features of desktop POS and PC systems vary by product, so confirm each quote. The last row lists where each alternative can be the better choice.</p>
+          <span class="zb-kicker">Cost and setup comparison</span>
+          <h2 id="zbm-compare-title" class="zb-h2">How does the Zipla Billing Machine compare with a desktop billing setup?</h2>
+          <p class="zb-sec-p">A general comparison for a small Indian food counter. Desktop setups vary by product and seller, so confirm each quote. The last row says where a desktop setup is the better choice.</p>
         </header>
         <div class="zb-table-wrap" style="overflow-x: auto;">
-          <table class="zb-wf" style="min-width: 760px;">
-            <caption class="zi-caption">Zipla Billing Machine compared with desktop POS, PC or laptop billing and manual paper parchi</caption>
+          <table class="zb-wf zb-wf--3" style="min-width: 560px;">
+            <caption class="zi-caption">Zipla Billing Machine compared with a traditional desktop billing setup</caption>
             <thead>
-              <tr><th scope="col">Factor</th><th scope="col">Zipla Billing Machine</th><th scope="col">Traditional Desktop POS</th><th scope="col">PC / Laptop Billing</th><th scope="col">Manual Paper Parchi</th></tr>
+              <tr><th scope="col">Factor</th><th scope="col">{PRODUCT_NAME}</th><th scope="col">Traditional desktop billing setup</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Upfront cost</th><td>₹4,999 for the printer and 12 months of billing software</td><td>Usually higher, because a terminal or computer, a printer and a software licence are bought together</td><td>A computer plus a printer and software. Lower if you already own a computer.</td><td>Lowest: a paper pad and a pen</td></tr>
-              <tr><th scope="row">Counter space</th><td>A compact portable printer, with billing on your phone or tablet</td><td>A fixed terminal, screen and printer on the counter</td><td>Space for a computer or laptop and a printer</td><td>A pad of paper</td></tr>
-              <tr><th scope="row">Power-cut behavior</th><td>The printer has 6 to 8 hours of battery backup, and your phone or tablet runs on its own battery</td><td>Usually needs mains power or a backup supply to keep running</td><td>A laptop runs on its battery for a while; a desktop computer stops without a backup supply</td><td>Not affected by power cuts</td></tr>
-              <tr><th scope="row">Setup time</th><td>Charge and switch on the printer, pair it over Bluetooth and select it in the billing screen. No on-site setup fee.</td><td>Hardware and software installation, which may need a technician</td><td>Install the software and connect the printer</td><td>None</td></tr>
-              <tr><th scope="row">Ink / cartridge cost</th><td>₹0. Thermal paper rolls only.</td><td>Depends on the printer. Thermal receipt printers need no ink.</td><td>Depends on the printer. Inkjet and laser printers use ink or toner.</td><td>None. Paper pads and pens only.</td></tr>
-              <tr><th scope="row">Thermal printed receipts</th><td>Yes, on 58mm paper</td><td>Usually yes, with a thermal receipt printer</td><td>Only if a thermal printer is connected</td><td>No. Bills are handwritten.</td></tr>
-              <tr><th scope="row">Where the alternative is better</th><td>Limits to know: receipts are 58mm wide, you need an Android phone or tablet, and full offline sync is not included.</td><td>A dedicated terminal can suit a busy counter where several staff share one fixed station.</td><td>A large screen and keyboard make bulk entry and long reports easier, and it costs less if you already own the computer and printer.</td><td>It needs no device, battery, internet or learning, and is the cheapest option for a handful of bills a day.</td></tr>
+              <tr><th scope="row">What sits on the counter</th><td>A compact 58mm printer and the Android phone, tablet or Windows PC you already use</td><td>A dedicated desktop PC with a monitor, keyboard and a receipt printer</td></tr>
+              <tr><th scope="row">Counter space</th><td>Small: the printer is portable</td><td>A fixed desk area for the computer and printer</td></tr>
+              <tr><th scope="row">Starting price</th><td>Under ₹5,000: the 1-Year Bundle is {BUNDLE_1Y.priceText} with the printer and 12 months of software</td><td>Usually a computer, a printer and a software licence bought together</td></tr>
+              <tr><th scope="row">Devices you already own</th><td>Works on existing Android and Windows devices. With your own 58mm or 80mm printer, use the software-only plan ({SOFTWARE_ONLY.perYear}).</td><td>Usually needs hardware bought for the counter</td></tr>
+              <tr><th scope="row">Power cuts</th><td>The printer has 6 to 8 hours of battery backup; phones, tablets and laptops run on their own batteries</td><td>Needs mains power or a backup supply (UPS)</td></tr>
+              <tr><th scope="row">Ink or cartridge</th><td>None: thermal paper rolls only</td><td>Depends on the printer</td></tr>
+              <tr><th scope="row">Where the other option is better</th><td>Receipts from the bundled printer are 58mm wide; 80mm needs your own 80mm printer</td><td>A large screen and keyboard suit very busy counters and long reports</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="zbm-fit-title">
+    <section id="setup" class="zb-sec" aria-labelledby="zbm-setup-title">
+      <div class="zb-wrap zb-cols">
+        <div>
+          <span class="zb-kicker">Setup in 3 steps</span>
+          <h2 id="zbm-setup-title" class="zb-h2">How do you set up the Zipla Billing Machine?</h2>
+          <ol class="zb-steps" aria-label="Three setup steps">
+            <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Connect the printer</h3><p class="zb-steps-p">Charge and switch on the printer, pair it over Bluetooth with your Android phone, tablet or Windows PC, and select it in the billing screen.</p></li>
+            <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Load your menu</h3><p class="zb-steps-p">Log in with internet and add or load your menu items, prices and GST settings. {SETUP_POLICY}.</p></li>
+            <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Print bills, offline too</h3><p class="zb-steps-p">Create and print bills and KOTs. Once the menu has loaded, billing keeps working if the internet drops.</p></li>
+          </ol>
+        </div>
+        <div>
+          <span class="zb-kicker">Limits to know</span>
+          <h2 class="zb-h2">What does the Zipla Billing Machine not do?</h2>
+          <ul class="zb-chk">
+            <li>{IPHONE_NOTE}</li>
+            <li>Internet is needed to load the menu the first time and for UPI and Razorpay online payments (the restaurant connects its own Razorpay account).</li>
+            <li>Full multi-device offline sync is not included.</li>
+            <li>The bundled printer prints 58mm receipts. For 80mm receipts, use your own 80mm printer with the software.</li>
+            <li>{NO_HARDWARE_TRIAL} The free trial is for the software-only plan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="zbm-faq-title">
+      <div class="zb-wrap zb-faq-wrap">
+        <header class="zb-faq-l">
+          <span class="zb-kicker">Buyer questions</span>
+          <h2 id="zbm-faq-title" class="zb-h2">Zipla Billing Machine FAQs</h2>
+          <p class="zi-faq-intro">Every answer is visible on this page and matches the FAQPage markup. See the full <a href="/faq/">Zipla Billing Machine FAQ</a> for more.</p>
+        </header>
+        <FaqList faqs={faqs} />
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="zbm-fit-title">
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Who it is for</span>
           <h2 id="zbm-fit-title" class="zb-h2">Which food businesses use the Zipla Billing Machine?</h2>
-          <p class="zb-sec-p">Pick the page that matches your service model. Already have a compatible printer? The billing software is also sold on its own, and you can see its price on the <a href="/pricing/">pricing page</a>.</p>
+          <p class="zb-sec-p">Pick the page that matches your service model. Already have a compatible printer? The billing software is also sold on its own for {SOFTWARE_ONLY.perYear}, with a {SOFTWARE_ONLY.trial}: see the <a href="/pricing/">pricing page</a>.</p>
         </header>
         <div class="zi-rows">
           <a class="zi-row" href="/restaurant-pos-software/"><strong class="zi-row-h">Restaurants</strong><span class="zi-row-p">Counter, table and kitchen workflows →</span></a>
-          <a class="zi-row" href="/cafe-pos-software/"><strong class="zi-row-h">Cafés</strong><span class="zi-row-p">Counter service with seated diners →</span></a>
+          <a class="zi-row" href="/cafe-pos-software/"><strong class="zi-row-h">Cafés</strong><span class="zi-row-p">Offline thermal billing for cafés →</span></a>
           <a class="zi-row" href="/qsr-billing-software/"><strong class="zi-row-h">QSRs</strong><span class="zi-row-p">Counter-led ordering and kitchen queue →</span></a>
           <a class="zi-row" href="/bakery-billing-software/"><strong class="zi-row-h">Bakeries</strong><span class="zi-row-p">Weight, piece and fixed-price items →</span></a>
           <a class="zi-row" href="/sweet-shop-billing/"><strong class="zi-row-h">Sweet shops</strong><span class="zi-row-p">Mixed weight and fixed-price bills →</span></a>
@@ -142,8 +222,13 @@ const jsonLd = {
 
     <section class="ink zb-ink">
       <div class="zb-wrap zb-sec zb-demo">
-        <div class="zb-demo-l"><h2 class="zb-demo-h">Get the Zipla Billing Machine for ₹4,999.</h2><p class="zb-demo-p">A 58mm Bluetooth thermal printer with 12 months of billing software, free delivery and a 1-year motherboard warranty. Questions before you pay? Message us on WhatsApp.</p></div>
-        <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy Now</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Talk to us on WhatsApp</a></div>
+        <div class="zb-demo-l"><h2 class="zb-demo-h">Book the Zipla Billing Machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}, with free delivery and a 1-year motherboard warranty. {BOOKING_POLICY}</p></div>
+        <div class="zb-demo-r">
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+          ))}
+          <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
+        </div>
       </div>
     </section>
   </main>

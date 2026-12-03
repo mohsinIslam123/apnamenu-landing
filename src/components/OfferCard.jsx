@@ -1,17 +1,22 @@
-import { BUY_NOW_URL } from '../constants.js'
+import { BUNDLES, RENEWAL_POLICY, BOOKING_POLICY, NO_HARDWARE_TRIAL, PRODUCT_NAME } from '../lib/offer.js'
 
-// The offer card of the Pricing page (OFFER.md 3.8): its own section after the strip, one <article>, <p> texts, no title above it.
-// Pricing does not repeat the Razorpay line that Home has under the card (OFFER.md 3.8). Every word, price and the link are from OFFER.md.
+// The offer cards of the Pricing page: one <article> per hardware bundle, 3-Year first, 1-Year second (locked order).
+// Each card books on WhatsApp with its own prefilled message. Every word, price and link comes from src/lib/offer.js.
 export default function OfferCard() {
   return (
-    <section className="zm-wrap zm-offer-sec" aria-label="Buy Zipla Billing Machine">
-      <article className="zm-ocard">
-        <p className="zm-ocard-k">Machine and software</p>
-        <p className="zm-ocard-t">Zipla Billing Machine with 12 months of billing software</p>
-        <p className="zm-ocard-p">₹4,999</p>
-        <p className="zm-ocard-d">One 58mm Bluetooth printer and 12 months of billing software. To continue after 1 year, the billing software is ₹4,999 a year. Delivery in 3 to 4 working days after dispatch.</p>
-        <a className="btn btn-gold zm-ocard-b" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
-      </article>
+    <section className="zm-wrap zm-offer-sec" aria-label={`Book the ${PRODUCT_NAME}`}>
+      <div className="zm-ocards">
+        {BUNDLES.map((b, i) => (
+          <article className="zm-ocard" key={b.id}>
+            <p className="zm-ocard-k">{b.badge ? `Machine and software · ${b.badge}` : 'Machine and software'}</p>
+            <p className="zm-ocard-t">{b.name}</p>
+            <p className="zm-ocard-p">{b.priceText}</p>
+            <p className="zm-ocard-d">{b.includes}. {RENEWAL_POLICY} {NO_HARDWARE_TRIAL}</p>
+            <a className={i === 0 ? 'btn btn-gold zm-ocard-b' : 'zm-ocard-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+          </article>
+        ))}
+      </div>
+      <p className="zm-ocards-note">{BOOKING_POLICY}</p>
     </section>
   )
 }

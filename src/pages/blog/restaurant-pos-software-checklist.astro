@@ -4,6 +4,8 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
+import { BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, TRIAL_SCOPE_NOTE, BOOKING_POLICY } from '../../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
 import '../../styles/machine-m.css';
@@ -13,9 +15,10 @@ import '../../styles/reading.css';
 
 const title = 'Restaurant Billing Software Checklist: What to Test Before You Switch | Zipla Billing Machine';
 const description = 'A practical restaurant billing software checklist for Indian food businesses: test billing, GST invoices, payments, kitchen handoff, QR ordering, printing and offline billing before you switch.';
-const canonical = 'https://zipla.in/blog/restaurant-pos-software-checklist/';
+const path = '/blog/restaurant-pos-software-checklist/';
+const canonical = `https://zipla.in${path}`;
 const published = '2026-09-21';
-const updated = '2026-09-21';
+const updated = pageDate(path);
 
 const faqs = [
   {
@@ -24,7 +27,7 @@ const faqs = [
   },
   {
     question: 'Does offline billing mean online payments will work without internet?',
-    answer: 'No. Zipla Billing Machine supports billing after the menu loads in partial offline mode, but online payments require an internet connection.',
+    answer: 'No. Zipla Billing Machine supports billing after the menu loads in partial offline mode, but online payments require an internet connection, and full multi-device offline sync is not included.',
   },
   {
     question: 'Are table QR ordering and customer QR ordering the same?',
@@ -36,25 +39,14 @@ const faqs = [
   },
   {
     question: 'What does Zipla Billing Machine cost?',
-    answer: 'The current Complete plan is ₹4,999 per year or ₹11,999 for 3 years prepaid. The trial is 14 days and does not require a credit card.',
+    answer: PRICE_ANSWER,
   },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': canonical,
-      url: canonical,
-      name: title,
-      description,
-      isPartOf: { '@id': 'https://zipla.in/#website' },
-      about: { '@id': 'https://zipla.in/#software' },
-      inLanguage: 'en-IN',
-      dateModified: updated,
-      breadcrumb: { '@id': canonical + '#breadcrumb' },
-    },
+    webPageNode({ path, name: title, description }),
     {
       '@type': 'BlogPosting',
       '@id': canonical + '#article',
@@ -63,29 +55,13 @@ const jsonLd = {
       url: canonical,
       datePublished: published,
       dateModified: updated,
-      author: { '@id': 'https://zipla.in/#organization' },
-      publisher: { '@id': 'https://zipla.in/#organization' },
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
       mainEntityOfPage: { '@id': canonical },
       inLanguage: 'en-IN',
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': canonical + '#breadcrumb',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-        { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://zipla.in/blog/' },
-        { '@type': 'ListItem', position: 3, name: 'Restaurant Billing Software Checklist', item: canonical },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': canonical + '#faq',
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    },
+    breadcrumbNode(path, [['Blog', '/blog/'], ['Restaurant Billing Software Checklist', path]]),
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -107,7 +83,7 @@ const jsonLd = {
         <div class="zm-hero-top">
           <div class="zr-meta">
             <span class="zr-tag">Buyer guide</span>
-            <span class="zr-date">Updated September 21, 2026</span>
+            <span class="zr-date">Updated <time datetime={updated}>{formatDate(updated)}</time></span>
           </div>
           <h1 class="zb-h1">Restaurant Billing Software Checklist: <span class="zb-hl">What to Test Before You Switch</span></h1>
         <p class="zb-lede">A POS can look convincing in a sales presentation and still feel wrong at a busy counter. Before you change your billing system, run a short test with the menu, payment flow and kitchen handoff your team actually uses.</p>
@@ -154,7 +130,7 @@ const jsonLd = {
 
           <h2>7. Ask what “offline billing” really means</h2>
           <p>Offline is not one universal promise. Ask which part of the workflow continues without an active connection and which parts wait for the internet.</p>
-          <p>For Zipla Billing Machine, billing can continue after the menu has loaded in partial offline mode. Online payments still require the internet. That distinction is important for outlets that occasionally deal with a weak connection.</p>
+          <p>For Zipla Billing Machine, billing can continue after the menu has loaded in partial offline mode. Online payments still require the internet, and full multi-device offline sync is not included. That distinction is important for outlets that occasionally deal with a weak connection.</p>
 
           <h2>8. Check staff roles and the owner’s day-close view</h2>
           <p>A counter operator and an owner do not need the same view. Test whether the system gives staff the access they need while keeping the owner’s review workflow clear.</p>
@@ -166,7 +142,7 @@ const jsonLd = {
 
           <h2>10. Compare the full trial and pricing picture</h2>
           <p>Ask what is included in the plan you are actually comparing, what requires setup and what the team can test during the trial. This prevents a common mistake: comparing one vendor's headline feature list with another vendor's working plan.</p>
-          <p>Zipla Billing Machine currently offers a software-only Complete plan at ₹4,999 per year or ₹11,999 for 3 years prepaid. The trial is 14 days and does not require a credit card. Use the trial to test your own menu and workflow rather than deciding from the price alone.</p>
+          <p>Zipla Billing Machine is currently sold as a 3-Year Bundle at {BUNDLE_3Y.priceText} and a 1-Year Bundle at {BUNDLE_1Y.priceText}, both with the same 58mm Bluetooth printer and the Complete plan software. {TRIAL_SCOPE_NOTE} Test your own menu and workflow rather than deciding from the price alone.</p>
 
           <h2>A simple 20-minute restaurant POS test</h2>
           <ol>
@@ -191,7 +167,7 @@ const jsonLd = {
 
           <h2>Where Zipla Billing Machine may fit</h2>
           <p>Zipla Billing Machine is built around the billing and ordering workflow used by Indian restaurants and other food businesses. The current product scope includes counter billing, GST billing support, payment tracking, staff roles, table QR ordering, Customer QR Home Ordering, KDS, inventory and low-stock visibility, thermal printing and day-close reporting, with the offline billing limitation described above.</p>
-          <p>If that matches your workflow, start with the <a href="/restaurant-pos-software/">restaurant billing software page</a>, compare the <a href="/cafe-pos-software/">cafe workflow</a> or <a href="/bakery-billing-software/">bakery billing workflow</a>, and use the <a href="/faq/">Zipla Billing Machine FAQ</a> for product questions before starting a trial.</p>
+          <p>If that matches your workflow, start with the <a href="/restaurant-pos-software/">restaurant billing machine page</a>, compare the <a href="/cafe-pos-software/">cafe workflow</a> or <a href="/bakery-billing-software/">bakery billing workflow</a>, see the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundles</a>, and use the <a href="/faq/">Zipla Billing Machine FAQ</a> for product questions.</p>
 
           <h2>Frequently asked questions</h2>
           <div id="faq"><FaqList faqs={faqs} heading="h3" /></div>
@@ -205,8 +181,13 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Test the workflow with your own menu.</h2><p class="zb-demo-p">Zipla Billing Machine offers a 14-day trial with no credit card required. Use a small real-menu test before you decide whether the workflow fits.</p></div>
-          <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Talk to us on WhatsApp</a></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Book a Zipla Billing Machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {BOOKING_POLICY}</p></div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+          </div>
         </div>
       </section>
     </article>

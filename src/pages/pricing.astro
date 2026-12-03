@@ -6,72 +6,66 @@ import MachineBand from '../components/MachineBand.jsx';
 import OfferStrip from '../components/OfferStrip.jsx';
 import OfferCard from '../components/OfferCard.jsx';
 import FaqList from '../components/FaqList.jsx';
+import {
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, BOOKING_TOKEN, BOOKING_POLICY, SETUP_POLICY,
+  WARRANTY_POLICY, DELIVERY_POLICY, RENEWAL_POLICY, NO_HARDWARE_TRIAL, TRIAL_SCOPE_NOTE, THREE_YEAR_COST_1Y_ROUTE_TEXT,
+  THREE_YEAR_SAVING_TEXT, PRICE_ANSWER, TRIAL_ANSWER, OFFLINE_ANSWER, ASK_WHATSAPP_URL, TAX_NOTE,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, PRODUCT_ID } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/machine-m.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 
+const path = '/pricing/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
 const h1Text = 'Restaurant Billing Machine Pricing in India';
-const title = `${h1Text} | Zipla Billing Machine`;
-const description = 'Zipla Billing Machine costs ₹4,999 with a 58mm Bluetooth printer and 12 months of billing software. Software-only plans: ₹4,999/year or ₹11,999 for 3 years, with a 14-day free trial.';
-const canonical = 'https://zipla.in/pricing/';
+const title = `${h1Text}: ${BUNDLE_3Y.priceText} & ${BUNDLE_1Y.priceText} | Zipla`;
+const description = `${PRODUCT_NAME} pricing: 3-Year Bundle ${BUNDLE_3Y.priceText} and 1-Year Bundle ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth printer. Renewal ${RENEWAL.perYear}. Software-only plan ${SOFTWARE_ONLY.perYear} with a 14-day free trial.`;
 
 const faqs = [
   {
     question: 'How much does Zipla Billing Machine cost?',
-    answer: 'The Zipla Billing Machine, a 58mm Bluetooth printer with 12 months of billing software, costs ₹4,999. Software-only plans, including renewal after the first 12 months, are ₹4,999 per year or ₹11,999 for a 3-year prepaid term.',
+    answer: PRICE_ANSWER,
+  },
+  {
+    question: 'Which is cheaper over 3 years: the 3-Year Bundle or the 1-Year Bundle?',
+    answer: `The 3-Year Bundle. It costs ${BUNDLE_3Y.priceText} for the printer and 3 years of billing software. The 1-Year Bundle costs ${BUNDLE_1Y.priceText}, and renewing it for years 2 and 3 at ${RENEWAL.perYear} brings the 3-year total to ${THREE_YEAR_COST_1Y_ROUTE_TEXT}, so the 3-Year Bundle saves ${THREE_YEAR_SAVING_TEXT}.`,
   },
   {
     question: 'Is there a free trial?',
-    answer: 'Yes. Zipla Billing Machine offers a 14-day free trial with no credit card required to start.',
+    answer: TRIAL_ANSWER,
   },
   {
-    question: 'What is included in the Complete plan?',
-    answer: 'The Complete plan includes counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
+    question: 'How do I book a bundle and pay?',
+    answer: `${BOOKING_POLICY} ${DELIVERY_POLICY}`,
   },
   {
-    question: 'Can I test Zipla Billing Machine with my own menu?',
-    answer: 'Yes. Use the trial to add a small version of your own menu, create a bill, mark a payment mode and test the kitchen or QR workflow when it is relevant to your outlet.',
+    question: 'Is setup included?',
+    answer: `${SETUP_POLICY}.`,
+  },
+  {
+    question: 'Is GST added to the price?',
+    answer: TAX_NOTE,
+  },
+  {
+    question: 'What is included in the Complete plan software?',
+    answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
   },
   {
     question: 'Does offline billing work without internet?',
-    answer: 'After the menu has loaded, bills can be created without an active internet connection. UPI and other online payments require connectivity.',
+    answer: OFFLINE_ANSWER,
   },
 ];
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': canonical,
-      url: canonical,
-      name: h1Text,
-      description,
-      isPartOf: { '@id': 'https://zipla.in/#website' },
-      about: { '@id': 'https://zipla.in/#software' },
-      inLanguage: 'en-IN',
-      dateModified: '2026-11-30',
-      breadcrumb: { '@id': `${canonical}#breadcrumb` },
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': `${canonical}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://zipla.in/' },
-        { '@type': 'ListItem', position: 2, name: 'Pricing', item: canonical },
-      ],
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${canonical}#faq`,
-      mainEntity: faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
-    },
+    webPageNode({ path, name: h1Text, description, about: { '@id': PRODUCT_ID } }),
+    breadcrumbNode(path, [['Pricing', path]]),
+    faqNode(path, faqs),
   ],
 };
 ---
@@ -88,13 +82,14 @@ const jsonLd = {
       <div class="zb-hero-top">
         <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine pricing for India</span>
         <h1 id="pricing-page-title" class="zb-h1">Restaurant Billing Machine <span class="zb-hl">Pricing</span> in India</h1>
-        <p class="zb-lede"><strong>Key takeaway:</strong> The Zipla Billing Machine costs ₹4,999 with a 58mm Bluetooth printer and 12 months of billing software. The software-only Complete plan costs ₹4,999 per year or ₹11,999 for 3 years prepaid, with a 14-day free trial and no credit card required.</p>
+        <p id="pricing-summary" class="zb-lede"><strong>Key takeaway:</strong> The {PRODUCT_NAME} comes in two bundles with the same 58mm Bluetooth thermal printer: the 3-Year Bundle at {BUNDLE_3Y.priceText} (3 years of billing software) and the 1-Year Bundle at {BUNDLE_1Y.priceText} (12 months). {RENEWAL_POLICY} {NO_HARDWARE_TRIAL} Already have a printer? The software-only plan is {SOFTWARE_ONLY.perYear}, with a 14-day free trial.</p>
         <p class="zb-lede"><strong>In plain language:</strong> A restaurant billing machine and billing software help a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
         <div class="zb-btnrow">
-          <a class="zb-btn zb-btn-gold zb-btn-lg" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
-          <a class="zb-btn zb-btn-ghost zb-btn-lg" href="/#demo">Talk to us on WhatsApp</a>
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+          ))}
         </div>
-        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime="2026-11-30">30 November 2026</time>. All prices include free delivery with zero hidden charges.</p>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Free delivery across India. All listed prices are final.</p>
       </div>
       <MachineBand seePricing={false} />
     </section>
@@ -107,37 +102,39 @@ const jsonLd = {
         <header class="zb-head">
           <span class="zb-kicker">Total cost</span>
           <h2 id="three-year-cost-title" class="zb-h2">What does the Zipla Billing Machine cost over 3 years?</h2>
-          <p class="zb-sec-p" id="three-year-cost-answer">The Zipla Billing Machine costs ₹14,997 over 3 years: ₹4,999 in year 1 (printer plus 12 months of billing software) and ₹4,999 for each annual renewal in years 2 and 3. A ₹11,999 three-year renewal bought in year 2 covers years 2 to 4, for ₹16,998 over four years. Delivery and setup cost ₹0; no hidden charges.</p>
+          <p class="zb-sec-p" id="three-year-cost-answer">Over 3 years, the 3-Year Bundle costs {BUNDLE_3Y.priceText} in one payment. The 1-Year Bundle route costs {THREE_YEAR_COST_1Y_ROUTE_TEXT}: {BUNDLE_1Y.priceText} in year 1, then {RENEWAL.perYear} renewals in years 2 and 3. The 3-Year Bundle saves {THREE_YEAR_SAVING_TEXT}. Both bundles include the same printer and free delivery across India.</p>
         </header>
         <div class="zb-table-wrap" style="overflow-x: auto;">
           <table class="zb-wf zb-wf--2">
-            <caption class="zi-caption">Zipla Billing Machine cost breakdown</caption>
+            <caption class="zi-caption">Zipla Billing Machine 3-year cost comparison</caption>
             <thead>
               <tr><th scope="col">Item</th><th scope="col">Cost</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Year 1 (hardware + 12 months software)</th><td>₹4,999</td></tr>
-              <tr><th scope="row">Years 2 and 3 on annual renewal</th><td>₹4,999/year, so ₹9,998 for both years. 3-year total: ₹14,997.</td></tr>
-              <tr><th scope="row">Optional 3-year software renewal in Year 2</th><td>₹11,999 prepaid, covering Years 2 to 4. 4-year total: ₹16,998 (₹4,999 + ₹11,999).</td></tr>
-              <tr><th scope="row">Delivery charges</th><td>₹0. Free delivery, no extra charge at delivery.</td></tr>
-              <tr><th scope="row">On-site setup / hidden fees</th><td>₹0. No hidden charges.</td></tr>
-              <tr><th scope="row">Printer warranty</th><td>1-year manufacturing warranty on the printer motherboard, with repair support. Physical damage, water damage and burn damage are not covered. See the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
-              <tr><th scope="row">Paper rolls (consumables)</th><td>Standard 58mm thermal paper rolls, available at local stationery shops and online. Zero ink or cartridge cost.</td></tr>
+              <tr><th scope="row">{BUNDLE_3Y.name}</th><td>{BUNDLE_3Y.priceText} once: printer + 3 years of billing software.</td></tr>
+              <tr><th scope="row">{BUNDLE_1Y.name} + 2 renewals</th><td>{BUNDLE_1Y.priceText} + {RENEWAL.text} + {RENEWAL.text} = {THREE_YEAR_COST_1Y_ROUTE_TEXT} over 3 years.</td></tr>
+              <tr><th scope="row">3-year saving with the 3-Year Bundle</th><td>{THREE_YEAR_SAVING_TEXT}</td></tr>
+              <tr><th scope="row">After the included term</th><td>{RENEWAL.perYear} for the billing software, for either bundle.</td></tr>
+              <tr><th scope="row">Booking</th><td>{BOOKING_TOKEN.text} token on WhatsApp; the remaining amount is paid after a live packaging video, before dispatch.</td></tr>
+              <tr><th scope="row">Delivery</th><td>{DELIVERY_POLICY}</td></tr>
+              <tr><th scope="row">Setup</th><td>{SETUP_POLICY}.</td></tr>
+              <tr><th scope="row">Printer warranty</th><td>{WARRANTY_POLICY} See the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
+              <tr><th scope="row">Paper rolls (consumables)</th><td>Standard 58mm thermal paper rolls, available at local stationery shops and online. No ink or cartridge cost.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="zb-sec-p">Read the full <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a>, the <a href="/shipping-policy/">Shipping Policy</a> and the <a href="/refund-policy/">Refund Policy</a>.</p>
+        <p class="zb-sec-p">Read the full <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and bundle comparison</a>, the <a href="/shipping-policy/">Shipping Policy</a> and the <a href="/refund-policy/">Refund Policy</a>.</p>
       </div>
     </section>
 
     <section id="complete-plan" class="zb-sec zb-band" aria-labelledby="complete-plan-title">
       <div class="zb-wrap zb-cols">
         <div>
-          <span class="zb-kicker">One plan, clear terms</span>
-          <h2 id="complete-plan-title" class="zb-h2">The Complete plan for your service workflow</h2>
-          <p class="zb-sec-p">Choose the Complete plan when your outlet needs counter billing first and may also need QR ordering, kitchen handoff, printing or owner review. Use the trial with your own menu before committing.</p>
+          <span class="zb-kicker">Already have a printer?</span>
+          <h2 id="complete-plan-title" class="zb-h2">The software-only plan</h2>
+          <p class="zb-sec-p">The software-only plan is {SOFTWARE_ONLY.perYear}, {SOFTWARE_ONLY.forWho}. It runs the same Complete plan software that comes with both bundles. Test it with your own menu during the 14-day free trial before paying.</p>
           <ul class="zb-chk">
-            <li>Counter POS billing and configured GST invoices</li>
+            <li>Counter billing and configured GST invoices</li>
             <li>Cash, UPI and card payment tracking</li>
             <li>Inventory with low-stock alerts and staff roles</li>
             <li>Table QR ordering and Customer QR Home Ordering</li>
@@ -146,18 +143,18 @@ const jsonLd = {
           </ul>
         </div>
 
-        <div class="zi-pcard" aria-label="Software-only Complete plan price">
+        <div class="zi-pcard" aria-label="Software-only plan price">
           <div class="zi-pslip">
-            <span class="zi-ptitle">Complete plan (software only)</span>
+            <span class="zi-ptitle">Software-only plan</span>
             <div class="zi-prule" aria-hidden="true"></div>
-            <div class="zi-pbig"><span class="zi-pnum">₹4,999</span> <small class="zi-punit">/ year</small></div>
+            <div class="zi-pbig"><span class="zi-pnum">{SOFTWARE_ONLY.priceText}</span> <small class="zi-punit">/ year</small></div>
             <div class="zi-prule" aria-hidden="true"></div>
-            <p class="zi-prow"><strong>₹11,999</strong> for 3 years prepaid</p>
+            <p class="zi-prow">No printer included. Also the renewal price for both bundles.</p>
             <div class="zi-prule" aria-hidden="true"></div>
             <p class="zi-pnote">14-day free trial · No credit card required</p>
             <div class="zi-pcta">
-              <a class="zb-btn zb-btn-gold zi-btn-md" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a>
-              <a class="zb-btn zb-btn-ghost zi-btn-md" href="/#demo">Talk through your workflow on WhatsApp →</a>
+              <a class="zb-btn zb-btn-gold zi-btn-md" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+              <a class="zb-btn zb-btn-ghost zi-btn-md" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp →</a>
             </div>
           </div>
           <div class="zi-pzig" aria-hidden="true"></div>
@@ -170,18 +167,21 @@ const jsonLd = {
         <header class="zb-head">
           <span class="zb-kicker">Current terms</span>
           <h2 id="pricing-terms-title" class="zb-h2">What does Zipla Billing Machine pricing include?</h2>
-          <p class="zb-sec-p">Use this at-a-glance summary when comparing billing software for an Indian food business. Confirm the workflow during the trial before making a purchase decision.</p>
+          <p class="zb-sec-p">Use this at-a-glance summary when comparing billing machines for an Indian food business.</p>
         </header>
         <div class="zb-table-wrap">
           <table class="zb-wf zb-wf--3 zi-wf-text">
-            <caption class="zi-caption">Current Zipla Billing Machine software plan terms</caption>
+            <caption class="zi-caption">Current Zipla Billing Machine prices and terms</caption>
             <thead>
-              <tr><th scope="col">Item</th><th scope="col">Current term</th><th scope="col">How to evaluate it</th></tr>
+              <tr><th scope="col">Item</th><th scope="col">Current term</th><th scope="col">What it covers</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Complete plan</th><td>₹4,999 per year</td><td>Review counter billing, configured GST invoices and payment tracking.</td></tr>
-              <tr><th scope="row">3-year prepaid</th><td>₹11,999</td><td>Choose this term only after testing the workflow with your own menu.</td></tr>
-              <tr><th scope="row">Free trial</th><td>14 days; no credit card</td><td>Create a real sample bill and test the relevant QR or kitchen workflow.</td></tr>
+              <tr><th scope="row">{BUNDLE_3Y.short}</th><td>{BUNDLE_3Y.priceText}</td><td>{BUNDLE_3Y.includes}. Booked on WhatsApp; no free trial.</td></tr>
+              <tr><th scope="row">{BUNDLE_1Y.short}</th><td>{BUNDLE_1Y.priceText}</td><td>{BUNDLE_1Y.includes}. Booked on WhatsApp; no free trial.</td></tr>
+              <tr><th scope="row">Renewal</th><td>{RENEWAL.perYear}</td><td>Billing software after a bundle's included term.</td></tr>
+              <tr><th scope="row">Software-only plan</th><td>{SOFTWARE_ONLY.perYear}</td><td>Billing software without a printer, with a 14-day free trial and no credit card required.</td></tr>
+              <tr><th scope="row">Setup</th><td>Included online</td><td>{SETUP_POLICY}.</td></tr>
+              <tr><th scope="row">Tax</th><td>Final prices</td><td>{TAX_NOTE}</td></tr>
             </tbody>
           </table>
         </div>
@@ -192,8 +192,8 @@ const jsonLd = {
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Check fit before purchase</span>
-          <h2 id="pricing-fit-title" class="zb-h2">What should you test during the trial?</h2>
-          <p class="zb-sec-p">Pricing is only useful when the workflow fits your outlet. Test the steps your team actually performs during service.</p>
+          <h2 id="pricing-fit-title" class="zb-h2">What should you test during the software-only free trial?</h2>
+          <p class="zb-sec-p">{TRIAL_SCOPE_NOTE} If you take the trial, test the steps your team actually performs during service.</p>
         </header>
         <ol class="zb-steps" aria-label="Four trial checks">
           <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Your menu</h3><p class="zb-steps-p">Add familiar items, prices and categories instead of judging the workflow only from a sample screen.</p></li>
@@ -209,7 +209,7 @@ const jsonLd = {
         <header class="zb-head">
           <span class="zb-kicker">Built for Indian food businesses</span>
           <h2 id="pricing-audience-title" class="zb-h2">Which outlets can evaluate Zipla Billing Machine?</h2>
-          <p class="zb-sec-p">This page is for Indian restaurant owners and managers comparing billing software for counter service, table QR ordering, kitchen handoff, weight-based items or owner day-close review. Start with the page that matches your service model, then compare the same Complete plan and trial terms.</p>
+          <p class="zb-sec-p">This page is for Indian restaurant owners and managers comparing billing software for counter service, table QR ordering, kitchen handoff, weight-based items or owner day-close review. Start with the page that matches your service model, then compare the same two <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>.</p>
         </header>
         <div class="zi-rows">
           <a class="zi-row" href="/restaurant-pos-software/"><strong class="zi-row-h">Restaurants</strong><span class="zi-row-p">Counter, table and kitchen workflows →</span></a>
@@ -226,8 +226,8 @@ const jsonLd = {
       <div class="zb-wrap zb-cols">
         <div>
           <span class="zb-kicker">See the workflow context</span>
-          <h2 id="pricing-interface-title" class="zb-h2">What should you look at before choosing a plan?</h2>
-          <p class="zb-sec-p">Use the product interface preview as context, then test your own menu, payment modes and relevant kitchen or QR workflow during the trial. This image is not a customer testimonial or performance guarantee.</p>
+          <h2 id="pricing-interface-title" class="zb-h2">What should you look at before choosing a bundle?</h2>
+          <p class="zb-sec-p">Use the product interface preview as context for your own menu, payment modes and relevant kitchen or QR workflow. This image is not a customer testimonial or performance guarantee.</p>
           <ul class="zb-chk">
             <li>Check whether the counter billing flow matches your staff routine.</li>
             <li>Review the kitchen, QR ordering and day-close steps that matter to your outlet.</li>
@@ -256,39 +256,16 @@ const jsonLd = {
 
     <section class="ink zb-ink">
       <div class="zb-wrap zb-sec zb-demo">
-        <div class="zb-demo-l"><h2 class="zb-demo-h">Test the workflow before you decide.</h2><p class="zb-demo-p">Start with a small version of your own menu, or talk to us on WhatsApp about the service flow your team actually uses.</p></div>
-        <div class="zb-demo-r"><a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href="https://app.zipla.in/register">Start 14-Day Free Trial (No Credit Card Required)</a><a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href="/#demo">Talk to us on WhatsApp</a></div>
+        <div class="zb-demo-l"><h2 class="zb-demo-h">Book your Zipla Billing Machine on WhatsApp.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {BOOKING_POLICY}</p></div>
+        <div class="zb-demo-r">
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{b.bookLabel}</a>
+          ))}
+          <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+        </div>
       </div>
     </section>
   </main>
 
   <Footer />
 </Layout>
-
-<style is:global>
-  /* Page-scoped: the "Machine and software" card (OfferCard.jsx) is rendered only on /pricing/.
-     machine-m.css caps it at 520px, which leaves the rest of the row empty on wider screens.
-     From 640px it fills the row as a two-column split: details on the left, price and Buy now on the right.
-     Below 640px nothing changes: the card stays stacked. The five existing child classes are placed
-     with grid areas, so the markup and the shared stylesheet stay untouched. */
-  @media (min-width: 640px) {
-    .zp .zm-offer-sec .zm-ocard {
-      max-width: none;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas:
-        "kicker price"
-        "title  price"
-        "desc   buy";
-      column-gap: clamp(24px, 5vw, 64px);
-      row-gap: 10px;
-      align-items: start;
-      padding: 24px 28px;
-    }
-    .zp .zm-offer-sec .zm-ocard-k { grid-area: kicker; }
-    .zp .zm-offer-sec .zm-ocard-t { grid-area: title; }
-    .zp .zm-offer-sec .zm-ocard-p { grid-area: price; justify-self: end; }
-    .zp .zm-offer-sec .zm-ocard-d { grid-area: desc; max-width: 46em; }
-    .zp .zm-offer-sec .zm-ocard-b { grid-area: buy; justify-self: end; margin-top: 0; }
-  }
-</style>

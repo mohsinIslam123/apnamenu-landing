@@ -52,7 +52,7 @@ const BUSINESSES = [
     title: 'Dhaba Billing Software',
     summary: 'Counter billing, GST invoices, payment tracking and supported bill printing.',
     href: '/dhaba-billing-software/',
-    highlight: 'Android & Bluetooth Print',
+    highlight: 'Android, Windows & Thermal Print',
   },
 ]
 

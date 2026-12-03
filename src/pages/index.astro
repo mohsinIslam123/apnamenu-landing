@@ -12,12 +12,14 @@ import Workflow from '../components/Workflow.jsx';
 import Features from '../components/Features.jsx';
 import Testimonials from '../components/Testimonials.jsx';
 import Pricing from '../components/Pricing.jsx';
-import FAQ from '../components/FAQ.jsx';
+import FAQ, { HOME_FAQS } from '../components/FAQ.jsx';
 import DemoForm from '../components/DemoForm.jsx';
 import Footer from '../components/Footer.jsx';
 import '../index.css';
 import '../styles/home.css';
 import { getHeroMedia } from '../lib/heroMedia.js';
+import { PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y } from '../lib/offer.js';
+import { webPageNode, faqNode } from '../lib/seo.js';
 
 // Responsive WebP sets for the hero. The same printer object feeds the <link rel="preload"> (Layout) and the <img> (Hero).
 const media = await getHeroMedia();
@@ -27,133 +29,18 @@ const CUSTOMER_VIDEOS = [];
 const PAGE_TITLE = 'Restaurant Billing Software for India | Zipla Billing Machine';
 
 const PAGE_DESCRIPTION =
-  'Restaurant billing software for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas with GST billing, QR ordering and KDS.';
+  `${PRODUCT_NAME} for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas: a 58mm Bluetooth printer with billing software. 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}.`;
 
+// Answer-first summary shown in the hero (45 to 60 words, checked by scripts/verify-geo.mjs).
 const TOP_TAKEAWAY =
-  'Restaurant billing software for India with counter billing, GST invoices, payment tracking, QR ordering and relevant kitchen workflows for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas.';
+  `${PRODUCT_NAME} is a 58mm Bluetooth thermal printer with billing software for Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas: counter billing, GST invoices, payment tracking, QR ordering and kitchen workflows. The 3-Year Bundle costs ${BUNDLE_3Y.priceText} and the 1-Year Bundle ${BUNDLE_1Y.priceText}, booked on WhatsApp.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebPage',
-      '@id': 'https://zipla.in/#webpage',
-      url: 'https://zipla.in/',
-      name: PAGE_TITLE,
-      description: PAGE_DESCRIPTION,
-      abstract: TOP_TAKEAWAY,
-      isPartOf: { '@id': 'https://zipla.in/#website' },
-      about: { '@id': 'https://zipla.in/#software' },
-      breadcrumb: { '@id': 'https://zipla.in/#breadcrumb' },
-      inLanguage: 'en-IN'
-    },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': 'https://zipla.in/#breadcrumb',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: 'https://zipla.in/'
-        }
-      ]
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': 'https://zipla.in/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'How do I access my business data?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Use your Zipla login to access your business workspace.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Will my staff need training?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Message us on WhatsApp to review the relevant workflow. Guided online setup and online training are included.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I use Zipla Billing Machine on a mobile device?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Zipla Billing Machine can be used on supported mobile devices, with staff roles for the team workflow.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can barcode scanning add products to inventory?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Barcode scanning can be used to add packaged products to inventory.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Which Bluetooth thermal printers does Zipla Billing Machine support?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Zipla Billing Machine supports compatible 58mm and 80mm Bluetooth thermal printers for bill and KOT printing.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Zipla Billing Machine calculate GST automatically?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. The configured GST rate is applied when the bill is generated, and GST and non-GST invoices can be printed.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Zipla Billing Machine support online payments?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "Yes, when the restaurant connects its own Razorpay account. Online payments require an internet connection."
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can customers order from home and track the order?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Customer QR Home Ordering lets customers enter their name, phone number and address, place an order from home, and track accepted, preparing and completed status on their phone.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I continue billing if the internet connection drops?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'After the menu has loaded, Zipla Billing Machine can create bills without an internet connection. UPI and online payments require connectivity. Full offline sync is not included in this workflow.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I add my existing menu?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-          text: 'Use the Zipla menu-management workflow to add and review your items. Message us on WhatsApp if you want help confirming the current setup process.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I get support?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'You can contact the Zipla team on WhatsApp for support and a product walkthrough.'
-          }
-        }
-      ]
-    }
-  ]
+    webPageNode({ path: '/', name: PAGE_TITLE, description: PAGE_DESCRIPTION, extra: { abstract: TOP_TAKEAWAY } }),
+    faqNode('/', HOME_FAQS),
+  ],
 };
 ---
 

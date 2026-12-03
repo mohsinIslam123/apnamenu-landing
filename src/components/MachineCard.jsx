@@ -1,14 +1,13 @@
-import { BUY_NOW_URL } from '../constants.js'
+import { PRODUCT_NAME, BUNDLES, BOOKING_TOKEN, NO_HARDWARE_TRIAL } from '../lib/offer.js'
 
-// Round 7 machine band, size M: a card (OFFER.md 3.4, tokens/DESIGN_SYSTEM.md 14.1).
-// FAQ and Contact (Stage 4) use it. The blog index and the four guides use it in Stage 5.
-// On a phone the card is drawn above the H1, from 900 px beside it (the page puts it after its own text in the markup, CSS grid areas draw it, BRIEF A5).
-// It has no heading and no sample bill. The text is one sentence with the name in bold. Every string, price and link is from OFFER.md section 3.
-// The printer photo is eager with width and height set (BRIEF R9). Its alt text is the one in OFFER.md 3.3.
+// Machine band, size M: a card. FAQ, Contact, the blog index and the guides use it.
+// On a phone the card is drawn above the H1, from 900 px beside it (CSS grid areas in machine-m.css).
+// No heading and no sample bill. Both bundles in the locked order (3-Year first) with compact labels, so 360 px phones never overflow.
+// Every price, label and booking link comes from src/lib/offer.js. The printer photo is eager with width and height set.
 export default function MachineCard() {
   return (
     <div className="zm-card-r">
-      <div className="zm-card" role="group" aria-label="Zipla Billing Machine">
+      <div className="zm-card" role="group" aria-label={PRODUCT_NAME}>
         <div className="zm-card-vis">
           <div className="zm-stage zm-stage--solo">
             <div className="zm-mach">
@@ -25,11 +24,14 @@ export default function MachineCard() {
           </div>
         </div>
         <div className="zm-card-t">
-          <p className="zm-card-d"><strong>Zipla Billing Machine</strong> with 12 months of billing software: <span className="zm-card-p">₹4,999</span></p>
-          <div className="zm-buy-a">
-            <a className="btn btn-gold zm-buy-b" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer">Buy now</a>
-            <a className="zm-card-a" href="/pricing/">See pricing</a>
-          </div>
+          <p className="zm-card-d"><strong>{PRODUCT_NAME}</strong> with billing software: {BUNDLES.map((b, i) => <span key={b.id}>{i > 0 && ' · '}<span className="zm-card-p">{b.compact}</span></span>)}</p>
+          <p className="zm-card-s">{BOOKING_TOKEN.text} booking token on WhatsApp. {NO_HARDWARE_TRIAL}</p>
+        </div>
+        <div className="zm-card-act">
+          {BUNDLES.map((b, i) => (
+            <a key={b.id} className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={b.bookAria}>{`Book ${b.years}-Yr`}</a>
+          ))}
+          <a className="zm-card-a" href="/zipla-billing-machine/">Compare bundles</a>
         </div>
       </div>
     </div>
