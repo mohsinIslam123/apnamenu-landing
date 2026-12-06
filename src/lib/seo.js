@@ -22,10 +22,10 @@ export const RELEASE_DATE = '2026-12-04';
  * build (the sitemap serializer in astro.config.mjs throws), so every new page needs an entry.
  */
 export const PAGE_LASTMOD = {
-  '/': RELEASE_DATE,
+  '/': '2026-12-06',
   '/zipla-billing-machine/': RELEASE_DATE,
   '/pricing/': RELEASE_DATE,
-  '/faq/': RELEASE_DATE,
+  '/faq/': '2026-12-06',
   '/cafe-pos-software/': RELEASE_DATE,
   '/restaurant-pos-software/': RELEASE_DATE,
   '/bakery-billing-software/': RELEASE_DATE,
@@ -184,6 +184,9 @@ export const softwareNode = {
     'Online payments through the restaurant\'s own Razorpay account when online',
     'Table QR Ordering',
     'Customer QR Home Ordering',
+    'Captain App: waiters take table orders on a phone or tablet, sent to the counter and kitchen KOT',
+    'Own delivery staff can connect directly with the customer on direct delivery orders, including Customer Home QR orders',
+    'Google review prompt after a Table QR or Customer Home QR order is completed',
     'Kitchen Display System and cashier-to-kitchen handoff',
     'Sales analytics and day-close reports',
     'WhatsApp bill sharing',

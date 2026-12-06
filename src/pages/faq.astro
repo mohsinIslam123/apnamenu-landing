@@ -7,7 +7,7 @@ import FaqList from '../components/FaqList.jsx';
 import { buyAttrs,
   PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_ANSWER, OFFLINE_NOTE,
   PRINTER_BUNDLED, PRINTER_COMPAT, IPHONE_NOTE, PAYMENT_POLICY, DELIVERY_POLICY, SETUP_POLICY,
-  TRIAL_SCOPE_NOTE, CONTACT, REVIEWS_NOTE,
+  TRIAL_SCOPE_NOTE, CONTACT, REVIEWS_NOTE, CAPTAIN_NOTE, DELIVERY_CONNECT_NOTE,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../lib/seo.js';
 import '../index.css';
@@ -43,6 +43,8 @@ const faqs = [
   { question: 'Can a bakery or sweet shop bill products by weight?', answer: 'Yes. Zipla Billing Machine supports weight-based billing. A customer bill can combine products sold by weight with fixed-price items.' },
   { question: 'What does the day-close report show?', answer: 'The day-close report includes orders, revenue, payment split, top items and discounts. Sales analytics also includes revenue, orders-by-hour, payment split, top-selling items and void analysis.' },
   { question: 'How can I get product or account help?', answer: `For product, setup or account help, email ${CONTACT.email} or message ${CONTACT.phoneDisplay} on WhatsApp.` },
+  { question: 'Can waiters take orders at the table?', answer: `Yes, with the Captain App. ${CAPTAIN_NOTE}` },
+  { question: 'Can my own delivery staff contact the customer directly?', answer: `Yes. ${DELIVERY_CONNECT_NOTE}` },
   { question: 'How does Zipla Billing Machine help collect Google Reviews?', answer: REVIEWS_NOTE },
   { question: 'What happens during a power cut?', answer: 'The portable 58mm Bluetooth thermal printer has 6 to 8 hours of battery backup, so it keeps printing during a power cut. Billing runs on your Android phone or tablet, or a Windows laptop, on its own battery, so counter billing does not stop while the power is out.' },
   { question: 'What comes inside the Zipla Billing Machine box, and how do I connect it over Bluetooth?', answer: 'Both bundles ship the same box: a 58mm Bluetooth thermal printer, a charging cable/charger and 2 sample thermal paper rolls, with a 1-year warranty on the printer motherboard. To connect, turn on the printer, pair it in your Android Bluetooth settings, then select the printer inside the billing screen.' },
