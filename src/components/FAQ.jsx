@@ -1,4 +1,4 @@
-import { PRODUCT_NAME, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_NOTE, OFFLINE_NOTE, SETUP_POLICY, PRINTER_COMPAT, IPHONE_NOTE, REVIEWS_NOTE } from '../lib/offer.js'
+import { PRODUCT_NAME, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_NOTE, OFFLINE_NOTE, SETUP_POLICY, PRINTER_COMPAT, IPHONE_NOTE, REVIEWS_NOTE, CAPTAIN_NOTE } from '../lib/offer.js'
 
 // Home FAQ. HOME_FAQS feeds both the visible <details> list and the FAQPage JSON-LD in src/pages/index.astro (1-to-1).
 // Answers are always in the HTML; <details> only collapses them visually.
@@ -13,6 +13,8 @@ export const HOME_FAQS = [
   { question: `Does ${PRODUCT_NAME} calculate GST automatically?`, answer: 'Yes. The restaurant\'s configured GST rate is applied when the bill is generated, and GST and non-GST bills can be printed.' },
   { question: `Does ${PRODUCT_NAME} support online payments?`, answer: 'Yes, when the restaurant connects its own Razorpay account. Online payments require an internet connection.' },
   { question: 'Can customers order from home and track the order?', answer: `Yes. Customer QR Home Ordering lets customers enter their name, phone number and address, place an order from home, and track accepted, preparing and completed status on their phone. ${REVIEWS_NOTE}` },
+  { question: 'Can waiters take orders at the table?', answer: `Yes, with the Captain App. ${CAPTAIN_NOTE}` },
+  { question: 'How do customers leave a Google review from Table QR or Home QR?', answer: `${REVIEWS_NOTE} This works for dine-in Table QR orders and direct Customer Home QR orders.` },
   { question: 'Can I continue billing if the internet connection drops?', answer: OFFLINE_NOTE },
   { question: 'How do I add my existing menu?', answer: 'Use the Zipla menu-management workflow to add and review your items. Message us on WhatsApp if you want help confirming the current setup process.' },
   { question: 'How do I get support?', answer: 'You can contact the Zipla team on WhatsApp for support and a product walkthrough.' },

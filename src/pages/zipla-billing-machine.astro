@@ -7,7 +7,7 @@ import FaqList from '../components/FaqList.jsx';
 import { buyAttrs,
   PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, PAYMENT_POLICY, CANCEL_POLICY, NO_HARDWARE_TRIAL,
   SETUP_POLICY, DELIVERY_POLICY, WARRANTY_POLICY, SOFTWARE_ONLY, TRIAL_ANSWER, DEVICE_NOTE, IPHONE_NOTE,
-  OFFLINE_NOTE, REVIEWS_NOTE, PRINTER_COMPAT, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT, ASK_WHATSAPP_URL,
+  OFFLINE_NOTE, REVIEWS_NOTE, CAPTAIN_NOTE, DELIVERY_CONNECT_NOTE, PRINTER_COMPAT, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT, ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
 import '../index.css';
@@ -34,6 +34,8 @@ const faqs = [
   { question: 'Does it work without internet?', answer: OFFLINE_NOTE },
   { question: 'What comes in the box, and what is the warranty?', answer: `Both bundles ship the same box: a 58mm Bluetooth thermal printer, a charging cable/charger and 2 sample thermal paper rolls. ${WARRANTY_POLICY}` },
   { question: 'Who sets it up?', answer: `${SETUP_POLICY}. The guided online setup walks you through pairing the printer and loading your menu.` },
+  { question: 'Can waiters take orders at the table?', answer: `Yes, with the Captain App. ${CAPTAIN_NOTE}` },
+  { question: 'Can my own delivery staff contact the customer directly?', answer: `Yes. ${DELIVERY_CONNECT_NOTE}` },
   { question: 'Does it help collect Google Reviews?', answer: `${REVIEWS_NOTE} No review QR code is printed on paper bills.` },
 ];
 

@@ -136,6 +136,8 @@ export const IPHONE_NOTE = 'Bluetooth thermal printing is not supported on iPhon
 export const DEVICE_NOTE = `The billing software runs on ${DEVICES}, and prints to ${PRINTER_COMPAT}. ${IPHONE_NOTE}`;
 export const OFFLINE_NOTE = 'After the menu has loaded with internet, bills can be created offline. UPI and Razorpay online payments need internet (the restaurant connects its own Razorpay account), and full multi-device offline sync is not included.';
 export const REVIEWS_NOTE = 'After a Table QR or Customer Home QR order is completed, the customer is prompted to leave a Google Review.';
+export const CAPTAIN_NOTE = 'Waiter takes the order right at the table on a phone or tablet. It reaches the counter and the kitchen KOT straight away: fewer rush-hour mistakes, no running back and forth.';
+export const DELIVERY_CONNECT_NOTE = 'On direct delivery orders, including Customer Home QR orders, your own delivery boy can connect directly with the customer for the address or doorstep handover, without calling the billing counter again and again for contact details.';
 
 // ---------- composed answers reused by FAQs on several pages ----------
 export const BUNDLES_SENTENCE = `${PRODUCT_NAME} comes in two bundles: the 3-Year Bundle at ${BUNDLE_3Y.priceText} and the 1-Year Bundle at ${BUNDLE_1Y.priceText}. Both include the same ${PRINTER_BUNDLED}, with 3 years or 12 months of billing software.`;
