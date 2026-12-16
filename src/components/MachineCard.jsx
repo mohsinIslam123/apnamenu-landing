@@ -4,7 +4,10 @@ import { buyAttrs, PRODUCT_NAME, BUNDLES, NO_HARDWARE_TRIAL } from '../lib/offer
 // On a phone the card is drawn above the H1, from 900 px beside it (CSS grid areas in machine-m.css).
 // No heading and no sample bill. Both bundles in the locked order (3-Year first) with compact labels, so 360 px phones never overflow.
 // Every price, label and Razorpay link comes from src/lib/offer.js. The printer photo is eager with width and height set.
-export default function MachineCard() {
+// Pages may pass a page-specific photo alt; the default describes the product.
+const DEFAULT_ALT = 'Zipla Billing Machine, a 58mm Bluetooth thermal printer'
+
+export default function MachineCard({ imgAlt = DEFAULT_ALT }) {
   return (
     <div className="zm-card-r">
       <div className="zm-card" role="group" aria-label={PRODUCT_NAME}>
@@ -14,10 +17,11 @@ export default function MachineCard() {
               <img
                 className="zm-mach-img"
                 src="/images/hero-printer-billing-machine.webp"
-                alt="Zipla Billing Machine, a 58mm Bluetooth thermal printer"
+                alt={imgAlt}
                 width="760"
                 height="1025"
                 loading="eager"
+                fetchpriority="high"
                 decoding="async"
               />
             </div>

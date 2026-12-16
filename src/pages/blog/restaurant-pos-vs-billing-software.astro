@@ -4,7 +4,7 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, OFFLINE_NOTE, TRIAL_SCOPE_NOTE, PRINTER_BUNDLED } from '../../lib/offer.js';
+import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, OFFLINE_NOTE, PRINTER_BUNDLED, PAYMENT_POLICY_SHORT, ASK_WHATSAPP_URL } from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
@@ -13,8 +13,9 @@ import '../../styles/business.css';
 import '../../styles/inner.css';
 import '../../styles/reading.css';
 
-const title = 'Restaurant POS vs Billing Software in India: What Is the Difference? | Zipla Billing Machine';
-const description = 'Understand the difference between restaurant POS and billing software in India, and check which workflow fits your counter, table service, QR ordering and kitchen needs.';
+const title = 'Restaurant POS vs Billing Software: Which Fits Small Counters?';
+const headline = 'Restaurant POS vs Billing Software in India: What Is the Difference?';
+const description = `Restaurant POS vs billing software for Indian food counters: a desktop counter system vs a ${BUNDLE_1Y.priceText} Zipla Billing Machine that bills from a phone.`;
 const path = '/blog/restaurant-pos-vs-billing-software/';
 const canonical = `https://zipla.in${path}`;
 const published = '2026-09-22';
@@ -31,13 +32,13 @@ const jsonLd = {
   '@graph': [
     webPageNode({ path, name: title, description }),
     breadcrumbNode(path, [['Blog', '/blog/'], ['Restaurant POS vs Billing Software', path]]),
-    { '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, url: canonical, datePublished: published, dateModified: updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
+    { '@type': 'Article', '@id': `${canonical}#article`, headline, description, url: canonical, mainEntityOfPage: { '@id': canonical }, image: 'https://zipla.in/images/hero-printer-billing-machine.webp', datePublished: published, dateModified: updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
     faqNode(path, faqs),
   ],
 };
 ---
 
-<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} ogType="article">
   <Header />
   <main class="zb-page">
     <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>POS vs Billing Software</span></nav>
@@ -50,12 +51,12 @@ const jsonLd = {
         <p class="zb-lede"><strong>Short answer:</strong> Billing software focuses mainly on creating invoices and recording payments. A restaurant POS can connect billing with menu setup, order flow, kitchen handoff, QR ordering and daily review. The right choice depends on what your team actually needs during service.</p>
         <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time> · A practical guide for Indian food businesses.</p>
         </div>
-        <MachineCard />
+        <MachineCard imgAlt="Zipla Billing Machine 58mm thermal printer, a small-counter alternative to a desktop billing computer" />
       </header>
 
       <div class="zb-wrap zr-body">
         <div class="zr-read">
-        <p>The words “billing software” and “billing software” are often used together, but they do not always describe the same workflow. A small counter may only need quick bills and payment marking. A table-service restaurant may also need order movement, kitchen visibility and owner review.</p>
+        <p>The words “restaurant POS” and “billing software” are often used together, but they do not always describe the same workflow. A small counter may only need quick bills and payment marking. A table-service restaurant may also need order movement, kitchen visibility and owner review.</p>
         <p>That does not mean every outlet needs the biggest feature list. Choose the smallest system that handles the work your team performs reliably.</p>
 
         <h2>What does billing software usually do?</h2>
@@ -80,6 +81,18 @@ const jsonLd = {
           <tr><th scope="row">Bakery or sweet counter</th><td>Must be checked for weight, piece and fixed-price support.</td><td>Can be useful when mixed item types need one counter workflow.</td></tr>
           <tr><th scope="row">Owner review</th><td>May stop at transaction records.</td><td>Can include sales analytics and day-close reports when available.</td></tr>
         </tbody></table></div>
+        <h2>Desktop counter system vs a billing machine: space and money</h2>
+        <p>Many small Indian food counters, such as a chai stall, a momo or chaat counter, a dhaba or a mithai shop, do not have room for a computer table. Here is how a traditional computer billing setup compares with a Simple Billing System like the <a href="/zipla-billing-machine/">Zipla Billing Machine</a>.</p>
+        <div class="zb-table-wrap"><table class="zb-wf zb-wf--3"><caption class="zi-caption">Traditional computer billing setup compared with the Zipla Billing Machine</caption><thead><tr><th scope="col">Point</th><th scope="col">Traditional computer billing setup</th><th scope="col">Zipla Billing Machine</th></tr></thead><tbody>
+          <tr><th scope="row">On the counter</th><td>Desktop PC, monitor, keyboard and a receipt printer</td><td>A compact, portable 58mm Bluetooth thermal printer and your Android phone</td></tr>
+          <tr><th scope="row">Computer needed</th><td>Yes</td><td>No. Bills are made on the phone.</td></tr>
+          <tr><th scope="row">What you pay</th><td>Computer, printer and software licence, bought separately. Price depends on the seller.</td><td>{BUNDLE_1Y.priceText} for the printer and 12 months of software ({BUNDLE_1Y.underPerDayText}), then {RENEWAL.perYear}</td></tr>
+          <tr><th scope="row">Power cut</th><td>Needs mains power or a UPS</td><td>Printer runs on its battery; the phone runs on its own battery</td></tr>
+          <tr><th scope="row">Ink</th><td>Depends on the printer</td><td>None. Only 58mm thermal paper rolls.</td></tr>
+          <tr><th scope="row">Better fit</th><td>Very busy counters that need a big screen and long reports</td><td>Small counters, parcel counters and outlets with little space</td></tr>
+        </tbody></table></div>
+        <p>Check the full cost, including the 3-Year Bundle at {BUNDLE_3Y.priceText}, on the <a href="/pricing/">Zipla Billing Machine price page</a>.</p>
+
         <h2>Where does Zipla Billing Machine fit?</h2>
         <p>Zipla Billing Machine is a billing machine for Indian restaurants, cafés, QSRs, bakeries, sweet shops and dhabas: a 58mm Bluetooth thermal printer with billing software that also covers common restaurant POS workflows. It comes as a 3-Year Bundle ({BUNDLE_3Y.priceText}) or a 1-Year Bundle ({BUNDLE_1Y.priceText}); see the <a href="/zipla-billing-machine/">Zipla Billing Machine bundle comparison</a>. Counter billing and configured GST invoices are the primary foundation. Depending on the outlet’s workflow, the Complete plan software also covers payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</p>
         <p>Table QR ordering is for a dine-in table flow. Customer QR Home Ordering is a separate path where a customer can enter contact and delivery details and track the order status. Do not treat these as the same use case.</p>
@@ -88,7 +101,7 @@ const jsonLd = {
         <h2>Which option should you choose?</h2>
         <h3>Choose billing-first when:</h3><p>Your outlet mainly needs menu selection, GST invoices, payment marking and bill delivery from a counter.</p>
         <h3>Evaluate a restaurant POS when:</h3><p>Your team needs billing connected with table orders, QR ordering, kitchen handoff, printing, staff roles, inventory or day-close review.</p>
-        <h3>Test before you decide:</h3><p>Use your own menu, run one realistic customer bill, mark a payment mode and test the extra workflow only when it is relevant to your outlet.</p>
+        <h3>Check before you decide:</h3><p>Write down your own menu, one realistic customer bill and the payment modes you take. Then check the extra workflow only when it is relevant to your outlet.</p>
         <h2>Frequently asked questions</h2>
           <FaqList faqs={faqs} heading="h3" />
         </div>
@@ -96,12 +109,12 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy a Zipla Billing Machine online</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {TRIAL_SCOPE_NOTE}</p></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy a Zipla Billing Machine online</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY_SHORT}.</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
               <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
             ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
           </div>
         </div>
       </section>

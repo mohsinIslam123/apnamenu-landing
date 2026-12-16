@@ -192,3 +192,29 @@ html:has(body.zp) { color-scheme: light; }
 @media (prefers-reduced-motion: reduce) {
   .zp .zb-btn, .zp .zb-plus { transition: none; }
 }
+
+/* Price strip (src/components/PriceBadge.jsx): photo + both bundles with cost per day/month. Fits 320 px and up. */
+.zp .zi-pb { margin-top: 16px; display: flex; gap: 14px; align-items: center; max-width: 520px; padding: 12px 14px; border: 1px solid var(--zp-line-3); border-radius: var(--zp-r-lg); background: var(--zp-card); }
+.zp .zi-pb-img { flex: 0 0 auto; display: block; width: 64px; height: auto; }
+.zp .zi-pb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+.zp .zi-pb-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; line-height: 1.35; }
+.zp .zi-pb-list strong { font-size: var(--zp-fs-body); color: var(--zp-ink); }
+.zp .zi-pb-tag { padding: 2px 8px; border-radius: 999px; background: var(--zp-gold); color: var(--zp-ink); font-size: var(--zp-fs-xs); font-weight: 700; }
+.zp .zi-pb-sub { flex-basis: 100%; font-size: var(--zp-fs-xs); color: var(--zp-ink-3); }
+/* Plain WhatsApp question link under the hero Buy buttons. */
+.zp .zi-ask { margin-top: 12px; font-size: var(--zp-fs-small); }
+.zp .zi-ask a { font-weight: 600; color: var(--zp-ink); text-decoration: underline; text-underline-offset: 4px; }
+/* 58mm receipt preview (dhaba GST guide): about 58mm wide on screen, never wider than its column. */
+.zp .zi-receipt { margin: 20px auto; width: 100%; max-width: 260px; padding: 16px 14px; border: 1px dashed var(--zp-line-3); background: var(--zp-card); font-family: var(--zp-font-mono); font-size: 13px; line-height: 1.5; color: var(--zp-ink); }
+.zp .zi-receipt p, .zp .zr-read .zi-receipt p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--zp-ink); }
+.zp .zi-receipt .zi-rc-c { text-align: center; }
+.zp .zi-receipt .zi-rc-rule { margin: 6px 0; border-top: 1px dashed var(--zp-ink-3); }
+.zp .zi-receipt .zi-rc-row { display: flex; justify-content: space-between; gap: 8px; }
+.zp .zi-receipt .zi-rc-row span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.zp .zi-receipt .zi-rc-tot { font-weight: 700; }
+/* Text-first hero on phones (product, pricing, sweet shop): H1, price strip, Buy buttons and the WhatsApp link sit above
+   the fold at 360 px; the large machine band follows. From 900 px the two-column layout is unchanged. */
+@media (max-width: 899px) {
+  .zp .zb-hero.zb-hero--textfirst { grid-template-areas: "top" "vis" "proof"; }
+  .zp .zb-hero.zb-hero--solo.zb-hero--textfirst { grid-template-areas: "top" "vis"; }
+}

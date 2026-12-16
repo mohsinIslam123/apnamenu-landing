@@ -35,6 +35,7 @@ export default function BuyerAnswer() {
       </div>
       <h3 className="zh-cb-h zh-cb-wide">Which workflow fits your food business?</h3>
       <p className="zh-cb-p">Choose the plan around your current service model, not a generic feature checklist.</p>
+      <div className="zh-wf-wrap" style={{ overflowX: 'auto' }}>
       <table className="zh-wf">
         <thead>
           <tr>
@@ -51,6 +52,7 @@ export default function BuyerAnswer() {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   )
 }

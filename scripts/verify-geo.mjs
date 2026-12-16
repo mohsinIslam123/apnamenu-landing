@@ -12,6 +12,8 @@ const SITE = 'https://zipla.in';
 const ORG_ID = `${SITE}/#organization`;
 const WA_PREFIX = 'https://wa.me/917817851009?text=';
 const RELEASE_DATE = '2026-12-04';
+// Renewal and software-only price change (₹3,999/year or ₹9,999 for 3 years): pages whose prices changed carry this date.
+const RENEWAL_PRICE_DATE = '2026-12-16';
 
 const failures = [];
 const fail = (check, message) => failures.push(`[${check}] ${message}`);
@@ -396,7 +398,8 @@ for (const p of contentPages) {
   if (software) {
     const offers = [].concat(software.offers || []);
     if (software.operatingSystem !== 'Android, Windows') fail('json-ld', `${p} SoftwareApplication.operatingSystem must be "Android, Windows"`);
-    if (offers.length !== 1 || String(offers[0].price) !== '4999' || offers[0].priceCurrency !== 'INR') fail('json-ld', `${p} SoftwareApplication must have one 4999 INR offer`);
+    const swPrices = offers.map((o) => String(o.price)).sort();
+    if (JSON.stringify(swPrices) !== JSON.stringify(['3999', '9999']) || offers.some((o) => o.priceCurrency !== 'INR')) fail('json-ld', `${p} SoftwareApplication must have exactly a 3999 and a 9999 INR offer, got ${swPrices}`);
   }
 }
 // Page-specific structured-data requirements.
@@ -406,12 +409,12 @@ for (const p of contentPages) {
   const faq = cafe.find((n) => typeOf(n) === 'FAQPage');
   const page = cafe.find((n) => typeOf(n) === 'WebPage');
   if (!faq || faq['@id'] !== `${SITE}/cafe-pos-software/#faq`) fail('json-ld', '/cafe-pos-software/ FAQPage.@id must be https://zipla.in/cafe-pos-software/#faq');
-  if (!page || page.dateModified !== RELEASE_DATE) fail('json-ld', `/cafe-pos-software/ WebPage.dateModified must be ${RELEASE_DATE}`);
+  if (!page || page.dateModified !== RENEWAL_PRICE_DATE) fail('json-ld', `/cafe-pos-software/ WebPage.dateModified must be ${RENEWAL_PRICE_DATE}`);
 
   check();
   const productHtml = pages.get('/zipla-billing-machine/') || '';
   const productPage = graphNodes(productHtml).find((n) => /WebPage/.test(typeOf(n)));
-  if (!productPage || productPage.dateModified !== RELEASE_DATE) fail('json-ld', `/zipla-billing-machine/ WebPage.dateModified must be ${RELEASE_DATE}`);
+  if (!productPage || productPage.dateModified !== RENEWAL_PRICE_DATE) fail('json-ld', `/zipla-billing-machine/ WebPage.dateModified must be ${RENEWAL_PRICE_DATE}`);
   if (!/Last updated:\s*December 2026/.test(visibleText(productHtml))) fail('content', '/zipla-billing-machine/ must show "Last updated: December 2026"');
   if (!graphNodes(productHtml).some((n) => typeOf(n) === 'Product')) fail('json-ld', '/zipla-billing-machine/ must include the Product node');
 }
@@ -459,7 +462,9 @@ const STALE = [
   // Within one sentence and with no other ₹ amount in between, so a list of both bundles plus the ₹4,999 plan does not match.
   [/software[- ]only(?:(?!₹)[^.]){0,80}₹\s?11,999|₹\s?11,999(?:(?!₹)[^.]){0,80}(software[- ]only|renew|prepaid)/i, '₹11,999 as software-only or renewal'],
   [/3-year prepaid/i, 'a 3-year prepaid software term'],
-  [/₹\s?(3,999|2,999)\b/, 'an old ₹3,999/₹2,999 price'],
+  [/₹\s?2,999\b/, 'an old ₹2,999 price'],
+  // ₹4,999 is the 1-Year Bundle only; the renewal and the software-only plan are ₹3,999/year or ₹9,999 for 3 years.
+  [/₹\s?4,999\s?(\/\s?year|a year|per year)|(renew|software[- ]only)(?:(?!₹)[^.]){0,60}₹\s?4,999/i, '₹4,999 as a renewal or software-only price'],
   [/full offline sync is not included in this workflow/i, 'old offline-sync wording'],
 ];
 for (const p of contentPages) {
@@ -514,7 +519,7 @@ for (const p of contentPages) {
   }
   check();
   const terms2 = visibleText(pages.get('/terms-and-conditions/') || '');
-  for (const need of ['₹11,999', '₹4,999', '₹4,999/year', '₹1,999', '14-day free trial']) if (!terms2.includes(need)) fail('stale', `/terms-and-conditions/ lacks "${need}"`);
+  for (const need of ['₹11,999', '₹4,999', '₹3,999/year', '₹9,999 for 3 years', '₹1,999', '14-day free trial']) if (!terms2.includes(need)) fail('stale', `/terms-and-conditions/ lacks "${need}"`);
 }
 {
   // The private payment arrangement must never reach the public site: markup, metadata, JSON-LD, scripts, assets.

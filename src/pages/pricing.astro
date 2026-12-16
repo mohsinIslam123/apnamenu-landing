@@ -6,8 +6,9 @@ import MachineBand from '../components/MachineBand.jsx';
 import OfferStrip from '../components/OfferStrip.jsx';
 import OfferCard from '../components/OfferCard.jsx';
 import FaqList from '../components/FaqList.jsx';
+import PriceBadge from '../components/PriceBadge.jsx';
 import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, PAYMENT_POLICY, CANCEL_POLICY, SETUP_POLICY,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, RENEWAL_TERMS, PAYMENT_POLICY, CANCEL_POLICY, SETUP_POLICY,
   WARRANTY_POLICY, DELIVERY_POLICY, RENEWAL_POLICY, NO_HARDWARE_TRIAL, TRIAL_SCOPE_NOTE, THREE_YEAR_COST_1Y_ROUTE_TEXT,
   THREE_YEAR_SAVING_TEXT, PRICE_ANSWER, TRIAL_ANSWER, OFFLINE_ANSWER, ASK_WHATSAPP_URL, TAX_NOTE,
 } from '../lib/offer.js';
@@ -22,13 +23,21 @@ const path = '/pricing/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
 const h1Text = 'Restaurant Billing Machine Pricing in India';
-const title = `${h1Text}: ${BUNDLE_3Y.priceText} & ${BUNDLE_1Y.priceText} | Zipla`;
-const description = `${PRODUCT_NAME} pricing: 3-Year Bundle ${BUNDLE_3Y.priceText} and 1-Year Bundle ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth printer. Renewal ${RENEWAL.perYear}. Software-only plan ${SOFTWARE_ONLY.perYear} with a 14-day free trial.`;
+const title = `${PRODUCT_NAME} Price — ${BUNDLE_1Y.priceText} (Under ₹14/Day)`;
+const description = `${PRODUCT_NAME} price: 1-Year Bundle ${BUNDLE_1Y.priceText} (${BUNDLE_1Y.underPerDayText}) or 3-Year Bundle ${BUNDLE_3Y.priceText}, both with a 58mm Bluetooth printer. Renewal ${RENEWAL.perYear}. Buy now.`;
 
 const faqs = [
   {
     question: 'How much does Zipla Billing Machine cost?',
     answer: PRICE_ANSWER,
+  },
+  {
+    question: 'What is the Zipla Billing Machine price per day?',
+    answer: `The 1-Year Bundle (${BUNDLE_1Y.priceText}) works out to ${BUNDLE_1Y.perDayText} a day, or ${BUNDLE_1Y.perMonthText} a month, for the printer and 12 months of software. The 3-Year Bundle (${BUNDLE_3Y.priceText}) works out to ${BUNDLE_3Y.perDayText} a day, or ${BUNDLE_3Y.perMonthText} a month, over 3 years. Both are one payment, not a monthly fee.`,
+  },
+  {
+    question: 'How much is the renewal after the included term?',
+    answer: `${RENEWAL_TERMS} for the billing software, for either bundle. You keep the printer.`,
   },
   {
     question: 'Which is cheaper over 3 years: the 3-Year Bundle or the 1-Year Bundle?',
@@ -78,26 +87,52 @@ const jsonLd = {
       <a href="/">Home</a><span aria-hidden="true">/</span><span>Pricing</span>
     </nav>
 
-    <section class="zb-wrap zb-hero zb-hero--solo" aria-labelledby="pricing-page-title">
+    <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="pricing-page-title">
       <div class="zb-hero-top">
         <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine pricing for India</span>
         <h1 id="pricing-page-title" class="zb-h1">Restaurant Billing Machine <span class="zb-hl">Pricing</span> in India</h1>
-        <p id="pricing-summary" class="zb-lede"><strong>Key takeaway:</strong> The {PRODUCT_NAME} comes in two bundles with the same 58mm Bluetooth thermal printer: the 3-Year Bundle at {BUNDLE_3Y.priceText} (3 years of billing software) and the 1-Year Bundle at {BUNDLE_1Y.priceText} (12 months). {RENEWAL_POLICY} {NO_HARDWARE_TRIAL} Already have a printer? The software-only plan is {SOFTWARE_ONLY.perYear}, with a 14-day free trial.</p>
-        <p class="zb-lede"><strong>In plain language:</strong> A restaurant billing machine and billing software help a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
+        <PriceBadge alt="Zipla Billing Machine 58mm Bluetooth thermal printer included in both price bundles" />
         <div class="zb-btnrow">
           {BUNDLES.map((b, i) => (
             <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
           ))}
         </div>
+        <p class="zi-ask">Have a question first? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
+        <p id="pricing-summary" class="zb-lede"><strong>Key takeaway:</strong> The {PRODUCT_NAME} comes in two bundles with the same 58mm Bluetooth thermal printer: the 3-Year Bundle at {BUNDLE_3Y.priceText} (3 years of billing software) and the 1-Year Bundle at {BUNDLE_1Y.priceText} (12 months), {BUNDLE_1Y.underPerDayText}. {RENEWAL_POLICY} {NO_HARDWARE_TRIAL}</p>
+        <p class="zb-lede"><strong>In plain language:</strong> A restaurant billing machine and billing software help a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
         <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Free delivery across India. All listed prices are final.</p>
       </div>
-      <MachineBand seePricing={false} />
+      <MachineBand seePricing={false} imgAlt="Front view of the Zipla Billing Machine 58mm thermal printer sold in the 3-Year and 1-Year bundles" />
     </section>
 
     <OfferStrip />
     <OfferCard />
 
-    <section id="three-year-cost" class="zb-sec" aria-labelledby="three-year-cost-title">
+    <section id="price-per-day" class="zb-sec" aria-labelledby="price-per-day-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Daily cost</span>
+          <h2 id="price-per-day-title" class="zb-h2">What does the Zipla Billing Machine cost per day and per month?</h2>
+          <p class="zb-sec-p">Each bundle is one payment, not a monthly fee. Spread over the included software term, the 1-Year Bundle costs {BUNDLE_1Y.perDayText} a day: {BUNDLE_1Y.underPerDayText}, less than a cup of chai.</p>
+        </header>
+        <div class="zb-table-wrap">
+          <table class="zb-wf zb-wf--3">
+            <caption class="zi-caption">Zipla Billing Machine price per day and per month</caption>
+            <thead>
+              <tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Per day · per month</th></tr>
+            </thead>
+            <tbody>
+              {BUNDLES.map((b) => (
+                <tr><th scope="row">{b.short}<br /><small>printer + {b.softwareTerm} software</small></th><td><strong>{b.priceText}</strong></td><td>{b.perDayText}/day · {b.perMonthText}/month</td></tr>
+              ))}
+              <tr><th scope="row">Software renewal<br /><small>after the included term</small></th><td><strong>{RENEWAL.text}</strong>/year or <strong>{RENEWAL.threeYearText}</strong>/3 years</td><td>Billing software only. You keep the printer.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="three-year-cost" class="zb-sec zb-band" aria-labelledby="three-year-cost-title">
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Total cost</span>
@@ -114,7 +149,7 @@ const jsonLd = {
               <tr><th scope="row">{BUNDLE_3Y.name}</th><td>{BUNDLE_3Y.priceText} once: printer + 3 years of billing software.</td></tr>
               <tr><th scope="row">{BUNDLE_1Y.name} + 2 renewals</th><td>{BUNDLE_1Y.priceText} + {RENEWAL.text} + {RENEWAL.text} = {THREE_YEAR_COST_1Y_ROUTE_TEXT} over 3 years.</td></tr>
               <tr><th scope="row">3-year saving with the 3-Year Bundle</th><td>{THREE_YEAR_SAVING_TEXT}</td></tr>
-              <tr><th scope="row">After the included term</th><td>{RENEWAL.perYear} for the billing software, for either bundle.</td></tr>
+              <tr><th scope="row">After the included term</th><td>{RENEWAL_TERMS} for the billing software, for either bundle.</td></tr>
               <tr><th scope="row">Payment</th><td>{PAYMENT_POLICY} {CANCEL_POLICY}</td></tr>
               <tr><th scope="row">Delivery</th><td>{DELIVERY_POLICY}</td></tr>
               <tr><th scope="row">Setup</th><td>{SETUP_POLICY}.</td></tr>
@@ -124,41 +159,6 @@ const jsonLd = {
           </table>
         </div>
         <p class="zb-sec-p">Read the full <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and bundle comparison</a>, the <a href="/shipping-policy/">Shipping Policy</a> and the <a href="/refund-policy/">Refund Policy</a>.</p>
-      </div>
-    </section>
-
-    <section id="complete-plan" class="zb-sec zb-band" aria-labelledby="complete-plan-title">
-      <div class="zb-wrap zb-cols">
-        <div>
-          <span class="zb-kicker">Already have a printer?</span>
-          <h2 id="complete-plan-title" class="zb-h2">The software-only plan</h2>
-          <p class="zb-sec-p">The software-only plan is {SOFTWARE_ONLY.perYear}, {SOFTWARE_ONLY.forWho}. It runs the same Complete plan software that comes with both bundles. Test it with your own menu during the 14-day free trial before paying.</p>
-          <ul class="zb-chk">
-            <li>Counter billing and configured GST invoices</li>
-            <li>Cash, UPI and card payment tracking</li>
-            <li>Inventory with low-stock alerts and staff roles</li>
-            <li>Table QR ordering and Customer QR Home Ordering</li>
-            <li>Kitchen Display System and Bluetooth KOT auto-print</li>
-            <li>Sales analytics and day-close reports</li>
-          </ul>
-        </div>
-
-        <div class="zi-pcard" aria-label="Software-only plan price">
-          <div class="zi-pslip">
-            <span class="zi-ptitle">Software-only plan</span>
-            <div class="zi-prule" aria-hidden="true"></div>
-            <div class="zi-pbig"><span class="zi-pnum">{SOFTWARE_ONLY.priceText}</span> <small class="zi-punit">/ year</small></div>
-            <div class="zi-prule" aria-hidden="true"></div>
-            <p class="zi-prow">No printer included. Also the renewal price for both bundles.</p>
-            <div class="zi-prule" aria-hidden="true"></div>
-            <p class="zi-pnote">14-day free trial · No credit card required</p>
-            <div class="zi-pcta">
-              <a class="zb-btn zb-btn-gold zi-btn-md" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
-              <a class="zb-btn zb-btn-ghost zi-btn-md" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp →</a>
-            </div>
-          </div>
-          <div class="zi-pzig" aria-hidden="true"></div>
-        </div>
       </div>
     </section>
 
@@ -176,10 +176,10 @@ const jsonLd = {
               <tr><th scope="col">Item</th><th scope="col">Current term</th><th scope="col">What it covers</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">{BUNDLE_3Y.short}</th><td>{BUNDLE_3Y.priceText}</td><td>{BUNDLE_3Y.includes}. Bought online on Razorpay; no free trial.</td></tr>
-              <tr><th scope="row">{BUNDLE_1Y.short}</th><td>{BUNDLE_1Y.priceText}</td><td>{BUNDLE_1Y.includes}. Bought online on Razorpay; no free trial.</td></tr>
-              <tr><th scope="row">Renewal</th><td>{RENEWAL.perYear}</td><td>Billing software after a bundle's included term.</td></tr>
-              <tr><th scope="row">Software-only plan</th><td>{SOFTWARE_ONLY.perYear}</td><td>Billing software without a printer, with a 14-day free trial and no credit card required.</td></tr>
+              <tr><th scope="row">{BUNDLE_3Y.short}</th><td>{BUNDLE_3Y.priceText}</td><td>{BUNDLE_3Y.includes}. Bought online on Razorpay; no trial period.</td></tr>
+              <tr><th scope="row">{BUNDLE_1Y.short}</th><td>{BUNDLE_1Y.priceText}</td><td>{BUNDLE_1Y.includes}. Bought online on Razorpay; no trial period.</td></tr>
+              <tr><th scope="row">Renewal</th><td>{RENEWAL_TERMS}</td><td>Billing software after a bundle's included term.</td></tr>
+              <tr><th scope="row">Software-only plan</th><td>{SOFTWARE_ONLY.terms}</td><td>Billing software without a printer, for owners who already have one. Details at the end of this page.</td></tr>
               <tr><th scope="row">Setup</th><td>Included online</td><td>{SETUP_POLICY}.</td></tr>
               <tr><th scope="row">Tax</th><td>Final prices</td><td>{TAX_NOTE}</td></tr>
             </tbody>
@@ -188,23 +188,7 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="pricing-fit-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">Check fit before purchase</span>
-          <h2 id="pricing-fit-title" class="zb-h2">What should you test during the software-only free trial?</h2>
-          <p class="zb-sec-p">{TRIAL_SCOPE_NOTE} If you take the trial, test the steps your team actually performs during service.</p>
-        </header>
-        <ol class="zb-steps" aria-label="Four trial checks">
-          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Your menu</h3><p class="zb-steps-p">Add familiar items, prices and categories instead of judging the workflow only from a sample screen.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">One customer bill</h3><p class="zb-steps-p">Create a bill, mark cash, UPI or card and review the invoice output before a live shift.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Kitchen or QR flow</h3><p class="zb-steps-p">When relevant, test table QR ordering, Customer QR Home Ordering, KDS or Bluetooth KOT auto-print.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Day-close review</h3><p class="zb-steps-p">Check the sales analytics and day-close information that the owner or manager needs after service.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="zb-sec" aria-labelledby="pricing-audience-title">
+    <section class="zb-sec zb-band" aria-labelledby="pricing-audience-title">
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Built for Indian food businesses</span>
@@ -222,7 +206,7 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="pricing-interface-title">
+    <section class="zb-sec" aria-labelledby="pricing-interface-title">
       <div class="zb-wrap zb-cols">
         <div>
           <span class="zb-kicker">See the workflow context</span>
@@ -243,7 +227,58 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="pricing-faq-title">
+    <section id="complete-plan" class="zb-sec zb-band" aria-labelledby="complete-plan-title">
+      <div class="zb-wrap zb-cols">
+        <div>
+          <span class="zb-kicker">Already have a printer?</span>
+          <h2 id="complete-plan-title" class="zb-h2">The software-only plan</h2>
+          <p class="zb-sec-p">The software-only plan is {SOFTWARE_ONLY.terms}, {SOFTWARE_ONLY.forWho}. It runs the same Complete plan software that comes with both bundles. Test it with your own menu during the 14-day free trial before paying.</p>
+          <ul class="zb-chk">
+            <li>Counter billing and configured GST invoices</li>
+            <li>Cash, UPI and card payment tracking</li>
+            <li>Inventory with low-stock alerts and staff roles</li>
+            <li>Table QR ordering and Customer QR Home Ordering</li>
+            <li>Kitchen Display System and Bluetooth KOT auto-print</li>
+            <li>Sales analytics and day-close reports</li>
+          </ul>
+        </div>
+
+        <div class="zi-pcard" aria-label="Software-only plan price">
+          <div class="zi-pslip">
+            <span class="zi-ptitle">Software-only plan</span>
+            <div class="zi-prule" aria-hidden="true"></div>
+            <div class="zi-pbig"><span class="zi-pnum">{SOFTWARE_ONLY.priceText}</span> <small class="zi-punit">/ year</small></div>
+            <div class="zi-prule" aria-hidden="true"></div>
+            <p class="zi-prow">Or {SOFTWARE_ONLY.perThreeYears}. No printer included. Also the renewal price for both bundles.</p>
+            <div class="zi-prule" aria-hidden="true"></div>
+            <p class="zi-pnote">14-day free trial · No credit card required</p>
+            <div class="zi-pcta">
+              <a class="zb-btn zb-btn-gold zi-btn-md" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+              <a class="zb-btn zb-btn-ghost zi-btn-md" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp →</a>
+            </div>
+          </div>
+          <div class="zi-pzig" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="pricing-fit-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Check fit before purchase</span>
+          <h2 id="pricing-fit-title" class="zb-h2">What should you test during the software-only free trial?</h2>
+          <p class="zb-sec-p">{TRIAL_SCOPE_NOTE} If you take the trial, test the steps your team actually performs during service.</p>
+        </header>
+        <ol class="zb-steps" aria-label="Four trial checks">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Your menu</h3><p class="zb-steps-p">Add familiar items, prices and categories instead of judging the workflow only from a sample screen.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">One customer bill</h3><p class="zb-steps-p">Create a bill, mark cash, UPI or card and review the invoice output before a live shift.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Kitchen or QR flow</h3><p class="zb-steps-p">When relevant, test table QR ordering, Customer QR Home Ordering, KDS or Bluetooth KOT auto-print.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Day-close review</h3><p class="zb-steps-p">Check the sales analytics and day-close information that the owner or manager needs after service.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="pricing-faq-title">
       <div class="zb-wrap zb-faq-wrap">
         <header class="zb-faq-l">
           <span class="zb-kicker">Pricing questions</span>
@@ -261,7 +296,7 @@ const jsonLd = {
           {BUNDLES.map((b, i) => (
             <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
           ))}
-          <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
         </div>
       </div>
     </section>

@@ -4,7 +4,7 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, TRIAL_SCOPE_NOTE } from '../../lib/offer.js';
+import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, PAYMENT_POLICY_SHORT, ASK_WHATSAPP_URL } from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
@@ -13,8 +13,8 @@ import '../../styles/business.css';
 import '../../styles/inner.css';
 import '../../styles/reading.css';
 
-const title = "GST Invoice for Restaurant and Dhaba in India — Step by Step Guide 2026 | Zipla Billing Machine";
-const description = "General guide to restaurant and dhaba GST invoices in India — invoice fields, rate conditions, common billing risks, and what to verify before filing.";
+const title = "Dhaba & Restaurant GST Bill Format 2026 + 58mm Receipt Sample";
+const description = `Dhaba GST bill format for 2026: invoice fields, the 5% CGST + SGST split, composition bills and a 58mm receipt sample. Print it from ${BUNDLE_1Y.priceText}.`;
 const path = "/blog/restaurant-dhaba-gst-invoice-guide-2026/";
 const canonical = `https://zipla.in${path}`;
 const published = "2026-08-20";
@@ -53,6 +53,8 @@ const jsonLd = {
       "headline": "GST Invoice for Restaurant and Dhaba in India — Step by Step Guide 2026",
       "description": description,
       "url": canonical,
+      "mainEntityOfPage": { "@id": canonical },
+      "image": "https://zipla.in/images/hero-printer-billing-machine.webp",
       "datePublished": published,
       "dateModified": updated,
       "author": { "@id": ORG_ID },
@@ -65,7 +67,7 @@ const jsonLd = {
 };
 ---
 
-<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} ogType="article">
   <Header />
 
   <main class="zb-page">
@@ -87,7 +89,7 @@ const jsonLd = {
           <h1 class="zb-h1">GST Invoice for Restaurant and Dhaba in India — <span class="zb-hl">Step by Step Guide 2026</span></h1>
         <p class="zb-lede">Restaurants under the regular GST scheme generally issue tax invoices, while composition taxpayers use bills of supply. This guide explains the main invoice fields and GST questions to verify before filing.</p>
         </div>
-        <MachineCard />
+        <MachineCard imgAlt="Zipla Billing Machine 58mm thermal printer that prints dhaba and restaurant GST bills" />
       </header>
 
       <div class="zb-wrap zr-body">
@@ -123,6 +125,38 @@ const jsonLd = {
             <li><strong>Total invoice amount</strong> — Taxable value plus GST</li>
             <li><strong>Reverse-charge details</strong> — Include the applicable declaration where required by the current rules</li>
           </ol>
+
+          <h2 id="dhaba-bill-format">Dhaba Bill Format &amp; 58mm Thermal Receipt Sample</h2>
+          <p>Most dhabas print bills on a 58mm thermal roll. Below is a sample of a regular-scheme dhaba bill at 5% GST (2.5% CGST + 2.5% SGST, intra-state). The dhaba name, GSTIN and items are placeholders: replace them with your own details and the tax treatment that applies to you.</p>
+          <figure class="zi-receipt" aria-label="Sample 58mm dhaba GST bill">
+            <p class="zi-rc-c"><strong>TAX INVOICE</strong></p>
+            <p class="zi-rc-c">YOUR DHABA NAME</p>
+            <p class="zi-rc-c">Address, City, State</p>
+            <p class="zi-rc-c">GSTIN: your 15-digit GSTIN</p>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row"><span>Bill No: 0142</span><span>Table 4</span></div>
+            <div class="zi-rc-row"><span>Date: DD-MM-YYYY</span><span>19:45</span></div>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row"><span>Dal Makhani x1</span><span>180.00</span></div>
+            <div class="zi-rc-row"><span>Tandoori Roti x4</span><span>60.00</span></div>
+            <div class="zi-rc-row"><span>Shahi Paneer x1</span><span>220.00</span></div>
+            <div class="zi-rc-row"><span>Sweet Lassi x2</span><span>100.00</span></div>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row"><span>Taxable value</span><span>560.00</span></div>
+            <div class="zi-rc-row"><span>CGST 2.5%</span><span>14.00</span></div>
+            <div class="zi-rc-row"><span>SGST 2.5%</span><span>14.00</span></div>
+            <div class="zi-rc-row zi-rc-tot"><span>TOTAL</span><span>588.00</span></div>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row"><span>Paid by</span><span>UPI</span></div>
+            <p class="zi-rc-c">Thank you, visit again</p>
+          </figure>
+          <h3>What changes for a composition or non-GST dhaba?</h3>
+          <ul>
+            <li><strong>Composition dhaba:</strong> print “BILL OF SUPPLY” instead of “TAX INVOICE”, add the line “Composition taxable person, not eligible to collect tax on supplies”, and leave out the CGST and SGST lines.</li>
+            <li><strong>Dhaba not registered under GST:</strong> do not print a GSTIN or tax lines. A plain bill with the items, total and payment mode is the usual format.</li>
+            <li><strong>Parcel orders:</strong> the same format works. Print “Parcel” where the table number goes.</li>
+          </ul>
+          <p>The <a href="/zipla-billing-machine/">Zipla Billing Machine</a> prints bills like this on its 58mm Bluetooth thermal receipt printer from an Android phone, using the business details and tax rates you configure. See how it fits a highway or city dhaba on the <a href="/dhaba-billing-software/">dhaba billing software</a> page.</p>
 
           <h2>Common GST Billing Mistakes Restaurants Make</h2>
           <p>These errors are common in manual billing setups and create problems during GSTR-1 filing or GST audits:</p>
@@ -188,13 +222,13 @@ const jsonLd = {
         <div class="zb-wrap zb-sec zb-demo">
           <div class="zb-demo-l">
             <h2 class="zb-demo-h">GST Invoice Workflows for Your Restaurant</h2>
-            <p class="zb-demo-p">Zipla Billing Machine is designed to support configured invoice workflows with business details, tax fields and invoice numbering. Verify your tax configuration and invoice output against the current GST requirements. 3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {TRIAL_SCOPE_NOTE}</p>
+            <p class="zb-demo-p">Zipla Billing Machine is designed to support configured invoice workflows with business details, tax fields and invoice numbering. Verify your tax configuration and invoice output against the current GST requirements. 3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY_SHORT}.</p>
           </div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
               <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
             ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
           </div>
         </div>
       </section>

@@ -5,8 +5,8 @@ import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
 import { buyAttrs,
-  BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, PRICE_ANSWER, TRIAL_ANSWER, PRINTER_COMPAT, IPHONE_NOTE,
-  OFFLINE_NOTE, PAYMENT_POLICY, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT,
+  BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, RENEWAL_TERMS, BUNDLE_PRICE_ANSWER, NO_HARDWARE_TRIAL, PRINTER_COMPAT, IPHONE_NOTE,
+  OFFLINE_NOTE, PAYMENT_POLICY, PAYMENT_POLICY_SHORT, THREE_YEAR_COST_1Y_ROUTE_TEXT, THREE_YEAR_SAVING_TEXT, ASK_WHATSAPP_URL,
 } from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
@@ -16,16 +16,18 @@ import '../../styles/business.css';
 import '../../styles/inner.css';
 import '../../styles/reading.css';
 
-const title = 'Restaurant Billing Software Price in India: What to Check Before Buying | Zipla Billing Machine';
-const description = `A practical guide to comparing restaurant billing software prices in India, with current Zipla Billing Machine prices (${BUNDLE_3Y.priceText} and ${BUNDLE_1Y.priceText} bundles): billing, QR ordering, kitchen workflows, printing and support.`;
+const title = 'Restaurant Billing Software Price in India: Under ₹500/Month';
+const headline = 'Restaurant Billing Software Price in India: What to Check Before Buying';
+const description = `Restaurant billing software price in India under ₹500/month: ${BUNDLE_1Y.priceText} for year 1 (${BUNDLE_1Y.perMonthText}/month) or ${BUNDLE_3Y.priceText} for 3 years (${BUNDLE_3Y.perMonthText}/month), printer included.`;
 const path = '/blog/restaurant-pos-software-price-india/';
 const canonical = `https://zipla.in${path}`;
 const published = '2026-09-22';
 const updated = pageDate(path);
 
 const faqs = [
-  { question: 'How much does Zipla Billing Machine cost in India?', answer: PRICE_ANSWER },
-  { question: 'Can I test a restaurant POS before paying?', answer: TRIAL_ANSWER },
+  { question: 'How much does Zipla Billing Machine cost in India?', answer: BUNDLE_PRICE_ANSWER },
+  { question: 'Is there restaurant billing software under ₹500 a month?', answer: `Yes. The Zipla Billing Machine 1-Year Bundle costs ${BUNDLE_1Y.priceText}, which is ${BUNDLE_1Y.perMonthText} a month (${BUNDLE_1Y.perDayText} a day) for the 58mm Bluetooth printer and 12 months of software. The 3-Year Bundle costs ${BUNDLE_3Y.priceText}, which is ${BUNDLE_3Y.perMonthText} a month over 3 years. Both are paid once, not monthly.` },
+  { question: 'Can I try the billing machine before paying?', answer: `${NO_HARDWARE_TRIAL} Ask any question on WhatsApp before you buy, and check the workflow points in this guide against your own counter.` },
   { question: 'What should I test besides the price?', answer: 'Test one real bill, payment marking, GST invoice output, relevant printing, QR ordering or kitchen handoff, and the owner review needed after service.' },
 ];
 
@@ -34,13 +36,13 @@ const jsonLd = {
   '@graph': [
     webPageNode({ path, name: title, description }),
     breadcrumbNode(path, [['Blog', '/blog/'], ['Restaurant Billing Software Price in India', path]]),
-    { '@type': 'Article', '@id': `${canonical}#article`, headline: title, description, url: canonical, datePublished: published, dateModified: updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
+    { '@type': 'Article', '@id': `${canonical}#article`, headline, description, url: canonical, mainEntityOfPage: { '@id': canonical }, image: 'https://zipla.in/images/hero-printer-billing-machine.webp', datePublished: published, dateModified: updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
     faqNode(path, faqs),
   ],
 };
 ---
 
-<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} ogType="article">
   <Header />
   <main class="zb-page">
     <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>Restaurant POS Pricing</span></nav>
@@ -50,16 +52,26 @@ const jsonLd = {
         <div class="zm-hero-top">
           <p class="zr-meta"><span class="zr-tag">Buying guide</span></p>
           <h1 class="zb-h1">Restaurant Billing Software Price in India: <span class="zb-hl">What to Check Before Buying</span></h1>
-        <p class="zb-lede"><strong>Short answer:</strong> Compare restaurant billing software on the workflow it supports, not only the displayed price. Check billing, GST invoice output, payment marking, relevant kitchen or QR features, printing, trial terms and support before you commit.</p>
+        <p class="zb-lede"><strong>Short answer:</strong> Yes, you can get restaurant billing with a printer for under ₹500 a month. The Zipla Billing Machine costs {BUNDLE_1Y.priceText} for year 1, which is {BUNDLE_1Y.perMonthText} a month ({BUNDLE_1Y.underPerDayText}), or {BUNDLE_3Y.priceText} for 3 years, which is {BUNDLE_3Y.perMonthText} a month. Still compare billing, GST bills, payments, printing and support before you buy.</p>
         <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time> · For Indian restaurant, café, QSR, bakery, sweet-shop and dhaba owners.</p>
         </div>
-        <MachineCard />
+        <MachineCard imgAlt="Zipla Billing Machine 58mm thermal printer included in the restaurant billing software price" />
       </header>
 
       <div class="zb-wrap zr-body">
         <div class="zr-read">
         <p>Restaurant POS pricing in India can look simple until you compare what a plan actually lets your team do during a busy service. A low annual price is not useful if the workflow does not fit your menu, payment modes, printer or kitchen handoff.</p>
         <p>This guide gives a practical way to compare a restaurant POS before buying. It uses current Zipla Billing Machine plan facts where stated and avoids treating a feature list as proof of a business result.</p>
+
+        <h2>Restaurant billing software under ₹500 a month: the exact math</h2>
+        <p>Both bundles include the 58mm Bluetooth thermal printer and the billing software. You pay once; there is no monthly bill. Spread over the software term, this is what each costs:</p>
+        <div class="zb-table-wrap"><table class="zb-wf zb-wf--3"><caption class="zi-caption">Zipla Billing Machine cost per month and per day</caption><thead><tr><th scope="col">Plan</th><th scope="col">You pay</th><th scope="col">Per month · per day</th></tr></thead><tbody>
+          {BUNDLES.map((b) => (
+            <tr><th scope="row">{b.short}</th><td>{b.priceText} once (printer + {b.softwareTerm} software)</td><td>{b.perMonthText}/month · {b.perDayText}/day</td></tr>
+          ))}
+          <tr><th scope="row">Renewal after the term</th><td>{RENEWAL_TERMS}</td><td>Software only; you keep the printer</td></tr>
+        </tbody></table></div>
+        <p>So the answer to “billing software under ₹500 per month” is yes, with hardware included. See the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications</a> or the full <a href="/pricing/">price page</a>.</p>
 
         <h2>What should a restaurant POS price include?</h2>
         <p>Start by writing down the steps your team performs every day. A useful comparison should make these questions easy to answer:</p>
@@ -74,8 +86,8 @@ const jsonLd = {
 
         <h2>What is Zipla Billing Machine pricing?</h2>
         <p>Zipla Billing Machine is sold as two hardware bundles with the same 58mm Bluetooth thermal printer, plus a software-only plan for owners who already have a compatible printer:</p>
-        <div class="zr-fact"><strong>{BUNDLE_3Y.short}: {BUNDLE_3Y.priceText}</strong><span>{BUNDLE_1Y.short}: {BUNDLE_1Y.priceText}</span><span>Renewal and software-only plan: {RENEWAL.perYear}</span></div>
-        <p>Over 3 years, the 1-Year Bundle plus two renewals costs {THREE_YEAR_COST_1Y_ROUTE_TEXT}; the 3-Year Bundle costs {BUNDLE_3Y.priceText}, saving {THREE_YEAR_SAVING_TEXT}. {PAYMENT_POLICY} Only the software-only plan has a 14-day free trial (no credit card required); the hardware bundles have no free trial.</p>
+        <div class="zr-fact"><strong>{BUNDLE_3Y.short}: {BUNDLE_3Y.priceText}</strong><span>{BUNDLE_1Y.short}: {BUNDLE_1Y.priceText}</span><span>Renewal and software-only plan: {RENEWAL_TERMS}</span></div>
+        <p>Over 3 years, the 1-Year Bundle plus two renewals costs {THREE_YEAR_COST_1Y_ROUTE_TEXT}; the 3-Year Bundle costs {BUNDLE_3Y.priceText}, saving {THREE_YEAR_SAVING_TEXT}. {PAYMENT_POLICY} {NO_HARDWARE_TRIAL}</p>
         <p>The same Complete plan software comes with both bundles. It covers counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports. See the <a href="/zipla-billing-machine/">Zipla Billing Machine bundle comparison</a> and the full <a href="/pricing/">pricing page</a> for the current terms.</p>
 
         <h2>Seven checks to make before choosing</h2>
@@ -97,12 +109,12 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy a Zipla Billing Machine online</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy a Zipla Billing Machine online</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText} ({BUNDLE_1Y.underPerDayText}). {PAYMENT_POLICY_SHORT}.</p></div>
           <div class="zb-demo-r">
             {BUNDLES.map((b, i) => (
               <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
             ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
           </div>
         </div>
       </section>

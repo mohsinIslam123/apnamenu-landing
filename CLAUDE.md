@@ -18,14 +18,16 @@ banned words, stale promises, robots.txt and sitemaps. Fix the source, never the
 - Every price, bundle, policy sentence and WhatsApp link comes from `src/lib/offer.js`. Never hardcode ₹ amounts in pages.
 - Bundles: 3-Year ₹11,999 (always shown first), 1-Year ₹4,999. Same 58mm Bluetooth printer, box and 1-year motherboard warranty.
   Only exception: the Homepage Hero shows 1-Year left (primary) and 3-Year right (secondary), and its price slip lists only the 1-Year row. Each button's label, URL and `data-bundle` come from one bundle object in `offer.js` and move together. `verify-geo.mjs` enforces this order for `data-cta-location="hero"` on `/` only.
-- Software renewal and software-only plan: ₹4,999/year. There is no ₹11,999 software-only or renewal price.
+- Software renewal and software-only plan: ₹3,999/year or ₹9,999 for 3 years (`RENEWAL_TERMS`, since 16 Dec 2026).
+  ₹4,999 is only the 1-Year Bundle. There is no ₹11,999 or ₹4,999 software-only or renewal price.
 - Hardware bundles are bought by direct Razorpay full-payment checkout on the website (`RAZORPAY_3YR_URL` for ₹11,999,
   `RAZORPAY_1YR_URL` for ₹4,999; two different fixed-price pages that also collect the delivery address). No free trial on hardware.
   NEVER publish a booking token, a packaging-video payment split or "book on WhatsApp" for hardware: any such arrangement is
   private and offline. WhatsApp links are for pre-sale questions and support only.
 - Every Buy link spreads `buyAttrs(b, location)` (GA4 `buy_now_click`; chat links send `whatsapp_click`) and has
   `target="_blank" rel="noopener noreferrer"`. Cancellation wording is `CANCEL_POLICY`, verbatim.
-- 14-day free trial (no credit card required) is for the software-only plan only.
+- 14-day free trial (no credit card required) is for the software-only plan only. Hardware wording is `NO_HARDWARE_TRIAL`.
+  The product page, sweet-shop page and blog posts carry no trial wording; `/pricing/` keeps it in its bottom sections only.
 - Setup: guided online setup included; optional Delhi NCR in-person visit at ₹1,999.
 - Software: Android and Windows; 58mm/80mm printers via Bluetooth or USB. Bluetooth printing is not supported on iPhone.
 - Offline billing works only after the menu loads; UPI/Razorpay need internet; no full multi-device offline sync.
