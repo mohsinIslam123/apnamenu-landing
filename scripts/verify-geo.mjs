@@ -14,6 +14,8 @@ const WA_PREFIX = 'https://wa.me/917817851009?text=';
 const RELEASE_DATE = '2026-12-04';
 // Renewal and software-only price change (₹3,999/year or ₹9,999 for 3 years): pages whose prices changed carry this date.
 const RENEWAL_PRICE_DATE = '2026-12-16';
+// Hardware-first landing pages (Sprint 2). Each owns its own search intent; see the "hardware landing pages" section below.
+const HARDWARE_PAGES = ['/bluetooth-mini-billing-machine/', '/small-shop-billing-machine/', '/restaurant-billing-machine/'];
 
 const failures = [];
 const fail = (check, message) => failures.push(`[${check}] ${message}`);
@@ -131,7 +133,7 @@ function graphNodes(html) {
 const typeOf = (node) => [].concat(node['@type'] || []).join(',');
 
 // ---------- 1. static content, summaries and FAQs ----------
-const KEY_PAGES = ['/', '/zipla-billing-machine/', '/pricing/', '/cafe-pos-software/'];
+const KEY_PAGES = ['/', '/zipla-billing-machine/', '/pricing/', '/cafe-pos-software/', ...HARDWARE_PAGES];
 for (const p of KEY_PAGES) {
   check();
   const html = pages.get(p);
@@ -312,7 +314,7 @@ for (const [p, html] of pages) {
   const first3 = order.indexOf('3yr_11999'); const first1 = order.indexOf('1yr_4999');
   if (first3 !== -1 && first1 !== -1 && first1 < first3) fail('checkout', `${p} lists the 1-Year Buy link before the 3-Year one`);
   const seen3 = first3 !== -1 || heroOrder.includes('3yr_11999'); const seen1 = first1 !== -1 || heroOrder.includes('1yr_4999');
-  if (['/', '/pricing/', '/zipla-billing-machine/'].includes(p) && (!seen3 || !seen1)) fail('checkout', `${p} must have a Buy link for both bundles`);
+  if (['/', '/pricing/', '/zipla-billing-machine/', ...HARDWARE_PAGES].includes(p) && (!seen3 || !seen1)) fail('checkout', `${p} must have a Buy link for both bundles`);
   if (p === '/' && heroOrder.join(',') !== '1yr_4999,3yr_11999') fail('checkout', `/ Hero must have exactly two Buy links, 1-Year (left) then 3-Year (right); found: ${heroOrder.join(', ') || 'none'}`);
   // Click tracking script (inline in every page): buy_now_click for Buy links, whatsapp_click for chat links, nothing from the old flow.
   check();
@@ -550,6 +552,108 @@ for (const p of ['/', '/pricing/', '/faq/']) {
   if (!(pages.get(p) || '').includes('href="/zipla-billing-machine/"')) fail('links', `${p} does not link to /zipla-billing-machine/`);
 }
 
+// ---------- 7b. hardware landing pages (Sprint 2) ----------
+// Three buyer-specific pages for the same machine. They must be indexable, carry their own metadata, one H1, the Product schema with both
+// offers, a visible 5-question FAQ that matches the FAQPage markup, and the hero a phone shows first: H1, printer photo, price, Buy links.
+{
+  const HW_BANNED = [
+    [/\bfree trial\b/i, '"free trial"'], [/\b1[45]-day\b/i, '"14-day" or "15-day"'], [/(?:₹|Rs\.?)\s?1,?500\b/i, 'the old 1500 price'],
+    [/\bcancel alert\b/i, '"Cancel Alert" (not a live feature)'], [/guru\.mohsin/i, 'a private email address'],
+    [/\b(?:revolutioni[sz]\w*|seamless(?:ly)?|game[- ]?changer|elevat(?:e|es|ed|ing)|cutting[- ]edge|state[- ]of[- ]the[- ]art)\b/i, 'an AI cliché'],
+  ];
+  const sectionOf = (html, from, to) => { const i = html.indexOf(from); const j = html.indexOf(to, i); return i === -1 ? '' : html.slice(i, j === -1 ? undefined : j); };
+  const refTitles = new Map(['/', '/zipla-billing-machine/', '/pricing/', '/restaurant-pos-software/'].map((rp) => [rp, (((pages.get(rp) || '').match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').trim()]));
+  const heroAlts = new Map();
+  for (const p of HARDWARE_PAGES) {
+    const html = pages.get(p);
+    check();
+    if (!html) { fail('hardware-pages', `${p} is missing from dist`); continue; }
+    const text = visibleText(html);
+    const mainHtml = sectionOf(html, '<main', '</main>');
+    const title = decodeEntities(((html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')).trim();
+    const metaTag = tagsOf(html, 'meta').find((t) => /\sname="description"/i.test(t)) || '';
+    const desc = (attr(metaTag, 'content') || '').trim();
+    if (title.length < 50 || title.length > 62) fail('hardware-pages', `${p} title is ${title.length} characters (50 to 62 required): "${title}"`);
+    if (desc.length < 135 || desc.length > 158) fail('hardware-pages', `${p} meta description is ${desc.length} characters (135 to 158 required): "${desc}"`);
+    for (const [rp, rt] of refTitles) if (rt && title === decodeEntities(rt)) fail('hardware-pages', `${p} reuses the title of ${rp}`);
+    if (tagsOf(html, 'h1').length !== 1) fail('hardware-pages', `${p} must have exactly one <h1>, found ${tagsOf(html, 'h1').length}`);
+    for (const need of ['og:title', 'og:description', 'og:image', 'og:url', 'og:type']) if (!tagsOf(html, 'meta').some((t) => new RegExp(`\\sproperty="${need}"`, 'i').test(t))) fail('hardware-pages', `${p} lacks <meta property="${need}">`);
+    for (const need of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) if (!tagsOf(html, 'meta').some((t) => new RegExp(`\\sname="${need}"`, 'i').test(t))) fail('hardware-pages', `${p} lacks <meta name="${need}">`);
+
+    // Hero: the price badge photo is eager with high priority and fixed size, its alt is unique to the page, and "Under ₹14/day" is shown.
+    const badge = tagsOf(html, 'img').find((t) => /\bzi-pb-img\b/.test(t));
+    if (!badge) fail('hardware-pages', `${p} has no price-badge photo (.zi-pb-img)`);
+    else {
+      const alt = attr(badge, 'alt') || '';
+      if (!alt || !attr(badge, 'width') || !attr(badge, 'height') || attr(badge, 'loading') !== 'eager' || attr(badge, 'fetchpriority') !== 'high') fail('hardware-pages', `${p} hero photo needs alt, width, height, loading="eager" and fetchpriority="high": ${badge}`);
+      if (heroAlts.has(alt)) fail('hardware-pages', `${p} hero photo alt duplicates ${heroAlts.get(alt)}`); else heroAlts.set(alt, p);
+    }
+    if (!text.includes('Under ₹14/day')) fail('hardware-pages', `${p} does not show "Under ₹14/day"`);
+    const heroBuy = tagsOf(html, 'a').filter((t) => isCheckoutHref(attr(t, 'href') || '') && attr(t, 'data-cta-location') === 'hero').map((t) => attr(t, 'data-bundle'));
+    if (heroBuy.join(',') !== '3yr_11999,1yr_4999') fail('hardware-pages', `${p} hero needs a Buy link for the 3-Year then the 1-Year Bundle, found: ${heroBuy.join(', ') || 'none'}`);
+    if (html.indexOf('zb-hero-top') === -1 || !/class="[^"]*\bzb-hero--textfirst\b/.test(html)) fail('hardware-pages', `${p} must use the zb-hero--textfirst hero`);
+    for (const t of tagsOf(html, 'img')) {
+      const src = attr(t, 'src') || '';
+      if (src.startsWith('/') && !resolveInDist(src.split(/[?#]/)[0])) fail('hardware-pages', `${p} image ${src} is not in dist`);
+      if (!attr(t, 'alt') || !attr(t, 'width') || !attr(t, 'height')) fail('hardware-pages', `${p} <img> needs alt, width and height: ${t}`);
+    }
+
+    // FAQ: exactly 5 visible questions, matching the FAQPage markup 1-to-1.
+    const faqNodes = graphNodes(html).filter((n) => typeOf(n) === 'FAQPage');
+    const detailCount = (mainHtml.match(/<details\b/gi) || []).length;
+    if (faqNodes.length !== 1 || (faqNodes[0].mainEntity || []).length !== 5 || detailCount !== 5) fail('hardware-pages', `${p} needs 1 FAQPage with 5 questions and 5 visible <details>; found ${faqNodes.length} FAQPage, ${faqNodes[0] ? (faqNodes[0].mainEntity || []).length : 0} questions, ${detailCount} <details>`);
+
+    // JSON-LD: Product with both offers, FAQPage, BreadcrumbList, WebPage; no return-policy markup, no ratings (the generic JSON-LD check forbids those).
+    const types = graphNodes(html).map(typeOf);
+    for (const need of ['Product', 'FAQPage', 'BreadcrumbList', 'WebPage', 'Organization']) if (!types.includes(need)) fail('hardware-pages', `${p} JSON-LD lacks a ${need} node`);
+    const product = graphNodes(html).find((n) => typeOf(n) === 'Product');
+    for (const o of product ? [].concat(product.offers || []) : []) {
+      if (o.priceValidUntil !== '2027-12-31' || o.itemCondition !== 'https://schema.org/NewCondition') fail('hardware-pages', `${p} Offer ${o.price} needs priceValidUntil 2027-12-31 and NewCondition`);
+    }
+    const ldRaw = jsonLdBlocks(html).join('\n');
+    // Language scans read every JSON-LD node except the site-wide Organization, whose alternateName "Zipla POS" is required (Play Store app name).
+    const ldPage = graphNodes(html).filter((n) => typeOf(n) !== 'Organization').map((n) => JSON.stringify(n)).join('\n');
+    if (/MerchantReturnPolicy|hasMerchantReturnPolicy/.test(ldRaw)) fail('hardware-pages', `${p} JSON-LD must not contain MerchantReturnPolicy`);
+    const page = graphNodes(html).find((n) => typeOf(n) === 'WebPage');
+    if (!page || page.dateModified !== RENEWAL_PRICE_DATE || page.url !== `${SITE}${p}`) fail('hardware-pages', `${p} WebPage needs url ${SITE}${p} and dateModified ${RENEWAL_PRICE_DATE}`);
+
+    // Language: no trial wording, no AI clichés, no private contact, no "POS" in the page body, in metadata, alt text or JSON-LD.
+    const alts = tagsOf(html, 'img').map((t) => attr(t, 'alt') || '');
+    for (const [re, label] of HW_BANNED) {
+      for (const [where, value] of [['text', text], ['title', title], ['meta description', desc], ['JSON-LD', ldPage], ...alts.map((a) => ['img alt', a])]) {
+        const m = value.match(re);
+        if (m) fail('hardware-pages', `${p} ${where} contains ${label}: "${m[0]}"`);
+      }
+    }
+    for (const [where, value] of [['body', visibleText(mainHtml)], ['title', title], ['meta description', desc], ['JSON-LD', ldPage], ...alts.map((a) => ['img alt', a])]) {
+      if (/\bPOS\b/.test(value)) fail('hardware-pages', `${p} ${where} uses "POS"; call the product Zipla Billing Machine, Zipla Billing Software or Simple Billing System`);
+    }
+
+    // Links: back to the product page and to Pricing, plus the two sibling landing pages.
+    for (const need of ['/zipla-billing-machine/', '/pricing/', ...HARDWARE_PAGES.filter((hp) => hp !== p)]) {
+      if (!mainHtml.includes(`href="${need}"`)) fail('links', `${p} <main> does not link to ${need}`);
+    }
+    // Shared pricing cards stay marked so audits can tell page copy from the shared offer block.
+    if (!mainHtml.includes('data-shared-offer')) fail('hardware-pages', `${p} lacks the data-shared-offer wrapper around the bundle cards`);
+  }
+  // Inbound links: Home and the product page link to all three; the restaurant workflow page points to the restaurant landing page.
+  for (const from of ['/', '/zipla-billing-machine/']) {
+    check();
+    for (const hp of HARDWARE_PAGES) if (!(pages.get(from) || '').includes(`href="${hp}"`)) fail('links', `${from} does not link to ${hp}`);
+  }
+  check();
+  if (!(pages.get('/restaurant-pos-software/') || '').includes('href="/restaurant-billing-machine/"')) fail('links', '/restaurant-pos-software/ does not link to /restaurant-billing-machine/');
+  // The existing restaurant workflow page keeps its Title and H1 (its keywords are not handed over to the new landing page).
+  check();
+  {
+    const rp = pages.get('/restaurant-pos-software/') || '';
+    const rpTitle = decodeEntities(((rp.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')).trim();
+    const rpH1 = visibleText((rp.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
+    if (rpTitle !== 'Restaurant Billing Machine for India: POS Billing, KDS & QR | Zipla') fail('hardware-pages', `/restaurant-pos-software/ Title changed: "${rpTitle}"`);
+    if (rpH1 !== 'Restaurant Billing Machine for India') fail('hardware-pages', `/restaurant-pos-software/ H1 changed: "${rpH1}"`);
+  }
+}
+
 // ---------- 8. robots.txt and sitemaps ----------
 {
   check();
@@ -587,7 +691,7 @@ for (const p of ['/', '/pricing/', '/faq/']) {
       }
     }
     const validIso = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2}))?$/.test(v) && !Number.isNaN(Date.parse(v));
-    for (const p of ['/zipla-billing-machine/', '/cafe-pos-software/']) {
+    for (const p of ['/zipla-billing-machine/', '/cafe-pos-software/', ...HARDWARE_PAGES]) {
       const url = `${SITE}${p}`;
       if (!lastmods.has(url)) fail('sitemap', `${url} is not in the sitemaps`);
       else if (!validIso(lastmods.get(url))) fail('sitemap', `${url} has no valid ISO lastmod (${lastmods.get(url)})`);

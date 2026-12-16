@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+import OfferCard from '../components/OfferCard.jsx';
+import FaqList from '../components/FaqList.jsx';
+import PriceBadge from '../components/PriceBadge.jsx';
+import { buyAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL_TERMS, RENEWAL_POLICY, CANCEL_POLICY, DELIVERY_POLICY, WARRANTY_POLICY,
+  SETUP_POLICY, IPHONE_NOTE, PRINTER_COMPAT, ASK_WHATSAPP_URL,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
+import '../index.css';
+import '../styles/machine-m.css';
+import '../styles/business.css';
+import '../styles/inner.css';
+import '../styles/hardware-landing.css';
+
+const path = '/bluetooth-mini-billing-machine/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
+const title = `Bluetooth Mini Billing Machine, No Computer | ${BUNDLE_1Y.priceText}`;
+const description = `${PRODUCT_NAME}: a portable Bluetooth billing machine. A 58mm thermal printer pairs with your Android phone, no computer. ${BUNDLE_1Y.priceText}, ${BUNDLE_1Y.underPerDayText}.`;
+
+const summary = `${PRODUCT_NAME} is a mini billing machine for the counter: a 58mm Bluetooth thermal receipt printer that pairs with your Android phone, so the phone is the billing screen. Select items, mark Cash or UPI and tap Print. The receipt comes out in 2–3 seconds. No computer, monitor or keyboard is needed.`;
+
+const faqs = [
+  {
+    question: 'How do I pair the Bluetooth printer with my phone?',
+    answer: 'Charge the printer and switch it on, open the Bluetooth settings on your Android phone and pair with the printer, then select it inside the billing screen. You pair once. The guided online setup that comes with the bundle walks you through pairing the printer and loading your menu.',
+  },
+  {
+    question: 'Does this Bluetooth billing machine work offline after the menu loads?',
+    answer: 'Yes. Load your menu once while the phone has internet. After that, bills can be created and printed without a connection. UPI and Razorpay online payments still need internet, because the restaurant connects its own Razorpay account, and full multi-device offline sync is not included.',
+  },
+  {
+    question: 'Does a QR code print on the bill?',
+    answer: 'No review QR code is printed on paper bills. Table QR ordering is separate from the printed bill: customers scan a QR code, see the menu and place the order. After a Table QR or Customer Home QR order is completed, the customer is prompted to leave a Google Review. For UPI payments at the counter, mark the bill as UPI so the day-close report totals Cash and UPI separately.',
+  },
+  {
+    question: 'Where do I buy 58mm paper rolls for the printer?',
+    answer: 'Standard 58mm thermal paper rolls, sold at local stationery shops and online. The printer needs no ink or cartridge. Two sample rolls come in the box, so you can print your first bills straight away.',
+  },
+  {
+    question: 'Do I need a computer or PC to run this billing machine?',
+    answer: `No. An Android smartphone or tablet and the 58mm printer are enough. If you already own a Windows PC or laptop, the billing software runs there too and prints to ${PRINTER_COMPAT}. ${IPHONE_NOTE}`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webPageNode({ path, name: title, description, about: { '@id': PRODUCT_ID } }),
+    breadcrumbNode(path, [['Bluetooth Mini Billing Machine', path]]),
+    faqNode(path, faqs),
+  ],
+};
+---
+
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} includeProductSchema>
+  <Header />
+
+  <main class="zb-page">
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Bluetooth Mini Billing Machine</span>
+    </nav>
+
+    <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="btm-title">
+      <div class="zb-hero-top">
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Portable counter setup</span>
+        <h1 id="btm-title" class="zb-h1">Bluetooth Mini Billing Machine, No Computer Needed</h1>
+        <PriceBadge alt="Zipla Billing Machine, a compact 58mm Bluetooth thermal receipt printer that prints bills from an Android phone without a computer" />
+        <div class="zb-btnrow">
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
+          ))}
+        </div>
+        <p class="zi-ask">Have a question first? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
+        <p id="btm-summary" class="zb-lede">{summary}</p>
+        <ul class="zb-ticks" aria-label="What the mini billing machine needs">
+          <li>Android phone or tablet</li>
+          <li>Pairs over Bluetooth</li>
+          <li>Offline after the menu loads</li>
+        </ul>
+      </div>
+      <figure class="zl-vis">
+        <div class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-payment.webp" alt="Zipla Billing Software payment screen on an Android phone showing Dine-In, Takeaway and Delivery order types and Cash, UPI and Card buttons" width="585" height="1186" loading="eager" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Zipla Billing Software</strong><span>Actual payment screen on an Android phone</span></figcaption>
+        </div>
+      </figure>
+    </section>
+
+    <section class="zb-facts" aria-label="Bluetooth mini billing machine at a glance">
+      <div class="zb-wrap zb-chips">
+        <div class="zb-chip"><strong>Phone is the screen</strong><span>Bill from the Android phone you already own.</span></div>
+        <div class="zb-chip"><strong>Receipt in 2–3 seconds</strong><span>Counted from the tap on Print.</span></div>
+        <div class="zb-chip"><strong>6 to 8 hours of battery</strong><span>Printer battery backup, so a power cut does not stop billing.</span></div>
+        <div class="zb-chip"><strong>No ink, no cartridge</strong><span>Standard 58mm thermal paper rolls only.</span></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="btm-nopc-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Why no computer is needed</span>
+          <h2 id="btm-nopc-title" class="zb-h2">Why does a Bluetooth billing machine need no computer?</h2>
+          <p class="zb-sec-p">A traditional counter usually means a PC, a monitor, a keyboard and a receipt printer. The mini billing machine moves the billing screen to your Android phone and the paper to a Bluetooth printer. Nothing else sits on the desk.</p>
+        </header>
+        <div class="zl-vs">
+          <div class="zl-vs-col">
+            <h3 class="zb-h3">A computer-based counter usually needs</h3>
+            <ul class="zb-chk">
+              <li>A desktop or laptop that stays on all day</li>
+              <li>A monitor and keyboard on a fixed desk</li>
+              <li>A receipt printer connected to that computer</li>
+              <li>Mains power or a backup supply (UPS) to keep the computer running in a power cut</li>
+            </ul>
+          </div>
+          <div class="zl-vs-col zl-vs-col--us">
+            <h3 class="zb-h3">This portable billing machine needs</h3>
+            <ul class="zb-chk">
+              <li>An Android phone or tablet you already own</li>
+              <li>The 58mm Bluetooth printer, charged and switched on</li>
+              <li>One Bluetooth pairing, done with the guided online setup</li>
+              <li>Internet only to load the menu, and for UPI and Razorpay online payments</li>
+            </ul>
+          </div>
+        </div>
+        <p class="zb-sec-p">Already own a Windows PC or laptop? The same software runs there. iPhone is the one phone it does not suit: {IPHONE_NOTE}</p>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="btm-flow-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">3-step counter flow</span>
+          <h2 id="btm-flow-title" class="zb-h2">What does one bill look like on the phone?</h2>
+        </header>
+        <ol class="zb-steps zl-steps3" aria-label="Three steps from first item to printed receipt">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Select items</h3><p class="zb-steps-p">Open the New Order screen, search an item or tap Add on the menu list you loaded.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Mark Cash or UPI</h3><p class="zb-steps-p">Pick the payment mode on the payment screen. The day-close report keeps the two totals apart.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Tap Print</h3><p class="zb-steps-p">The 58mm receipt prints in 2–3 seconds. A full order, from the first item to the printed bill, takes 5–6 seconds.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="specifications" class="zb-sec zb-band" aria-labelledby="btm-specs-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Verified 58mm setup specs</span>
+          <h2 id="btm-specs-title" class="zb-h2">What are the specifications of the 58mm Bluetooth printer setup?</h2>
+          <p class="zb-sec-p">Only facts listed on the <a href="/zipla-billing-machine/">Zipla Billing Machine page</a> appear here. They apply to both bundles.</p>
+        </header>
+        <p class="zi-caption zl-cap" id="zl-cap-blu-1">Bluetooth mini billing machine: 58mm setup specifications</p>
+        <div class="zl-scroll" role="region" aria-label="Specifications table, scrolls sideways on small screens" tabindex="0">
+          <table class="zb-wf zb-wf--2" aria-labelledby="zl-cap-blu-1">
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Detail</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Printer</th><td>58mm portable Bluetooth thermal receipt printer</td></tr>
+              <tr><th scope="row">Billing screen</th><td>Your Android smartphone or tablet. A Windows PC or laptop also works.</td></tr>
+              <tr><th scope="row">Connection</th><td>Bluetooth. Pair it in the phone's Bluetooth settings, then select the printer in the billing screen.</td></tr>
+              <tr><th scope="row">Print time</th><td>2–3 seconds after you tap Print. A full order takes 5–6 seconds.</td></tr>
+              <tr><th scope="row">Battery backup</th><td>6 to 8 hours</td></tr>
+              <tr><th scope="row">Ink or cartridge</th><td>None required</td></tr>
+              <tr><th scope="row">Paper</th><td>Standard 58mm thermal paper rolls, sold at local stationery shops and online</td></tr>
+              <tr><th scope="row">In the box</th><td>58mm Bluetooth thermal printer, charging cable/charger, 2 sample thermal paper rolls</td></tr>
+              <tr><th scope="row">Without internet</th><td>Billing works after the menu has loaded. UPI and Razorpay online payments need internet.</td></tr>
+              <tr><th scope="row">Not supported</th><td>{IPHONE_NOTE}</td></tr>
+              <tr><th scope="row">Warranty</th><td>{WARRANTY_POLICY}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="btm-bundle-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Bundle pricing</span>
+          <h2 id="btm-bundle-title" class="zb-h2">Which bundle suits a mini billing machine counter?</h2>
+          <p class="zb-sec-p">Both bundles ship the same printer. The 3-Year Bundle costs {BUNDLE_3Y.priceText}, which is {BUNDLE_3Y.perDayText} a day over its 3 years of software. The 1-Year Bundle costs {BUNDLE_1Y.priceText}, {BUNDLE_1Y.underPerDayText}. {SETUP_POLICY}.</p>
+        </header>
+      </div>
+      <div class="zl-bundles" data-shared-offer>
+        <OfferCard />
+        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_POLICY} {DELIVERY_POLICY}</p></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="btm-faq-title">
+      <div class="zb-wrap zb-faq-wrap">
+        <header class="zb-faq-l">
+          <span class="zb-kicker">Buyer questions</span>
+          <h2 id="btm-faq-title" class="zb-h2">Bluetooth mini billing machine FAQs</h2>
+          <p class="zi-faq-intro">Every answer is visible on this page and matches the FAQPage markup. For more, see the full <a href="/faq/">Zipla Billing Machine FAQ</a>.</p>
+        </header>
+        <FaqList faqs={faqs} />
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="btm-next-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Next step</span>
+          <h2 id="btm-next-title" class="zb-h2">Compare, then decide</h2>
+          <p class="zb-sec-p">See the full <a href="/zipla-billing-machine/">Zipla Billing Machine bundle comparison</a> and the <a href="/pricing/">pricing page</a>, including the software renewal terms ({RENEWAL_TERMS}). {RENEWAL_POLICY}</p>
+        </header>
+        <div class="zi-rows">
+          <a class="zi-row" href="/small-shop-billing-machine/"><strong class="zi-row-h">Small shop counter?</strong><span class="zi-row-p">Replace the handwritten kacha parchi →</span></a>
+          <a class="zi-row" href="/restaurant-billing-machine/"><strong class="zi-row-h">Restaurant with tables?</strong><span class="zi-row-p">Table QR, Kitchen Screen and 3 PINs →</span></a>
+        </div>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

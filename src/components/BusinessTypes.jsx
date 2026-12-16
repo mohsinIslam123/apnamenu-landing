@@ -90,6 +90,9 @@ export default function BusinessTypes() {
             </a>
           ))}
         </div>
+        <p className="zh-sec-sub">
+          Looking for the machine itself? See the <a className="zh-lnk" href="/bluetooth-mini-billing-machine/">Bluetooth mini billing machine</a>, the <a className="zh-lnk" href="/small-shop-billing-machine/">small shop billing machine</a> or the <a className="zh-lnk" href="/restaurant-billing-machine/">restaurant billing machine</a>.
+        </p>
       </div>
     </section>
   )
