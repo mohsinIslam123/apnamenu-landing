@@ -14,7 +14,7 @@ export const PRODUCT_URL = `${SITE}/zipla-billing-machine/`;
 
 /** Release date of the December 2026 pricing alignment. Only pages whose content changed in that release carry it. */
 export const RELEASE_DATE = '2026-12-04';
-/** Renewal and software-only price change to ₹3,999/year or ₹9,999 for 3 years, plus the Sprint 1 page upgrades. */
+/** Renewal and software-only price change to ₹3,999/year or ₹9,999 for 3 years, plus the Sprint 1 to 3 page upgrades. */
 export const RENEWAL_PRICE_DATE = '2026-12-16';
 
 /**
@@ -33,6 +33,8 @@ export const PAGE_LASTMOD = {
   '/bluetooth-mini-billing-machine/': RENEWAL_PRICE_DATE,
   '/small-shop-billing-machine/': RENEWAL_PRICE_DATE,
   '/restaurant-billing-machine/': RENEWAL_PRICE_DATE,
+  '/bakery-billing-machine/': RENEWAL_PRICE_DATE,
+  '/coffee-shop-billing-machine/': RENEWAL_PRICE_DATE,
   '/bakery-billing-software/': RENEWAL_PRICE_DATE,
   '/sweet-shop-billing/': RENEWAL_PRICE_DATE,
   '/qsr-billing-software/': RENEWAL_PRICE_DATE,
@@ -42,6 +44,7 @@ export const PAGE_LASTMOD = {
   '/blog/restaurant-pos-software-price-india/': RENEWAL_PRICE_DATE,
   '/blog/restaurant-dhaba-gst-invoice-guide-2026/': RENEWAL_PRICE_DATE,
   '/blog/restaurant-pos-vs-billing-software/': RENEWAL_PRICE_DATE,
+  '/blog/sweet-shop-bill-format-receipt-sample/': RENEWAL_PRICE_DATE,
   '/contact-us/': '2026-09-22',
   '/shipping-policy/': RELEASE_DATE,
   '/refund-policy/': RENEWAL_PRICE_DATE,

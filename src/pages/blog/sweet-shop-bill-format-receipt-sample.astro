@@ -1,0 +1,172 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.jsx';
+import Footer from '../../components/Footer.jsx';
+import MachineCard from '../../components/MachineCard.jsx';
+import FaqList from '../../components/FaqList.jsx';
+import { buyAttrs, PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, PAYMENT_POLICY_SHORT, IPHONE_NOTE, ASK_WHATSAPP_URL } from '../../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
+import '../../index.css';
+import '../../styles/machine.css';
+import '../../styles/machine-m.css';
+import '../../styles/business.css';
+import '../../styles/inner.css';
+import '../../styles/reading.css';
+
+const title = 'Sweet Shop Bill Format: Mithai Bill and 58mm Receipt Sample';
+const description = 'Sweet shop bill format with a 58mm mithai receipt sample: shop name, bill number, kaju katli and laddoo by weight, gift box, total and Cash or UPI.';
+const headline = 'Sweet Shop Bill Format: A Mithai Bill and 58mm Receipt Sample';
+const path = '/blog/sweet-shop-bill-format-receipt-sample/';
+const canonical = `https://zipla.in${path}`;
+const published = '2026-12-16';
+const updated = pageDate(path);
+
+const faqs = [
+  {
+    question: 'What is the correct bill format for a small sweet shop?',
+    answer: 'A clear sweet shop bill shows the shop name and address, a bill number, the date and time, each mithai with its weight or quantity and amount, any gift box or packing charge as its own line, the total, and whether the customer paid in cash or by UPI. A short thank-you line at the bottom is common.',
+  },
+  {
+    question: 'Should a mithai bill show the weight of each sweet?',
+    answer: 'Yes, whenever the sweet is sold loose. Writing "Kaju Katli 0.5 kg" or "Motichoor Laddu 1 kg" beside the amount lets the customer check the price against your per-kg rate, and it settles most counter arguments before they start.',
+  },
+  {
+    question: 'Does every sweet shop bill need GST printed on it?',
+    answer: 'No. It depends on the shop. A sweet shop that is not registered under GST prints no GSTIN and no tax lines. A regular-scheme registered shop issues a tax invoice with its GSTIN and the applicable tax split, and a composition-scheme shop issues a bill of supply without tax lines. Confirm your own position on the GST Portal or with a qualified tax professional.',
+  },
+  {
+    question: 'Can I print sweet shop bills on a 58mm thermal printer from my phone?',
+    answer: `Yes. ${PRODUCT_NAME} pairs a 58mm Bluetooth thermal receipt printer with an Android phone. The bill prints 2–3 seconds after you tap Print, and a full order takes 5–6 seconds. ${IPHONE_NOTE}`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webPageNode({ path, name: title, description }),
+    breadcrumbNode(path, [['Blog', '/blog/'], ['Sweet Shop Bill Format', path]]),
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline,
+      description,
+      url: canonical,
+      mainEntityOfPage: { '@id': canonical },
+      image: 'https://zipla.in/images/hero-printer-billing-machine.webp',
+      datePublished: published,
+      dateModified: updated,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': canonical },
+    },
+    faqNode(path, faqs),
+  ],
+};
+---
+
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} ogType="article">
+  <Header />
+
+  <main class="zb-page">
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">›</span>
+      <span>Sweet Shop Bill Format</span>
+    </nav>
+
+    <article>
+      <header class="zb-wrap zm-hero-m zr-hero">
+        <div class="zm-hero-top">
+          <div class="zr-meta">
+            <span class="zr-tag">Sweet shop billing</span>
+            <span class="zr-date">Published <time datetime={published}>{formatDate(published)}</time></span>
+          </div>
+          <h1 class="zb-h1">Sweet Shop Bill Format: Mithai Bill and <span class="zb-hl">58mm Receipt Sample</span></h1>
+          <p class="zb-lede">A good mithai bill answers three questions at a glance: what was weighed, what it cost, and how the customer paid. Below is a ready 58mm sample you can copy, followed by the fields that change once a sweet shop is registered under GST.</p>
+        </div>
+        <MachineCard imgAlt="Zipla Billing Machine 58mm thermal printer used to print mithai bills at a sweet shop counter" />
+      </header>
+
+      <div class="zb-wrap zr-body">
+        <div class="zr-read">
+          <h2 id="mithai-bill-sample">Sample mithai bill on a 58mm thermal receipt</h2>
+          <p>This is a plain bill for a sweet shop that is not registered under GST, the most common case for a single neighbourhood counter. The shop name and items are placeholders; swap in your own.</p>
+          <figure class="zi-receipt" aria-label="Sample 58mm sweet shop bill">
+            <p class="zi-rc-c"><strong>YOUR SWEET SHOP NAME</strong></p>
+            <p class="zi-rc-c">Market Road, Your City</p>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row"><span>Bill No: 0217</span><span>Counter</span></div>
+            <div class="zi-rc-row"><span>Date: DD-MM-YYYY</span><span>18:20</span></div>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row"><span>Kaju Katli 0.5 kg</span><span>600.00</span></div>
+            <div class="zi-rc-row"><span>Motichoor Laddu 1 kg</span><span>480.00</span></div>
+            <div class="zi-rc-row"><span>Gift Box 1 kg x1</span><span>40.00</span></div>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row zi-rc-tot"><span>TOTAL</span><span>1,120.00</span></div>
+            <div class="zi-rc-rule"></div>
+            <div class="zi-rc-row"><span>Paid by</span><span>UPI</span></div>
+            <p class="zi-rc-c">Thank you, visit again</p>
+          </figure>
+          <p>The sample assumes kaju katli at 1,200 a kg and motichoor laddu at 480 a kg. Every line can be checked by the customer against the rate board, which is the point of writing the weight next to each sweet.</p>
+
+          <h2>Which fields belong on every sweet shop bill?</h2>
+          <ol>
+            <li><strong>Shop name and address</strong>: printed at the top, so the bill still identifies you after the box is gift-wrapped.</li>
+            <li><strong>Bill number</strong>: a running number that never repeats, which makes the evening total easy to cross-check.</li>
+            <li><strong>Date and time</strong>: useful when a customer comes back about a festival order.</li>
+            <li><strong>Each sweet with its weight</strong>: loose mithai by kg or grams, pieces by count.</li>
+            <li><strong>Boxes and packing</strong>: a separate line, so the sweets and the box are never mixed in one amount.</li>
+            <li><strong>Total</strong>: one clear figure at the bottom.</li>
+            <li><strong>Payment mode</strong>: cash or UPI, which is what the owner counts against at closing.</li>
+            <li><strong>Footer</strong>: a thank-you line, and a phone number if you take festival orders.</li>
+          </ol>
+
+          <p class="zi-qa">Stop writing slow handwritten mithai parchi during the festival rush. Print clean bills in 2–3 seconds with the <a href="/zipla-billing-machine/">Zipla Billing Machine</a>, {BUNDLE_1Y.priceText} ({BUNDLE_1Y.underPerDayText}). See how it handles weighed mithai and gift boxes on the <a href="/sweet-shop-billing/">sweet shop billing</a> page.</p>
+
+          <h2>Non-GST sweet shop bill vs GST-registered sweet shop bill</h2>
+          <p>The layout above works for a shop outside GST. Once a shop is registered, the bill picks up extra fields. This table shows which ones change; it does not tell you which rate applies to which sweet.</p>
+          <table class="zb-wf zb-wf--3 zi-wf-text">
+            <thead><tr><th scope="col">Field</th><th scope="col">Not registered under GST</th><th scope="col">Registered, regular scheme</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Heading</th><td>Bill or cash memo</td><td>TAX INVOICE</td></tr>
+              <tr><th scope="row">GSTIN</th><td>Do not print one</td><td>Your 15-digit GSTIN</td></tr>
+              <tr><th scope="row">Item codes</th><td>Not needed</td><td>HSN code as the invoice rules require</td></tr>
+              <tr><th scope="row">Tax lines</th><td>None</td><td>Taxable value, then CGST and SGST for an intra-state sale, at the rate that applies to each item</td></tr>
+              <tr><th scope="row">Customer details</th><td>Not needed</td><td>Name, address and GSTIN when a registered business buyer asks for them</td></tr>
+            </tbody>
+          </table>
+          <p>A shop under the composition scheme prints “BILL OF SUPPLY” instead of “TAX INVOICE”, adds the line “Composition taxable person, not eligible to collect tax on supplies”, and leaves out the CGST and SGST lines. For current rates and obligations, check the <a href="https://cbic-gst.gov.in/gst-invoice-rules.html" target="_blank" rel="noopener noreferrer">CBIC tax invoice rules</a> and speak to a qualified tax professional. This article is general information, not tax or legal advice.</p>
+
+          <h2>How to print this bill in 2–3 seconds</h2>
+          <p>On the Zipla Billing Software, each loose sweet is set up once with its per-kg rate, and boxes are fixed-price items. At the counter, the staff member enters the weight from the scale, adds the box, marks Cash or UPI and taps Print. The 58mm Bluetooth thermal receipt printer beside the scale produces the receipt in 2–3 seconds, and the full order takes 5–6 seconds.</p>
+          <p>The shop name, address and bill details on the receipt come from the business details you configure during the guided online setup. For GST-registered shops, the tax fields follow the rates you set; the business stays responsible for that tax setup. For the full counter workflow, read the <a href="/sweet-shop-billing/">sweet shop billing machine</a> page, and for restaurant and dhaba invoices, see the <a href="/blog/restaurant-dhaba-gst-invoice-guide-2026/">dhaba GST bill format guide</a>.</p>
+
+          <h2>Frequently asked questions</h2>
+          <FaqList faqs={faqs} heading="h3" />
+
+          <p class="zr-date">Last updated <time datetime={updated}>{formatDate(updated)}</time>.</p>
+        </div>
+      </div>
+
+      <section class="ink zb-ink">
+        <div class="zb-wrap zb-sec zb-demo">
+          <div class="zb-demo-l">
+            <h2 class="zb-demo-h">Print mithai bills without the handwritten parchi</h2>
+            <p class="zb-demo-p">Zipla Billing Machine prints bills like the sample above from an Android phone. 3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY_SHORT}.</p>
+          </div>
+          <div class="zb-demo-r">
+            {BUNDLES.map((b, i) => (
+              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
+            ))}
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
