@@ -15,20 +15,20 @@ import '../styles/business.css';
 
 const path = '/restaurant-pos-software/';
 const canonical = `https://zipla.in${path}`;
-const title = 'Restaurant Billing Machine for India: POS Billing, KDS & QR | Zipla';
-const description = `Restaurant billing machine for Indian table-service and counter restaurants: 58mm Bluetooth printer with billing software, KDS and table QR ordering. 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}.`;
+const title = 'Restaurant Billing Software & Kitchen System for India | Zipla';
+const description = `Restaurant billing software for Indian dine-in and counter teams: GST bills, Kitchen Display, table QR orders, day-close reports. Software-only ${SOFTWARE_ONLY.perYear}.`;
 
 const faqs = [
   {
-    question: 'What is a restaurant billing machine?',
-    answer: `A restaurant billing machine is a thermal printer with billing software that handles order taking, GST billing, kitchen handoff, payment tracking and daily review in one workflow (often searched as restaurant POS billing software). ${PRODUCT_NAME} pairs a ${PRINTER_BUNDLED} with that software for Indian restaurant teams.`,
+    question: 'What is restaurant billing software with a kitchen system?',
+    answer: `Restaurant billing software with a kitchen system handles order taking, GST billing, kitchen handoff, payment tracking and daily review in one workflow (often searched as restaurant POS billing software). ${PRODUCT_NAME} pairs that software with a ${PRINTER_BUNDLED} for Indian restaurant teams.`,
   },
   {
     question: 'Who is Zipla Billing Machine for?',
     answer: 'Zipla Billing Machine is for Indian restaurant owners and teams running counter service, table service, takeaway, QSR, dhaba or small multi-table operations. Choose the workflow around how orders move from customer to kitchen and bill.',
   },
   {
-    question: 'How much does a restaurant billing machine from Zipla cost?',
+    question: 'How much does Zipla restaurant billing software cost?',
     answer: PRICE_ANSWER,
   },
   {
@@ -57,7 +57,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     webPageNode({ path, name: title, description }),
-    breadcrumbNode(path, [['Restaurant Billing Machine', path]]),
+    breadcrumbNode(path, [['Restaurant Billing Software', path]]),
     faqNode(path, faqs),
   ],
 };
@@ -68,15 +68,15 @@ const jsonLd = {
 
   <main class="zb-page">
     <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span>Restaurant Billing Machine</span>
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Restaurant Billing Software</span>
     </nav>
 
     <section class="zb-wrap zb-hero" aria-labelledby="restaurant-hero-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Restaurant billing machine and POS billing for India</span>
-        <h1 id="restaurant-hero-title" class="zb-h1">Restaurant <span class="zb-hl">Billing Machine</span> for India</h1>
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Restaurant billing software and kitchen system for India</span>
+        <h1 id="restaurant-hero-title" class="zb-h1">Restaurant <span class="zb-hl">Billing Software</span> &amp; Kitchen System</h1>
         <p class="zb-lede"><strong>Key takeaway:</strong> The {PRODUCT_NAME} gives restaurant teams one connected workflow for orders, GST billing, kitchen handoff, payment tracking and daily review, with a 58mm Bluetooth thermal printer in the box. The 3-Year Bundle costs {BUNDLE_3Y.priceText}; the 1-Year Bundle costs {BUNDLE_1Y.priceText}.</p>
-        <p class="zb-lede"><strong>Quick answer:</strong> {PRODUCT_NAME} is a restaurant billing machine for India, built for owners and teams handling counter billing, table service, kitchen orders, GST invoices and daily review. {PAYMENT_POLICY}</p>
+        <p class="zb-lede"><strong>Quick answer:</strong> Zipla Billing Software is restaurant billing software for India, built for owners and teams handling counter billing, table service, kitchen orders, GST invoices and daily review. {PAYMENT_POLICY}</p>
         <div class="zb-btnrow">
           {BUNDLES.map((b, i) => (
             <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
@@ -118,7 +118,7 @@ const jsonLd = {
           <span class="zb-kicker">Definition and decision</span>
           <h2 id="restaurant-definition-title" class="zb-h2">What is a restaurant billing machine?</h2>
           <p class="zb-sec-p">A restaurant billing machine is a thermal printer with billing software for taking orders, creating GST invoices, handing orders to the kitchen and reviewing daily operations; many owners search for it as restaurant POS billing. Use it when your team needs one connected workflow instead of separate paper KOTs, manual bills and payment notes. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundles</a>.</p>
-          <p class="zb-sec-p zb-sec-p--links">If your operation is café-style or has a bakery counter, compare the dedicated <a href="/cafe-pos-software/">cafe billing machine</a> and <a href="/bakery-billing-software/">bakery billing software</a> workflows before choosing a bundle.</p>
+          <p class="zb-sec-p zb-sec-p--links">If your operation is café-style or has a bakery counter, compare the dedicated <a href="/cafe-pos-software/">cafe billing software</a> and <a href="/bakery-billing-software/">bakery billing software</a> workflows before choosing a bundle.</p>
           <p class="zb-sec-p zb-sec-p--links"><strong>Want the complete machine, not just the workflow?</strong> The <a href="/restaurant-billing-machine/">restaurant billing machine</a> is the hardware and software bundle: a 58mm Bluetooth printer with Table QR ordering, Kitchen Screen sync and 3 separate PINs.</p>
         </header>
 
@@ -223,7 +223,7 @@ const jsonLd = {
       <div class="zb-wrap">
         <div class="zb-related">
           <h2 id="restaurant-related-title" class="zb-h2">Explore related Zipla Billing Machine workflows</h2>
-          <p class="zb-sec-p">Need a different food-business flow? See the <a href="/cafe-pos-software/">cafe billing machine</a>, <a href="/bakery-billing-software/">bakery billing software</a>, <a href="/qsr-billing-software/">QSR billing software</a>, <a href="/dhaba-billing-software/">dhaba billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
+          <p class="zb-sec-p">Need a different food-business flow? See the <a href="/cafe-pos-software/">cafe billing software</a>, <a href="/bakery-billing-software/">bakery billing software</a>, <a href="/qsr-billing-software/">QSR billing software</a>, <a href="/dhaba-billing-software/">dhaba billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
         </div>
       </div>
     </section>

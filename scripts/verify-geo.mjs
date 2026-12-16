@@ -14,8 +14,10 @@ const WA_PREFIX = 'https://wa.me/917817851009?text=';
 const RELEASE_DATE = '2026-12-04';
 // Renewal and software-only price change (₹3,999/year or ₹9,999 for 3 years): pages whose prices changed carry this date.
 const RENEWAL_PRICE_DATE = '2026-12-16';
-// Hardware-first landing pages (Sprint 2). Each owns its own search intent; see the "hardware landing pages" section below.
-const HARDWARE_PAGES = ['/bluetooth-mini-billing-machine/', '/small-shop-billing-machine/', '/restaurant-billing-machine/'];
+// Hardware-first landing pages (Sprints 2 and 3). Each owns its own search intent; see the "hardware landing pages" section below.
+const HARDWARE_PAGES = ['/bluetooth-mini-billing-machine/', '/small-shop-billing-machine/', '/restaurant-billing-machine/', '/bakery-billing-machine/', '/coffee-shop-billing-machine/'];
+// Sprint 3 blog post: the sweet shop bill format guide, linked from /blog/ and paired with /sweet-shop-billing/.
+const SWEET_BILL_POST = '/blog/sweet-shop-bill-format-receipt-sample/';
 
 const failures = [];
 const fail = (check, message) => failures.push(`[${check}] ${message}`);
@@ -552,8 +554,8 @@ for (const p of ['/', '/pricing/', '/faq/']) {
   if (!(pages.get(p) || '').includes('href="/zipla-billing-machine/"')) fail('links', `${p} does not link to /zipla-billing-machine/`);
 }
 
-// ---------- 7b. hardware landing pages (Sprint 2) ----------
-// Three buyer-specific pages for the same machine. They must be indexable, carry their own metadata, one H1, the Product schema with both
+// ---------- 7b. hardware landing pages (Sprints 2 and 3) ----------
+// Five buyer-specific pages for the same machine. They must be indexable, carry their own metadata, one H1, the Product schema with both
 // offers, a visible 5-question FAQ that matches the FAQPage markup, and the hero a phone shows first: H1, printer photo, price, Buy links.
 {
   const HW_BANNED = [
@@ -636,21 +638,64 @@ for (const p of ['/', '/pricing/', '/faq/']) {
     // Shared pricing cards stay marked so audits can tell page copy from the shared offer block.
     if (!mainHtml.includes('data-shared-offer')) fail('hardware-pages', `${p} lacks the data-shared-offer wrapper around the bundle cards`);
   }
-  // Inbound links: Home and the product page link to all three; the restaurant workflow page points to the restaurant landing page.
+  // Inbound links: Home and the product page link to all five; the restaurant workflow page points to the restaurant landing page.
   for (const from of ['/', '/zipla-billing-machine/']) {
     check();
     for (const hp of HARDWARE_PAGES) if (!(pages.get(from) || '').includes(`href="${hp}"`)) fail('links', `${from} does not link to ${hp}`);
   }
   check();
   if (!(pages.get('/restaurant-pos-software/') || '').includes('href="/restaurant-billing-machine/"')) fail('links', '/restaurant-pos-software/ does not link to /restaurant-billing-machine/');
-  // The existing restaurant workflow page keeps its Title and H1 (its keywords are not handed over to the new landing page).
+  // Software pages vs hardware pages (Sprint 3): the three software workflow pages own the "billing software" queries and the
+  // hardware landing pages own "billing machine". A software page's Title or H1 never says "Billing Machine", so the pairs do not compete.
+  const titleOf = (html) => decodeEntities(((html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')).trim();
+  const h1Of = (html) => visibleText((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
+  {
+    check();
+    const rp = pages.get('/restaurant-pos-software/') || '';
+    if (titleOf(rp) !== 'Restaurant Billing Software & Kitchen System for India | Zipla') fail('cannibalization', `/restaurant-pos-software/ Title changed: "${titleOf(rp)}"`);
+    if (h1Of(rp) !== 'Restaurant Billing Software & Kitchen System') fail('cannibalization', `/restaurant-pos-software/ H1 changed: "${h1Of(rp)}"`);
+    for (const [where, value] of [['Title', titleOf(rp)], ['H1', h1Of(rp)]]) {
+      if (/POS Billing|\bKDS\b/i.test(value)) fail('cannibalization', `/restaurant-pos-software/ ${where} must not say "POS Billing" or "KDS": "${value}"`);
+    }
+  }
+  for (const [soft, hard] of [['/restaurant-pos-software/', '/restaurant-billing-machine/'], ['/bakery-billing-software/', '/bakery-billing-machine/'], ['/cafe-pos-software/', '/coffee-shop-billing-machine/']]) {
+    check();
+    const html = pages.get(soft) || '';
+    for (const [where, value] of [['Title', titleOf(html)], ['H1', h1Of(html)]]) {
+      if (/billing machine/i.test(value)) fail('cannibalization', `${soft} ${where} says "Billing Machine"; that query belongs to ${hard}: "${value}"`);
+      if (!/billing software/i.test(value)) fail('cannibalization', `${soft} ${where} must target "Billing Software": "${value}"`);
+    }
+    if (titleOf(html) === titleOf(pages.get(hard) || '') || h1Of(html) === h1Of(pages.get(hard) || '')) fail('cannibalization', `${soft} shares its Title or H1 with ${hard}`);
+    if (!html.includes(`href="${hard}"`)) fail('links', `${soft} does not link to ${hard}`);
+  }
+  // QSR page: the in-place hardware section (no separate QSR machine page).
   check();
   {
-    const rp = pages.get('/restaurant-pos-software/') || '';
-    const rpTitle = decodeEntities(((rp.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '')).trim();
-    const rpH1 = visibleText((rp.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '');
-    if (rpTitle !== 'Restaurant Billing Machine for India: POS Billing, KDS & QR | Zipla') fail('hardware-pages', `/restaurant-pos-software/ Title changed: "${rpTitle}"`);
-    if (rpH1 !== 'Restaurant Billing Machine for India') fail('hardware-pages', `/restaurant-pos-software/ H1 changed: "${rpH1}"`);
+    const qsr = pages.get('/qsr-billing-software/') || '';
+    const sec = (qsr.match(/<section\b[^>]*aria-labelledby="qsr-machine-title"[\s\S]*?<\/section>/) || [''])[0];
+    if (!/<h2\b[^>]*>Android Food Counter Billing Machine Setup<\/h2>/.test(sec)) fail('content', '/qsr-billing-software/ lacks the "Android Food Counter Billing Machine Setup" H2 section');
+    for (const need of ['href="/zipla-billing-machine/"', 'href="/pricing/"']) if (!sec.includes(need)) fail('links', `/qsr-billing-software/ hardware section lacks ${need}`);
+    if (!/2–3 seconds/.test(sec) || !/5–6 seconds/.test(sec)) fail('content', '/qsr-billing-software/ hardware section must state the 2–3 second print and the 5–6 second order');
+  }
+  // Sweet shop bill post: listed on /blog/, linked both ways with /sweet-shop-billing/, Article + FAQPage + BreadcrumbList, receipt sample.
+  check();
+  {
+    const post = pages.get(SWEET_BILL_POST) || '';
+    if (!post) fail('blog', `${SWEET_BILL_POST} is missing from dist`);
+    if (!(pages.get('/blog/') || '').includes(`href="${SWEET_BILL_POST}"`)) fail('links', `/blog/ does not list ${SWEET_BILL_POST}`);
+    if (!(pages.get('/sweet-shop-billing/') || '').includes(`href="${SWEET_BILL_POST}"`)) fail('links', `/sweet-shop-billing/ does not link to ${SWEET_BILL_POST}`);
+    for (const need of ['/sweet-shop-billing/', '/zipla-billing-machine/']) if (!post.includes(`href="${need}"`)) fail('links', `${SWEET_BILL_POST} does not link to ${need}`);
+    const types = graphNodes(post).map(typeOf);
+    for (const need of ['Article', 'FAQPage', 'BreadcrumbList', 'WebPage']) if (!types.includes(need)) fail('blog', `${SWEET_BILL_POST} JSON-LD lacks a ${need} node`);
+    const faq = graphNodes(post).find((n) => typeOf(n) === 'FAQPage');
+    if (!faq || (faq.mainEntity || []).length !== 4) fail('blog', `${SWEET_BILL_POST} needs a 4-question FAQPage`);
+    if (tagsOf(post, 'h1').length !== 1) fail('blog', `${SWEET_BILL_POST} must have exactly one <h1>`);
+    if (!/class="zi-receipt"/.test(post)) fail('blog', `${SWEET_BILL_POST} lacks the 58mm receipt sample (.zi-receipt)`);
+    if (!/property="og:type" content="article"/.test(post)) fail('blog', `${SWEET_BILL_POST} og:type must be article`);
+    const text = visibleText(post);
+    for (const [re, label] of [[/\bfree trial\b/i, '"free trial"'], [/\b1[45]-day\b/i, '"14-day" or "15-day"'], [/\bcancel alert\b/i, '"Cancel Alert"'], [/\bPOS\b/, '"POS"']]) {
+      if (re.test(text)) fail('blog', `${SWEET_BILL_POST} contains ${label}`);
+    }
   }
 }
 
@@ -691,7 +736,7 @@ for (const p of ['/', '/pricing/', '/faq/']) {
       }
     }
     const validIso = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2}))?$/.test(v) && !Number.isNaN(Date.parse(v));
-    for (const p of ['/zipla-billing-machine/', '/cafe-pos-software/', ...HARDWARE_PAGES]) {
+    for (const p of ['/zipla-billing-machine/', '/cafe-pos-software/', ...HARDWARE_PAGES, SWEET_BILL_POST]) {
       const url = `${SITE}${p}`;
       if (!lastmods.has(url)) fail('sitemap', `${url} is not in the sitemaps`);
       else if (!validIso(lastmods.get(url))) fail('sitemap', `${url} has no valid ISO lastmod (${lastmods.get(url)})`);

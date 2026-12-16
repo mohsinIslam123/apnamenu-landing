@@ -1,0 +1,214 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+import OfferCard from '../components/OfferCard.jsx';
+import FaqList from '../components/FaqList.jsx';
+import PriceBadge from '../components/PriceBadge.jsx';
+import { buyAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, CANCEL_POLICY, DELIVERY_POLICY, ASK_WHATSAPP_URL,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
+import '../index.css';
+import '../styles/machine-m.css';
+import '../styles/business.css';
+import '../styles/inner.css';
+import '../styles/hardware-landing.css';
+
+const path = '/coffee-shop-billing-machine/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
+
+const title = `Coffee Shop Billing Machine for Cafes in India | ${BUNDLE_1Y.priceText}`;
+const description = `${PRODUCT_NAME} for coffee shops: Table QR orders reach the barista screen, a 58mm printer sits beside the espresso machine. ${BUNDLE_1Y.priceText}, ${BUNDLE_1Y.underPerDayText}.`;
+
+const summary = `For a coffee shop, ${PRODUCT_NAME} is a compact 58mm Bluetooth thermal receipt printer and the Android phone already in your pocket. Guests order from a Table QR, the cup appears on the barista's Kitchen Screen, and the counter prints the receipt 2–3 seconds after Print, with the whole order done in 5–6 seconds.`;
+
+const faqs = [
+  {
+    question: 'What is the best billing machine for a cafe with a small coffee counter?',
+    answer: 'One that does not take bar space. The Zipla setup is an Android phone plus a 58mm Bluetooth thermal receipt printer that fits beside the grinder, with no monitor, CPU or cash-register body. It prints a receipt 2–3 seconds after Print and keeps billing offline once your drinks menu has loaded.',
+  },
+  {
+    question: 'How do I bill cup sizes and add-ons such as an extra shot?',
+    answer: 'Create each size as its own menu item, for example Cold Coffee Regular and Cold Coffee Large, and set an extra espresso shot or whipped cream as a separate low-priced item. The barista taps the drink and then the add-on, and both print as their own lines on the 58mm receipt.',
+  },
+  {
+    question: 'Can guests order from the table, and does the barista see it?',
+    answer: 'Yes. A guest scans the Table QR, adds a cappuccino and a sandwich to the cart and places the order. It appears on the Kitchen Screen, which the barista works from: start it, then mark it Ready. The guest\'s phone follows the same order from Order Placed to Accepted, Being Prepared and Ready.',
+  },
+  {
+    question: 'What happens at the coffee counter if the Wi-Fi drops?',
+    answer: 'Cash bills carry on. After the menu has loaded once, the phone creates bills without internet and the printer runs on its own battery for 6 to 8 hours. UPI and Razorpay online payments, and Table QR orders from guests, need a connection again, and full multi-device offline sync is not included.',
+  },
+  {
+    question: 'How much is a cafe billing machine in India from Zipla?',
+    answer: `${BUNDLE_3Y.priceText} for the 3-Year Bundle, about ${BUNDLE_3Y.perMonthText} a month over three years, or ${BUNDLE_1Y.priceText} for the 1-Year Bundle, ${BUNDLE_1Y.perMonthText} a month or ${BUNDLE_1Y.underPerDayText}. The software then renews at ${RENEWAL.perYear} or ${RENEWAL.perThreeYears}.`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webPageNode({ path, name: title, description, about: { '@id': PRODUCT_ID } }),
+    breadcrumbNode(path, [['Coffee Shop Billing Machine', path]]),
+    faqNode(path, faqs),
+  ],
+};
+---
+
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} includeProductSchema>
+  <Header />
+
+  <main class="zb-page">
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Coffee Shop Billing Machine</span>
+    </nav>
+
+    <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="csm-title">
+      <div class="zb-hero-top">
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Billing machine for coffee shops and cafes</span>
+        <h1 id="csm-title" class="zb-h1">Coffee Shop Billing Machine That Keeps the Espresso Bar Clear</h1>
+        <PriceBadge alt="Zipla Billing Machine 58mm Bluetooth thermal receipt printer small enough to sit beside the espresso machine on a coffee shop counter" />
+        <div class="zb-btnrow">
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
+          ))}
+        </div>
+        <p class="zi-ask">Questions about your drinks menu? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
+        <p id="csm-summary" class="zb-lede">{summary}</p>
+        <ul class="zb-ticks" aria-label="What a coffee shop gets">
+          <li>Table QR orders</li>
+          <li>Barista screen</li>
+          <li>No monitor on the bar</li>
+        </ul>
+      </div>
+      <figure class="zl-vis">
+        <div class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-customer-cart.webp" alt="Guest's Table QR cart on a phone with Cold Coffee and a Kitkat Shake added and a Place Order button" width="720" height="1463" loading="eager" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Table QR cart</strong><span>Actual screenshot of a guest's order before it reaches the barista</span></figcaption>
+        </div>
+      </figure>
+    </section>
+
+    <section class="zb-facts" aria-label="Coffee shop billing machine at a glance">
+      <div class="zb-wrap zb-chips">
+        <div class="zb-chip"><strong>Compact printer</strong><span>58mm Bluetooth, thermal paper, no ink.</span></div>
+        <div class="zb-chip"><strong>Phone as the screen</strong><span>The Android phone you already carry.</span></div>
+        <div class="zb-chip"><strong>Barista screen</strong><span>Table QR orders queue up as they arrive.</span></div>
+        <div class="zb-chip"><strong>Separate owner view</strong><span>Cash and UPI totals sit behind their own PIN.</span></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="csm-bar-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Zero-clutter counter</span>
+          <h2 id="csm-bar-title" class="zb-h2">Why does a coffee bar need a smaller billing setup?</h2>
+          <p class="zb-sec-p">Every inch of a coffee counter is working space: grinder, espresso machine, milk pitchers, the pastry jar. A desktop with a monitor eats that space and blocks the line of sight between barista and guest.</p>
+        </header>
+        <div class="zl-vs">
+          <div class="zl-vs-col">
+            <h3 class="zb-h3">A desktop till on the bar</h3>
+            <ul class="zb-chk">
+              <li>Monitor, CPU and cables beside the steam wand</li>
+              <li>A power socket the setup cannot work without</li>
+              <li>One fixed spot where every bill has to be made</li>
+            </ul>
+          </div>
+          <div class="zl-vs-col zl-vs-col--us">
+            <h3 class="zb-h3">The Zipla setup</h3>
+            <ul class="zb-chk">
+              <li>A compact 58mm Bluetooth thermal receipt printer that needs no cable to the phone</li>
+              <li>Printer battery that lasts 6 to 8 hours between charges</li>
+              <li>An Android phone the barista can hold or prop against the menu board</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="csm-flow-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">From cup size to printed receipt</span>
+          <h2 id="csm-flow-title" class="zb-h2">Fast Beverage Size, Add-On and Barista Token Workflow</h2>
+          <p class="zb-sec-p">Sizes and extras are plain menu items, so a large iced latte with an extra shot is two taps, not a form. Here is one table order, start to finish.</p>
+        </header>
+        <ol class="zb-steps" aria-label="Four steps from Table QR scan to printed coffee receipt">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Guest scans the Table QR</h3><p class="zb-steps-p">They add a Cold Coffee and a Kitkat Shake on their own phone and tap Place Order.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Barista screen lights up</h3><p class="zb-steps-p">The order lands on the Kitchen Screen under Confirmed. The barista starts it and marks it Ready.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Guest watches the status</h3><p class="zb-steps-p">Their phone moves from Order Placed to Being Prepared to Ready, so nobody calls out names over the grinder.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Counter closes the bill</h3><p class="zb-steps-p">Mark Cash or UPI and tap Print: the receipt is out in 2–3 seconds. A walk-in takeaway order at the counter takes 5–6 seconds in all.</p></li>
+        </ol>
+        <div class="zb-cols">
+          <div>
+            <h3 class="zb-h3">Barista tokens for takeaway cups</h3>
+            <p class="zb-sec-p">For walk-ins, choose Takeaway as the order type and type a token number in the optional table or token field. The barista calls the token, not the guest's name, when the cup is ready.</p>
+          </div>
+          <figure class="zb-proof-frame zb-proof-frame--phone"><div class="zb-pf"><img src="/images/screen-order-status.webp" alt="Guest's order status screen on a phone showing Order Placed, Accepted, Being Prepared and Ready ticked, with the receipt lines below" width="706" height="1432" loading="lazy" decoding="async" /></div><figcaption class="zb-proof-cap"><strong>Guest order status</strong><span>Actual screenshot a Table QR guest sees</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="csm-owner-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Owner controls</span>
+          <h2 id="csm-owner-title" class="zb-h2">How does a cafe owner keep the till honest?</h2>
+          <p class="zb-sec-p">Separate PINs for the counter, the barista screen and the owner, plus a Cash and UPI split you can compare with the drawer at closing.</p>
+        </header>
+        <div class="zb-tiles">
+          <div class="zb-tile"><span class="zb-tile-k">PIN 1</span><h3 class="zb-h3">Billing Counter</h3><p>The cashier rings up drinks and snacks and marks each bill Cash or UPI. Reports stay locked.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">PIN 2</span><h3 class="zb-h3">Kitchen Screen</h3><p>The barista sees the cup queue and moves each order to Ready. Billing stays locked.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">PIN 3</span><h3 class="zb-h3">Owner Dashboard</h3><p>Only the owner sees how much of the day came in cash and how much by UPI.</p></div>
+        </div>
+        <p class="zb-sec-p">When the internet drops, counter billing continues as long as the menu loaded earlier; UPI collection waits for the connection to return.</p>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="csm-bundle-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Bundle pricing</span>
+          <h2 id="csm-bundle-title" class="zb-h2">Choose a bundle for your coffee shop</h2>
+          <p class="zb-sec-p">Same printer and same Table QR and barista-screen features in both bundles; the 3-Year Bundle simply prepays more years of software.</p>
+        </header>
+      </div>
+      <div class="zl-bundles" data-shared-offer>
+        <OfferCard />
+        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_POLICY} {DELIVERY_POLICY}</p></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="csm-faq-title">
+      <div class="zb-wrap zb-faq-wrap">
+        <header class="zb-faq-l">
+          <span class="zb-kicker">Coffee shop and cafe questions</span>
+          <h2 id="csm-faq-title" class="zb-h2">Coffee shop billing machine FAQs</h2>
+          <p class="zi-faq-intro">The same five answers appear in this page's FAQPage markup. Delivery, warranty and setup questions are on the <a href="/faq/">Zipla Billing Machine FAQ</a>.</p>
+        </header>
+        <FaqList faqs={faqs} />
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="csm-next-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Keep comparing</span>
+          <h2 id="csm-next-title" class="zb-h2">Specifications, prices and the cafe software</h2>
+          <p class="zb-sec-p">See the printer specifications and box contents on the <a href="/zipla-billing-machine/">Zipla Billing Machine page</a> and all plans on the <a href="/pricing/">pricing page</a>. For GST bills, menu setup and the software-only plan, read the <a href="/cafe-pos-software/">cafe billing software</a> page.</p>
+        </header>
+        <div class="zi-rows">
+          <a class="zi-row" href="/bakery-billing-machine/"><strong class="zi-row-h">Baking your own pastries?</strong><span class="zi-row-p">The bakery billing machine →</span></a>
+          <a class="zi-row" href="/restaurant-billing-machine/"><strong class="zi-row-h">A full kitchen and tables?</strong><span class="zi-row-p">The restaurant billing machine →</span></a>
+          <a class="zi-row" href="/bluetooth-mini-billing-machine/"><strong class="zi-row-h">A coffee cart or kiosk?</strong><span class="zi-row-p">The Bluetooth mini billing machine →</span></a>
+          <a class="zi-row" href="/small-shop-billing-machine/"><strong class="zi-row-h">A tea stall?</strong><span class="zi-row-p">The small shop billing machine →</span></a>
+        </div>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

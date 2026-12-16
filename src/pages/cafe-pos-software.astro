@@ -15,15 +15,15 @@ import '../styles/business.css';
 
 const path = '/cafe-pos-software/';
 const canonical = `https://zipla.in${path}`;
-const title = `Offline Thermal Billing Machine for Cafe in India, from ${BUNDLE_1Y.priceText} | ${PRODUCT_NAME}`;
-const description = `Offline-capable thermal billing machine for Indian cafes: 3-Year Bundle ${BUNDLE_3Y.priceText}, 1-Year Bundle ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth printer. Android and Windows, 58mm/80mm Bluetooth or USB printers. Software-only 14-day free trial.`;
+const title = 'Cafe Billing Software for India: Offline Billing | Zipla';
+const description = `Cafe billing software for India: counter bills, table QR orders and a Kitchen Display, offline after the menu loads. Android or Windows, 58mm/80mm printers.`;
 
 // Answer-first summary (45 to 60 words, checked by scripts/verify-geo.mjs).
-const summary = `${PRODUCT_NAME} is a thermal billing machine for Indian cafes; it bills offline once the menu loads, on Android or Windows. The 3-Year Bundle costs ${BUNDLE_3Y.priceText}; the 1-Year Bundle, ${BUNDLE_1Y.priceText}. Both include a 58mm Bluetooth printer and have no free trial. Have a 58mm or 80mm printer? The software-only plan has a 14-day free trial, no credit card required.`;
+const summary = `Zipla Billing Software is cafe billing software for Indian cafes; it bills offline once the menu loads, on Android or Windows, and prints to 58mm or 80mm printers. With the ${PRODUCT_NAME}, the 3-Year Bundle costs ${BUNDLE_3Y.priceText} and the 1-Year Bundle ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth printer. The software-only plan costs ${SOFTWARE_ONLY.perYear}.`;
 
 const faqs = [
   {
-    question: 'What is the best offline billing machine for a small cafe in India?',
+    question: 'What is the best offline billing software for a small cafe in India?',
     answer: `For a small cafe that wants printed bills without a desktop PC, ${PRODUCT_NAME} pairs a 58mm Bluetooth thermal printer with billing software that keeps billing offline once the menu has loaded. The 1-Year Bundle is ${BUNDLE_1Y.priceText}, under ₹5,000; the 3-Year Bundle is ${BUNDLE_3Y.priceText}.`,
   },
   {
@@ -56,7 +56,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     webPageNode({ path, name: title, description }),
-    breadcrumbNode(path, [['Cafe Billing Machine', path]]),
+    breadcrumbNode(path, [['Cafe Billing Software', path]]),
     faqNode(path, faqs),
   ],
 };
@@ -67,15 +67,16 @@ const jsonLd = {
 
   <main class="zb-page">
     <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a><span aria-hidden="true">/</span><span>Cafe Billing Machine</span>
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Cafe Billing Software</span>
     </nav>
 
     <article class="cafe-page-article">
     <section class="zb-wrap zb-hero" aria-labelledby="cafe-hero-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Cafe billing machine for India</span>
-        <h1 id="cafe-hero-title" class="zb-h1">Offline Thermal <span class="zb-hl">Billing Machine</span> for Cafes in India</h1>
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Cafe billing software for India</span>
+        <h1 id="cafe-hero-title" class="zb-h1">Offline Cafe <span class="zb-hl">Billing Software</span> for India</h1>
         <p id="cafe-summary" class="zb-lede">{summary}</p>
+        <p class="zi-ask">Choosing the counter hardware for a coffee bar? See the <a href="/coffee-shop-billing-machine/">coffee shop billing machine</a> →</p>
         <div class="zb-btnrow">
           {BUNDLES.map((b, i) => (
             <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
@@ -117,9 +118,9 @@ const jsonLd = {
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Definition and decision</span>
-          <h2 id="cafe-workflow-title" class="zb-h2">What is a cafe billing machine?</h2>
-          <p class="zb-sec-p">A cafe billing machine is a thermal printer with billing software that turns counter orders, table orders and payments into printed bills, with GST where configured. The <a href="/zipla-billing-machine/">58mm Bluetooth thermal billing machine</a> from Zipla also brings kitchen handoff and daily review into the same workflow, so a café team can serve walk-ins and seated diners without separate tools.</p>
-          <p class="zb-sec-p zb-sec-p--links">If your food-business workflow is restaurant-first or includes a bakery counter, compare the dedicated <a href="/restaurant-pos-software/">restaurant billing machine</a> and <a href="/bakery-billing-software/">bakery billing software</a> pages before choosing a bundle.</p>
+          <h2 id="cafe-workflow-title" class="zb-h2">What is cafe billing software?</h2>
+          <p class="zb-sec-p">Cafe billing software turns counter orders, table orders and payments into printed bills, with GST where configured. The <a href="/zipla-billing-machine/">58mm Bluetooth thermal billing machine</a> from Zipla also brings kitchen handoff and daily review into the same workflow, so a café team can serve walk-ins and seated diners without separate tools.</p>
+          <p class="zb-sec-p zb-sec-p--links">If your food-business workflow is restaurant-first or includes a bakery counter, compare the dedicated <a href="/restaurant-pos-software/">restaurant billing software</a> and <a href="/bakery-billing-software/">bakery billing software</a> pages before choosing a bundle. For the espresso-bar hardware, see the <a href="/coffee-shop-billing-machine/">coffee shop billing machine</a>.</p>
         </header>
         <div class="zb-steps">
           <article class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Take the order</h3><p class="zb-steps-p">Create a counter bill or let a diner use the table QR ordering flow.</p></article>
@@ -214,7 +215,7 @@ const jsonLd = {
       <div class="zb-wrap">
         <div class="zb-related">
           <h2 id="cafe-related-title" class="zb-h2">Explore related Zipla Billing Machine workflows</h2>
-          <p class="zb-sec-p">Need a different food-business workflow? See the <a href="/restaurant-pos-software/">restaurant billing machine</a>, <a href="/bakery-billing-software/">bakery billing software</a>, <a href="/qsr-billing-software/">QSR billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
+          <p class="zb-sec-p">Need a different food-business workflow? See the <a href="/restaurant-pos-software/">restaurant billing software</a>, <a href="/bakery-billing-software/">bakery billing software</a>, <a href="/qsr-billing-software/">QSR billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
         </div>
       </div>
     </section>

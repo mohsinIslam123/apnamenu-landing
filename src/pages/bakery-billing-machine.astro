@@ -1,0 +1,231 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+import OfferCard from '../components/OfferCard.jsx';
+import FaqList from '../components/FaqList.jsx';
+import PriceBadge from '../components/PriceBadge.jsx';
+import { buyAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL_TERMS, CANCEL_POLICY, DELIVERY_POLICY, WARRANTY_POLICY,
+  IPHONE_NOTE, ASK_WHATSAPP_URL,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
+import '../index.css';
+import '../styles/machine-m.css';
+import '../styles/business.css';
+import '../styles/inner.css';
+import '../styles/hardware-landing.css';
+
+const path = '/bakery-billing-machine/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
+
+const title = `Bakery Billing Machine for Cake Shops & Counters | ${BUNDLE_1Y.priceText}`;
+const description = `${PRODUCT_NAME} for bakeries: bill puffs, pastries, bread and cakes from an Android phone, 58mm receipt in 2–3 seconds. ${BUNDLE_1Y.priceText}, ${BUNDLE_1Y.underPerDayText}.`;
+
+const summary = `${PRODUCT_NAME} turns an Android phone and a 58mm Bluetooth thermal receipt printer into a bakery counter. Tap the veg puff and the pastry slice, mark Cash or UPI, tap Print: the receipt is out in 2–3 seconds and the whole order takes 5–6 seconds, with no computer on the counter.`;
+
+const faqs = [
+  {
+    question: 'Can one bakery bill mix a weighed cake with puffs and a packaged item?',
+    answer: 'Yes. Give the plum cake a per-kg rate, the puffs a per-piece price and the rusk packet a fixed price in your menu. At the counter all three go on the same bill: enter the cake weight, tap the puff quantity, add the packet, and the total is worked out for you.',
+  },
+  {
+    question: 'How long does a bakery customer wait for the printed bill?',
+    answer: 'The 58mm Bluetooth thermal receipt printer pushes the receipt out 2–3 seconds after Print is tapped. Counting the item taps and the Cash or UPI choice, one evening bread-and-puff order is done in 5–6 seconds.',
+  },
+  {
+    question: 'Can a cake shop take a custom cake order on the Zipla Billing Machine?',
+    answer: 'You can bill it. Add each cake flavour as its own menu item with a per-kg rate, pick the flavour, enter the weight the customer wants and type a token number in the optional table or token field. Mark Cash or UPI and print the receipt for the customer to bring back at pickup. A separate free-text field for cake writing or design instructions is not among the features listed on this website, so if your cake orders depend on one, ask on WhatsApp before you buy.',
+  },
+  {
+    question: 'Will the bakery counter keep billing in a power cut or with weak mobile data?',
+    answer: 'The printer runs on its own battery for 6 to 8 hours, and once your bakery menu has loaded the phone keeps creating bills without internet. UPI and Razorpay online payments still need a connection, and full multi-device offline sync is not part of the software.',
+  },
+  {
+    question: 'Which bundle suits a new bakery, and what does it cost per day?',
+    answer: `The 3-Year Bundle at ${BUNDLE_3Y.priceText} works out to ${BUNDLE_3Y.perDayText} a day across its three years of software. The 1-Year Bundle at ${BUNDLE_1Y.priceText} is ${BUNDLE_1Y.perDayText} a day, ${BUNDLE_1Y.underPerDayText}, and suits a bakery that wants the lowest entry price. Both carry the same printer. After the included term the software renews at ${RENEWAL_TERMS}.`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webPageNode({ path, name: title, description, about: { '@id': PRODUCT_ID } }),
+    breadcrumbNode(path, [['Bakery Billing Machine', path]]),
+    faqNode(path, faqs),
+  ],
+};
+---
+
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} includeProductSchema>
+  <Header />
+
+  <main class="zb-page">
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Bakery Billing Machine</span>
+    </nav>
+
+    <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="bkm-title">
+      <div class="zb-hero-top">
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Billing machine for bakeries and cake shops</span>
+        <h1 id="bkm-title" class="zb-h1">Bakery Billing Machine for Pastry, Puff and Cake Counters</h1>
+        <PriceBadge alt="Zipla Billing Machine 58mm Bluetooth thermal receipt printer that prints bakery and cake shop bills from an Android phone" />
+        <div class="zb-btnrow">
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
+          ))}
+        </div>
+        <p class="zi-ask">Want to check your bakery menu first? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
+        <p id="bkm-summary" class="zb-lede">{summary}</p>
+        <ul class="zb-ticks" aria-label="How a bakery prices its items">
+          <li>Cakes by weight</li>
+          <li>Puffs by piece</li>
+          <li>Packets at a fixed price</li>
+        </ul>
+      </div>
+      <figure class="zl-vis">
+        <div class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-order-created.webp" alt="Zipla Billing Software Order Created screen on an Android phone with 58mm paper selected, a Print Receipt button and Bluetooth printer connected" width="720" height="1464" loading="eager" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Zipla Billing Software</strong><span>Actual print screen after a counter order</span></figcaption>
+        </div>
+      </figure>
+    </section>
+
+    <section class="zb-facts" aria-label="Bakery billing machine at a glance">
+      <div class="zb-wrap zb-chips">
+        <div class="zb-chip"><strong>Receipt in 2–3 seconds</strong><span>From the moment the counter taps Print.</span></div>
+        <div class="zb-chip"><strong>Whole order in 5–6 seconds</strong><span>Pick items, mark Cash or UPI, print.</span></div>
+        <div class="zb-chip"><strong>Phone as the till</strong><span>No desktop or monitor beside the display case.</span></div>
+        <div class="zb-chip"><strong>Bills without internet</strong><span>Once the menu has loaded on the phone.</span></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="bkm-speed-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Morning bread, evening puffs</span>
+          <h2 id="bkm-speed-title" class="zb-h2">High-Speed Counter Billing for Pastries, Puffs, Breads and Packaged Items</h2>
+          <p class="zb-sec-p">A bakery queue peaks twice: bread and buns before office hours, then patties, puffs and pastries after school. The counter assistant bills from the phone in three moves, so nobody writes a slip and adds it up by hand.</p>
+        </header>
+        <ol class="zb-steps zl-steps3" aria-label="Three moves from item to printed bakery bill">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Tap what the customer points at</h3><p class="zb-steps-p">Two veg puffs, a black forest pastry and a brown bread loaf go on the bill from your popular items list.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Mark Cash or UPI</h3><p class="zb-steps-p">One tap records how the customer paid, which later feeds the owner's daily split.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Print and hand over</h3><p class="zb-steps-p">The 58mm receipt comes out 2–3 seconds after Print, ready to tuck into the paper bag.</p></li>
+        </ol>
+        <div class="zl-vs">
+          <div class="zl-vs-col">
+            <h3 class="zb-h3">Sold by the piece</h3>
+            <ul class="zb-chk">
+              <li>Veg puffs, paneer patties and cream rolls</li>
+              <li>Pastry slices and cupcakes from the display case</li>
+              <li>Bread loaves, pav packs and buns</li>
+            </ul>
+          </div>
+          <div class="zl-vs-col">
+            <h3 class="zb-h3">Sold by weight or fixed price</h3>
+            <ul class="zb-chk">
+              <li>Plum cake and dry cake by the kg rate you set</li>
+              <li>Loose cookies and nankhatai weighed on your scale</li>
+              <li>Rusk, khari and biscuit packets at their printed price</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="bkm-cake-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Birthday and party orders</span>
+          <h2 id="bkm-cake-title" class="zb-h2">Cake Shop Billing Machine — Custom Cake Orders by Flavour and Weight</h2>
+          <p class="zb-sec-p">A cake shop sells by flavour and by weight. Set each flavour up once in your menu with a per-kg rate, and a half-kg pineapple or a 2 kg chocolate truffle is priced the moment the weight is entered.</p>
+        </header>
+        <div class="zb-tiles">
+          <div class="zb-tile"><span class="zb-tile-k">Flavour</span><h3 class="zb-h3">One menu item per flavour</h3><p>Black forest, butterscotch, pineapple and chocolate truffle each carry their own rate. An eggless version is simply another item.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Weight</span><h3 class="zb-h3">Price from the per-kg rate</h3><p>Type 0.5, 1 or 2 kg and the bill shows the price for that weight, so the counter never multiplies on a calculator.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Pickup</span><h3 class="zb-h3">Token on the receipt</h3><p>Type a token number in the optional table or token field, mark Cash or UPI and hand over the printed receipt for the pickup.</p></div>
+        </div>
+        <p class="zb-sec-p">Need to record the message for the cake top or a design request? A separate free-text field for that is not among the features listed on this website. <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a> before you buy if your cake orders depend on one.</p>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="bkm-owner-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Owner controls</span>
+          <h2 id="bkm-owner-title" class="zb-h2">Who in the bakery sees what?</h2>
+          <p class="zb-sec-p">Three separate PINs split the work. The counter assistant cannot open the owner's figures, and the back room never touches billing.</p>
+        </header>
+        <div class="zb-tiles">
+          <div class="zb-tile"><span class="zb-tile-k">PIN 1</span><h3 class="zb-h3">Billing Counter</h3><p>For the person behind the display case: bill, mark Cash or UPI, print. That is all this PIN opens.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">PIN 2</span><h3 class="zb-h3">Kitchen Screen</h3><p>For the baking room, if you use it: orders arrive under Confirmed and move to Preparing and Ready.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">PIN 3</span><h3 class="zb-h3">Owner Dashboard</h3><p>For you alone: the day's Cash and UPI split, so the drawer count at closing can be checked against it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="bkm-spec-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">What you set up</span>
+          <h2 id="bkm-spec-title" class="zb-h2">Bakery counter setup: the verified 58mm specifications</h2>
+        </header>
+        <table class="zb-wf zb-wf--2 zi-wf-text" aria-label="Zipla Billing Machine specifications for a bakery counter">
+          <tbody>
+            <tr><th scope="row">Printer</th><td>58mm Bluetooth thermal receipt printer; thermal paper only, no ink or cartridge</td></tr>
+            <tr><th scope="row">Billing screen</th><td>Your own Android phone or tablet, paired over Bluetooth. {IPHONE_NOTE}</td></tr>
+            <tr><th scope="row">Battery backup</th><td>6 to 8 hours on the printer</td></tr>
+            <tr><th scope="row">In the box</th><td>Printer, charging cable or charger, 2 sample thermal paper rolls</td></tr>
+            <tr><th scope="row">Software included</th><td>3 years with the 3-Year Bundle, 12 months with the 1-Year Bundle; then {RENEWAL_TERMS}</td></tr>
+            <tr><th scope="row">Warranty</th><td>{WARRANTY_POLICY}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="bkm-bundle-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Bundle pricing</span>
+          <h2 id="bkm-bundle-title" class="zb-h2">Choose a bundle for your bakery counter</h2>
+          <p class="zb-sec-p">The printer, the box and the bakery features are identical in both. You are choosing how many years of software come prepaid.</p>
+        </header>
+      </div>
+      <div class="zl-bundles" data-shared-offer>
+        <OfferCard />
+        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_POLICY} {DELIVERY_POLICY}</p></div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="bkm-faq-title">
+      <div class="zb-wrap zb-faq-wrap">
+        <header class="zb-faq-l">
+          <span class="zb-kicker">Bakery and cake shop questions</span>
+          <h2 id="bkm-faq-title" class="zb-h2">Bakery billing machine FAQs</h2>
+          <p class="zi-faq-intro">These five answers are the same ones in this page's FAQPage markup. The <a href="/faq/">Zipla Billing Machine FAQ</a> covers delivery, warranty and setup.</p>
+        </header>
+        <FaqList faqs={faqs} />
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="bkm-next-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Before you buy</span>
+          <h2 id="bkm-next-title" class="zb-h2">Compare the machine, the price and the software side</h2>
+          <p class="zb-sec-p">Full specifications sit on the <a href="/zipla-billing-machine/">Zipla Billing Machine page</a>, every plan is on the <a href="/pricing/">pricing page</a>, and the menu, inventory and day-close features are explained on the <a href="/bakery-billing-software/">bakery billing software</a> page. Running a mithai counter as well? See <a href="/sweet-shop-billing/">sweet shop billing</a>.</p>
+        </header>
+        <div class="zi-rows">
+          <a class="zi-row" href="/coffee-shop-billing-machine/"><strong class="zi-row-h">Coffee and shakes too?</strong><span class="zi-row-p">The coffee shop billing machine →</span></a>
+          <a class="zi-row" href="/bluetooth-mini-billing-machine/"><strong class="zi-row-h">Only need the portable printer?</strong><span class="zi-row-p">How the Bluetooth mini set-up works →</span></a>
+          <a class="zi-row" href="/small-shop-billing-machine/"><strong class="zi-row-h">A tiny stall instead?</strong><span class="zi-row-p">The small shop billing machine →</span></a>
+          <a class="zi-row" href="/restaurant-billing-machine/"><strong class="zi-row-h">Dine-in tables as well?</strong><span class="zi-row-p">The restaurant billing machine →</span></a>
+        </div>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
