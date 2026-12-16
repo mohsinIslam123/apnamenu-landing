@@ -2,7 +2,7 @@
 // Layout.astro renders one @graph per page from these nodes; astro.config.mjs reads PAGE_LASTMOD for the sitemap.
 import {
   PRODUCT_NAME, ENTERPRISE_NAME, CONTACT, BUNDLES, SOFTWARE_ONLY, PRINTER_BUNDLED, PRINTER_COMPAT,
-  WARRANTY_POLICY, PAYMENT_POLICY, RENEWAL_POLICY,
+  WARRANTY_POLICY, PAYMENT_POLICY, RENEWAL_POLICY, RENEWAL_TERMS,
 } from './offer.js';
 
 export const SITE = 'https://zipla.in';
@@ -14,6 +14,8 @@ export const PRODUCT_URL = `${SITE}/zipla-billing-machine/`;
 
 /** Release date of the December 2026 pricing alignment. Only pages whose content changed in that release carry it. */
 export const RELEASE_DATE = '2026-12-04';
+/** Renewal and software-only price change to ₹3,999/year or ₹9,999 for 3 years, plus the Sprint 1 page upgrades. */
+export const RENEWAL_PRICE_DATE = '2026-12-16';
 
 /**
  * Last significant content change per public page, keyed by pathname with a trailing slash.
@@ -22,24 +24,24 @@ export const RELEASE_DATE = '2026-12-04';
  * build (the sitemap serializer in astro.config.mjs throws), so every new page needs an entry.
  */
 export const PAGE_LASTMOD = {
-  '/': '2026-12-06',
-  '/zipla-billing-machine/': RELEASE_DATE,
-  '/pricing/': RELEASE_DATE,
-  '/faq/': '2026-12-06',
-  '/cafe-pos-software/': RELEASE_DATE,
-  '/restaurant-pos-software/': RELEASE_DATE,
-  '/bakery-billing-software/': RELEASE_DATE,
-  '/sweet-shop-billing/': RELEASE_DATE,
-  '/qsr-billing-software/': RELEASE_DATE,
-  '/dhaba-billing-software/': RELEASE_DATE,
-  '/blog/': RELEASE_DATE,
-  '/blog/restaurant-pos-software-checklist/': RELEASE_DATE,
-  '/blog/restaurant-pos-software-price-india/': RELEASE_DATE,
-  '/blog/restaurant-dhaba-gst-invoice-guide-2026/': RELEASE_DATE,
-  '/blog/restaurant-pos-vs-billing-software/': RELEASE_DATE,
+  '/': RENEWAL_PRICE_DATE,
+  '/zipla-billing-machine/': RENEWAL_PRICE_DATE,
+  '/pricing/': RENEWAL_PRICE_DATE,
+  '/faq/': RENEWAL_PRICE_DATE,
+  '/cafe-pos-software/': RENEWAL_PRICE_DATE,
+  '/restaurant-pos-software/': RENEWAL_PRICE_DATE,
+  '/bakery-billing-software/': RENEWAL_PRICE_DATE,
+  '/sweet-shop-billing/': RENEWAL_PRICE_DATE,
+  '/qsr-billing-software/': RENEWAL_PRICE_DATE,
+  '/dhaba-billing-software/': RENEWAL_PRICE_DATE,
+  '/blog/': RENEWAL_PRICE_DATE,
+  '/blog/restaurant-pos-software-checklist/': RENEWAL_PRICE_DATE,
+  '/blog/restaurant-pos-software-price-india/': RENEWAL_PRICE_DATE,
+  '/blog/restaurant-dhaba-gst-invoice-guide-2026/': RENEWAL_PRICE_DATE,
+  '/blog/restaurant-pos-vs-billing-software/': RENEWAL_PRICE_DATE,
   '/contact-us/': '2026-09-22',
   '/shipping-policy/': RELEASE_DATE,
-  '/refund-policy/': RELEASE_DATE,
+  '/refund-policy/': RENEWAL_PRICE_DATE,
   '/terms-and-conditions/': RELEASE_DATE,
   '/privacy-policy/': '2026-12-02',
   '/delete-account/': '2026-12-02',
@@ -74,12 +76,37 @@ export function formatMonth(iso) {
   return formatDate(iso).replace(/^\d+ /, '');
 }
 
+/** Deep copy without null, undefined or empty-string values, so an optional field never ships as "key": null. */
+export function pruneEmpty(value) {
+  if (Array.isArray(value)) return value.map(pruneEmpty).filter((v) => v !== null && v !== undefined && v !== '');
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value)
+        .map(([k, v]) => [k, pruneEmpty(v)])
+        .filter(([, v]) => v !== null && v !== undefined && v !== ''),
+    );
+  }
+  return value;
+}
+
+/** Keeps the first node for each @id, so a page graph can never ship the same entity twice. */
+export function dedupeGraph(nodes) {
+  const seen = new Set();
+  return nodes.filter((node) => {
+    const id = node && node['@id'];
+    if (!id) return true;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
 /**
- * JSON for a <script type="application/ld+json"> body. Escapes the characters that could end the script element or
- * break JavaScript parsers (<, >, &, U+2028, U+2029). The output is still valid JSON with the same values.
+ * JSON for a <script type="application/ld+json"> body. Drops null/undefined/empty values, then escapes the characters
+ * that could end the script element or break JavaScript parsers (<, >, &, U+2028, U+2029). The output is still valid JSON.
  */
 export function serializeJsonLd(data) {
-  return JSON.stringify(data)
+  return JSON.stringify(pruneEmpty(data))
     .replace(/</g, '\\u003c')
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026')
@@ -133,6 +160,7 @@ export const productNode = {
   '@id': PRODUCT_ID,
   name: PRODUCT_NAME,
   url: PRODUCT_URL,
+  sku: 'ZIPLA-BM-58MM',
   image: `${SITE}/images/hero-printer-billing-machine.webp`,
   description: `${PRODUCT_NAME}: a ${PRINTER_BUNDLED} bundled with billing software for Indian restaurants, cafes, bakeries, sweet shops, QSRs and dhabas. The 3-Year Bundle includes 3 years of software and the 1-Year Bundle includes 12 months. ${RENEWAL_POLICY} The software works on Android and Windows with ${PRINTER_COMPAT}.`,
   category: 'Bluetooth thermal billing printer with billing software',
@@ -148,19 +176,28 @@ export const productNode = {
   offers: BUNDLES.map((b) => ({
     '@type': 'Offer',
     name: b.name,
+    sku: `ZIPLA-BM-${b.years}Y`,
     description: `${b.includes}. ${PAYMENT_POLICY}`,
     url: PRODUCT_URL,
     price: String(b.amount),
     priceCurrency: 'INR',
+    priceValidUntil: '2027-12-31',
     availability: 'https://schema.org/InStock',
     itemCondition: 'https://schema.org/NewCondition',
     areaServed: 'IN',
     seller: { '@id': ORG_ID },
-    // Free delivery across India is stated in the Shipping Policy. Handling and transit times are not marked up.
+    // From the Shipping Policy (offer.js PAYMENT_POLICY and DELIVERY_POLICY): free delivery across India, dispatched
+    // within 24 to 48 hours of payment confirmation, delivered 3 to 4 working days after dispatch.
+    // No hasMerchantReturnPolicy: hardware has no return after dispatch, and the owner chose not to mark that up.
     shippingDetails: {
       '@type': 'OfferShippingDetails',
       shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'INR' },
       shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
+        transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 4, unitCode: 'DAY' },
+      },
     },
   })),
 };
@@ -193,15 +230,18 @@ export const softwareNode = {
     `Thermal printing on ${PRINTER_COMPAT}`,
   ],
   author: { '@id': ORG_ID },
-  offers: {
+  offers: [
+    { years: 1, amount: SOFTWARE_ONLY.amount },
+    { years: 3, amount: SOFTWARE_ONLY.threeYearAmount },
+  ].map(({ years, amount }) => ({
     '@type': 'Offer',
-    name: `${SOFTWARE_ONLY.name}, 1 year`,
-    description: `Billing software without the printer, ${SOFTWARE_ONLY.perYear}, ${SOFTWARE_ONLY.forWho}. Starts with a ${SOFTWARE_ONLY.trial}. Also the renewal price after a bundle's included term.`,
+    name: `${SOFTWARE_ONLY.name}, ${years} ${years === 1 ? 'year' : 'years'}`,
+    description: `Billing software without the printer, ${RENEWAL_TERMS}, ${SOFTWARE_ONLY.forWho}. Starts with a ${SOFTWARE_ONLY.trial}. Also the renewal price after a bundle's included term.`,
     url: `${SITE}/pricing/`,
-    price: String(SOFTWARE_ONLY.amount),
+    price: String(amount),
     priceCurrency: 'INR',
     seller: { '@id': ORG_ID },
-  },
+  })),
 };
 
 // ---------- per-page node builders ----------

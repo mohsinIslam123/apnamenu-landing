@@ -11,7 +11,7 @@ import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
 import {
-  BUNDLE_3Y, BUNDLE_1Y, SOFTWARE_ONLY, RENEWAL, PAYMENT_POLICY, CANCEL_POLICY, SETUP_POLICY, TAX_NOTE, NO_HARDWARE_TRIAL, CONTACT, ONSITE_VISIT,
+  BUNDLE_3Y, BUNDLE_1Y, SOFTWARE_ONLY, RENEWAL, RENEWAL_TERMS, PAYMENT_POLICY, CANCEL_POLICY, SETUP_POLICY, TAX_NOTE, NO_HARDWARE_TRIAL, CONTACT, ONSITE_VISIT,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, formatDateMDY } from '../lib/seo.js';
 
@@ -24,7 +24,7 @@ const updated = pageDate(path);
 const termsFaqs = [
   { question: "Who can use Zipla Billing Machine?", answer: "These Terms say that users must be at least 18, act for a business, provide accurate registration information and comply with applicable laws." },
   { question: "Does Zipla Billing Machine offer a free trial?", answer: `Only for the software-only plan. These Terms state that the software-only plan (${SOFTWARE_ONLY.perYear}) starts with a 14-day free trial with no credit card or payment required. ${NO_HARDWARE_TRIAL}` },
-  { question: "What are the current Zipla Billing Machine prices?", answer: `The 3-Year Bundle is ${BUNDLE_3Y.priceText} and the 1-Year Bundle is ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth thermal printer. Software renewal and the software-only plan are ${RENEWAL.perYear}. ${SETUP_POLICY}. ${TAX_NOTE}` },
+  { question: "What are the current Zipla Billing Machine prices?", answer: `The 3-Year Bundle is ${BUNDLE_3Y.priceText} and the 1-Year Bundle is ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth thermal printer. Software renewal and the software-only plan are ${RENEWAL_TERMS}. ${SETUP_POLICY}. ${TAX_NOTE}` },
   { question: "What does the Terms refund policy say?", answer: "These Terms state a 7-day refund window for paid software subscriptions, subject to the conditions listed in the Refund Policy section. Hardware damaged in transit must be reported within 48 hours of delivery with an uncut unboxing video." },
   { question: "How can I stop using Zipla Billing Machine or request account deletion?", answer: `You may stop using Zipla Billing Machine at any time. To request account and data deletion, email ${CONTACT.email} as stated in these Terms.` },
   { question: "Where can I read Zipla Billing Machine privacy practices?", answer: "Read the Zipla Billing Machine Privacy Policy, which these Terms incorporate by reference for the collection and use of personal data." },
@@ -89,8 +89,8 @@ const jsonLd = {
         <ul>
           <li><strong>{BUNDLE_3Y.name}:</strong> {BUNDLE_3Y.priceText} ({BUNDLE_3Y.includes})</li>
           <li><strong>{BUNDLE_1Y.name}:</strong> {BUNDLE_1Y.priceText} ({BUNDLE_1Y.includes})</li>
-          <li><strong>Software renewal after a bundle's included term:</strong> {RENEWAL.perYear}</li>
-          <li><strong>Software-only plan:</strong> {SOFTWARE_ONLY.perYear}, {SOFTWARE_ONLY.forWho}</li>
+          <li><strong>Software renewal after a bundle's included term:</strong> {RENEWAL_TERMS}</li>
+          <li><strong>Software-only plan:</strong> {SOFTWARE_ONLY.terms}, {SOFTWARE_ONLY.forWho}</li>
           <li><strong>Setup and training:</strong> Guided online setup and online training are included. An optional in-person onboarding visit in Delhi NCR costs {ONSITE_VISIT.text}.</li>
         </ul>
         <p>All prices are in Indian Rupees (INR). {TAX_NOTE} Pricing is subject to change with at least 30 days advance notice to existing subscribers.</p>

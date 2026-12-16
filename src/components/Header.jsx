@@ -25,6 +25,7 @@ export default function Header() {
             id="primary-navigation"
             aria-label="Primary navigation"
           >
+            <a className="zp-nav-a" href="/zipla-billing-machine/">Zipla Billing Machine</a>
             <a className="zp-nav-a" href="/#features">Features</a>
             <a className="zp-nav-a" href="/pricing/">Pricing</a>
             <a className="zp-nav-a" href="/faq/">FAQ</a>

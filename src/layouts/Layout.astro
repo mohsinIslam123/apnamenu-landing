@@ -1,6 +1,6 @@
 ---
 import '../styles/zipla.css';
-import { websiteNode, organizationNode, softwareNode, productNode, serializeJsonLd, PRODUCT_ID, SOFTWARE_ID } from '../lib/seo.js';
+import { websiteNode, organizationNode, softwareNode, productNode, serializeJsonLd, dedupeGraph, PRODUCT_ID, SOFTWARE_ID } from '../lib/seo.js';
 
 interface Props {
   title?: string;
@@ -8,6 +8,8 @@ interface Props {
   canonical?: string | null;
   ogImage?: string;
   ogImageAlt?: string;
+  /** "website" by default; blog posts pass "article". */
+  ogType?: 'website' | 'article';
   robots?: string;
   jsonLd?: object;
   zp?: boolean;
@@ -28,6 +30,7 @@ const {
   canonical = 'https://zipla.in/',
   ogImage = 'https://zipla.in/og-image.jpg',
   ogImageAlt = 'Zipla Billing Machine logo on a dark background',
+  ogType = 'website',
   robots,
   jsonLd,
   zp = false,
@@ -83,7 +86,8 @@ const pageGraph = Array.isArray(pageJsonLd?.["@graph"])
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@graph": [...globalGraph, ...(dropOmittedRefs(pageGraph) as object[])]
+  // One node per @id: a page can never repeat a site-wide entity such as the Product or the Organization.
+  "@graph": dedupeGraph([...globalGraph, ...(dropOmittedRefs(pageGraph) as object[])])
 };
 
 // GA4 Measurement ID — zipla.in
@@ -104,7 +108,7 @@ const GA_ID = 'G-48WXKXR3F1';
       <!-- Open Graph -->
       <meta property="og:title" content={title} {...appNameAttr} />
       <meta property="og:description" content={description} {...appNameAttr} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:url" content={canonical} />
       <meta property="og:site_name" content="Zipla Billing Machine" />
       <meta property="og:locale" content="en_IN" />

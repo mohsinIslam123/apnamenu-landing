@@ -168,6 +168,7 @@ html:root .zp-hdr.site-header {
   font-weight: 500;
   color: var(--zp-ink-2);
   text-decoration: none;
+  white-space: nowrap;
 }
 .zp-nav-a:hover {
   color: var(--zp-ink);

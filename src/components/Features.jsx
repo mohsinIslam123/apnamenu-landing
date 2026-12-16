@@ -150,6 +150,7 @@ export default function QuickAnswer() {
               Choose a plan around the operational handoff your team needs to manage.
             </p>
 
+            <div className="zh-wf-wrap" style={{ overflowX: 'auto' }}>
             <table className="zh-wf">
               <thead>
                 <tr>
@@ -188,6 +189,7 @@ export default function QuickAnswer() {
                 </tr>
               </tbody>
             </table>
+            </div>
           </div>
         </div>
 

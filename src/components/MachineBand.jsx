@@ -6,7 +6,10 @@ import { buyAttrs, PRODUCT_NAME, BUNDLES, PAYMENT_POLICY_SHORT, NO_HARDWARE_TRIA
 // The sample bill is real text inside an element with role="img" and an aria-label (decoration with a text equivalent).
 // The printer photo is the first large picture of the page: eager, fetchpriority high, width and height set.
 // `seePricing` and `compareLink` are true by default; /pricing/ and /zipla-billing-machine/ turn off the link to themselves.
-export default function MachineBand({ seePricing = true, compareLink = true }) {
+// Pages may pass a page-specific photo alt; the default describes the product.
+const DEFAULT_ALT = 'Zipla Billing Machine, a 58mm Bluetooth thermal printer'
+
+export default function MachineBand({ seePricing = true, compareLink = true, imgAlt = DEFAULT_ALT }) {
   return (
     <div className="zm-r">
       <div className="zm-stage">
@@ -33,7 +36,7 @@ export default function MachineBand({ seePricing = true, compareLink = true }) {
           <img
             className="zm-mach-img"
             src="/images/hero-printer-billing-machine.webp"
-            alt="Zipla Billing Machine, a 58mm Bluetooth thermal printer"
+            alt={imgAlt}
             width="760"
             height="1025"
             loading="eager"
