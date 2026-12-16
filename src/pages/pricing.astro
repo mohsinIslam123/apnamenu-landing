@@ -24,7 +24,7 @@ const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
 const h1Text = 'Restaurant Billing Machine Pricing in India';
 const title = `${PRODUCT_NAME} Price — ${BUNDLE_1Y.priceText} (Under ₹14/Day)`;
-const description = `${PRODUCT_NAME} price: 1-Year Bundle ${BUNDLE_1Y.priceText} (${BUNDLE_1Y.underPerDayText}) or 3-Year Bundle ${BUNDLE_3Y.priceText}, both with a 58mm Bluetooth printer. Renewal ${RENEWAL.perYear}. Buy now.`;
+const description = `${PRODUCT_NAME} price: 1-Year Bundle ${BUNDLE_1Y.priceText} (${BUNDLE_1Y.underPerDayText}) or 3-Year Bundle ${BUNDLE_3Y.priceText}, both with a 58mm Bluetooth printer. Renewal ${RENEWAL.perYear}.`;
 
 const faqs = [
   {
@@ -79,7 +79,7 @@ const jsonLd = {
 };
 ---
 
-<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} includeProductSchema includeSoftwareSchema>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} includeProductSchema>
   <Header />
 
   <main class="zb-page">

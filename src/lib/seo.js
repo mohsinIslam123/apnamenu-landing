@@ -128,9 +128,10 @@ export const organizationNode = {
   // "Zipla POS" is the Play Store name of the Android app; it lives only here and on the Play Store compliance pages.
   alternateName: [PRODUCT_NAME, 'Zipla POS'],
   url: `${SITE}/`,
-  logo: { '@type': 'ImageObject', url: `${SITE}/zipla-logo.webp` },
+  logo: { '@type': 'ImageObject', url: `${SITE}/zipla-logo.webp`, width: 640, height: 211 },
   description: `${ENTERPRISE_NAME} is an ${CONTACT.registration} in ${CONTACT.region}. It sells the ${PRODUCT_NAME}, a ${PRINTER_BUNDLED} bundled with billing software for Indian food businesses.`,
   email: CONTACT.email,
+  telephone: CONTACT.phoneDisplay,
   areaServed: 'IN',
   address: {
     '@type': 'PostalAddress',

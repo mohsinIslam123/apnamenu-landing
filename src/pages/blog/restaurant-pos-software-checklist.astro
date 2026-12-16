@@ -13,8 +13,9 @@ import '../../styles/business.css';
 import '../../styles/inner.css';
 import '../../styles/reading.css';
 
-const title = 'Restaurant Billing Software Checklist: What to Test Before You Switch | Zipla Billing Machine';
-const description = 'A practical restaurant billing software checklist for Indian food businesses: test billing, GST invoices, payments, kitchen handoff, QR ordering, printing and offline billing before you switch.';
+const title = 'Restaurant Billing Software Checklist: Test Before Switching';
+const headline = 'Restaurant Billing Software Checklist: What to Test Before You Switch';
+const description = 'Restaurant billing software checklist for India: test billing, GST invoices, payments, kitchen handoff, QR ordering, printing and offline billing.';
 const path = '/blog/restaurant-pos-software-checklist/';
 const canonical = `https://zipla.in${path}`;
 const published = '2026-09-21';
@@ -48,11 +49,12 @@ const jsonLd = {
   '@graph': [
     webPageNode({ path, name: title, description }),
     {
-      '@type': 'BlogPosting',
+      '@type': 'Article',
       '@id': canonical + '#article',
-      headline: title,
+      headline,
       description,
       url: canonical,
+      image: 'https://zipla.in/images/hero-printer-billing-machine.webp',
       datePublished: published,
       dateModified: updated,
       author: { '@id': ORG_ID },
@@ -66,7 +68,7 @@ const jsonLd = {
 };
 ---
 
-<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} ogType="article" publishedTime={published}>
   <Header />
 
   <main class="zb-page">
