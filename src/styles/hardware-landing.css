@@ -1,0 +1,55 @@
+/* hardware-landing.css: the three hardware-first landing pages (/bluetooth-mini-billing-machine/, /small-shop-billing-machine/,
+   /restaurant-billing-machine/). Loaded after business.css and inner.css, so it only adds what those two sheets do not have.
+   Every class carries the prefix zl- and every rule sits under .zp (the opt-in root class of Layout.astro), so no other page can pick it up.
+   Values come from tokens.css only: no raw colour, no font stack, no new radius or shadow. No global token is changed here. */
+
+/* ---------- hero: the page's own screenshot sits in the "vis" grid area (the product pages use the machine band there) ---------- */
+.zp .zb-hero > .zl-vis { grid-area: vis; min-width: 0; margin: 0; width: 100%; max-width: 560px; }
+.zp .zl-vis .zb-proof-frame { margin: 0; }
+.zp .zl-vis .zb-proof-frame:not(.zb-proof-frame--phone) img { width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .zp .zb-hero > .zl-vis { position: sticky; top: 24px; align-self: start; margin-top: 6px; max-width: none; }
+}
+
+/* ---------- a table that scrolls sideways on a phone instead of widening the page ---------- */
+.zp .zl-scroll { margin-top: 20px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.zp .zl-scroll:focus-visible { outline: 2px solid var(--zp-ink); outline-offset: 2px; }
+.zp .zl-scroll .zb-wf { min-width: 520px; }
+.zp .zl-scroll .zb-wf--3 { min-width: 600px; }
+.zp .zl-cap { margin: 20px 0 0; }
+.zp .zl-cap + .zl-scroll { margin-top: 0; }
+
+/* ---------- two-sided comparison: two stacked lists on a phone, side by side from 640 px ---------- */
+.zp .zl-vs { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.zp .zl-vs-col { min-width: 0; padding: 22px; border: 1px solid var(--zp-line-5); border-radius: var(--zp-r-xl); background: var(--zp-card); }
+.zp .zl-vs-col--us { border: 1.5px solid var(--zp-gold); background: var(--zp-cream); }
+.zp .zl-vs-col .zb-chk { margin-top: 14px; }
+@media (min-width: 640px) {
+  .zp .zl-vs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- daily cost math: one big figure plus the sum behind it ---------- */
+.zp .zl-math { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.zp .zl-math > * { min-width: 0; }
+.zp .zl-stat { padding: 22px; border: 1.5px solid var(--zp-gold); border-radius: var(--zp-r-xl); background: var(--zp-cream); }
+.zp .zl-stat-k { display: block; margin: 0 0 10px; font-family: var(--zp-font-mono); font-size: var(--zp-fs-label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--zp-ink-3); }
+.zp .zl-stat-n { display: block; font-family: var(--zp-font-head); font-size: var(--zp-fs-price); font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.zp .zl-stat-s { margin: 10px 0 0; font-size: var(--zp-fs-small); line-height: 1.5; color: var(--zp-ink-2); }
+@media (min-width: 800px) {
+  .zp .zl-math { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; }
+}
+
+/* ---------- small print under the Buy cards (cancellation rule, delivery) ---------- */
+.zp .zl-fine { margin: 0; max-width: 46em; font-size: var(--zp-fs-small); line-height: 1.5; color: var(--zp-ink-2); }
+
+/* ---------- three numbered steps: three columns from 900 px (business.css gives .zb-steps four columns there) ---------- */
+@media (min-width: 900px) {
+  .zp .zb-steps.zl-steps3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- keeps a hyphenated word such as Dine-In on one line in a heading ---------- */
+.zp .zl-nb { white-space: nowrap; }
+
+/* ---------- bundle cards inside a page section: the section already has the vertical padding ---------- */
+.zp .zl-bundles .zm-offer-sec { padding-top: 0; padding-bottom: 0; }
+.zp .zl-fine-wrap { margin-top: 14px; }

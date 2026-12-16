@@ -1,0 +1,235 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.jsx';
+import Footer from '../components/Footer.jsx';
+import OfferCard from '../components/OfferCard.jsx';
+import FaqList from '../components/FaqList.jsx';
+import PriceBadge from '../components/PriceBadge.jsx';
+import { buyAttrs,
+  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, RENEWAL_TERMS, CANCEL_POLICY, DELIVERY_POLICY, CAPTAIN_NOTE,
+  ASK_WHATSAPP_URL,
+} from '../lib/offer.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
+import '../index.css';
+import '../styles/machine-m.css';
+import '../styles/business.css';
+import '../styles/inner.css';
+import '../styles/hardware-landing.css';
+
+const path = '/restaurant-billing-machine/';
+const canonical = `https://zipla.in${path}`;
+const updated = pageDate(path);
+
+// "Under ₹500 a month" is worked out from the bundle prices, so the claim can never outlive a price change.
+const MONTH_CAP = 500;
+const renewalPerMonth = (RENEWAL.amount / 12).toFixed(2);
+if (BUNDLE_1Y.amount / 12 >= MONTH_CAP || BUNDLE_3Y.amount / 36 >= MONTH_CAP || RENEWAL.amount / 12 >= MONTH_CAP) {
+  throw new Error(`restaurant-billing-machine: a monthly cost is no longer under ₹${MONTH_CAP}. Rewrite the "under ₹${MONTH_CAP}/month" copy.`);
+}
+
+const title = `Restaurant Billing Machine with Kitchen Screen | ${BUNDLE_1Y.priceText}`;
+const description = `${PRODUCT_NAME} for restaurants: Table QR ordering, Kitchen Screen sync and a 58mm Bluetooth printer. ${BUNDLE_1Y.priceText}, ${BUNDLE_1Y.perMonthText} a month. Three PINs.`;
+
+const summary = `${PRODUCT_NAME} is a restaurant billing machine for dine-in and parcel orders. Guests order from a Table QR, the order appears on the Kitchen Screen, and the 58mm Bluetooth thermal printer prints the KOT and the customer bill in 2–3 seconds. Three separate PINs keep the owner in control, from ${BUNDLE_1Y.perMonthText} a month.`;
+
+const faqs = [
+  {
+    question: 'Can the Zipla Billing Machine work as a restaurant order taking machine?',
+    answer: `Yes, in two ways. Guests can scan a Table QR, open your menu on their own phone and place the order. Or a waiter can take it with the Captain App. ${CAPTAIN_NOTE}`,
+  },
+  {
+    question: 'Does it handle parcel and takeaway orders as well as dine-in?',
+    answer: 'Yes. On the payment screen you choose Dine-In, Takeaway or Delivery as the order type, and there is an optional table or token field. Parcel bills are marked Cash or UPI like any other bill and print on the 58mm receipt.',
+  },
+  {
+    question: 'Can my cashier see the owner dashboard?',
+    answer: 'Only with the owner PIN. Billing Counter, Kitchen Screen and Owner Dashboard each open with their own PIN. The cashier bills at the counter, the cook works from the Kitchen Screen, and the daily Cash and UPI split stays with the owner.',
+  },
+  {
+    question: 'How does the Kitchen Screen know when an order is ready?',
+    answer: 'The cook moves each order through Confirmed, Preparing and Ready on the Kitchen Screen. Table QR and counter orders appear there as they arrive, so nobody has to shout a table number across the restaurant.',
+  },
+  {
+    question: `Is a billing machine for restaurant use really under ₹${MONTH_CAP} a month?`,
+    answer: `Yes, on the numbers. The 1-Year Bundle at ${BUNDLE_1Y.priceText} works out to ${BUNDLE_1Y.perMonthText} a month over its 12 months of software, and the 3-Year Bundle at ${BUNDLE_3Y.priceText} to ${BUNDLE_3Y.perMonthText} a month. You pay in full when you buy, so this is a spread, not a monthly fee. After the included term the software renews at ${RENEWAL_TERMS}; ${RENEWAL.perYear} is ₹${renewalPerMonth} a month.`,
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    webPageNode({ path, name: title, description, about: { '@id': PRODUCT_ID } }),
+    breadcrumbNode(path, [['Restaurant Billing Machine', path]]),
+    faqNode(path, faqs),
+  ],
+};
+---
+
+<Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} includeProductSchema>
+  <Header />
+
+  <main class="zb-page">
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Restaurant Billing Machine</span>
+    </nav>
+
+    <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="rbm-title">
+      <div class="zb-hero-top">
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Billing machine for restaurants</span>
+        <h1 id="rbm-title" class="zb-h1">Restaurant Billing Machine for <span class="zl-nb">Dine-In</span> and Parcel</h1>
+        <PriceBadge alt="Zipla Billing Machine 58mm Bluetooth printer that prints KOTs and customer bills for dine-in and parcel orders at a restaurant" />
+        <div class="zb-btnrow">
+          {BUNDLES.map((b, i) => (
+            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
+          ))}
+        </div>
+        <p class="zi-ask">Have a question first? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
+        <p id="rbm-summary" class="zb-lede">{summary}</p>
+        <ul class="zb-ticks" aria-label="What a restaurant gets">
+          <li>Table QR ordering</li>
+          <li>Kitchen Screen sync</li>
+          <li>Dine-in and parcel</li>
+        </ul>
+      </div>
+      <figure class="zl-vis">
+        <div class="zb-proof-frame">
+          <img src="/screenshots/ss-kds.webp" alt="Zipla Kitchen Screen on a laptop showing restaurant orders in Confirmed, Preparing and Ready columns with Start Cooking and Mark Ready buttons" width="1232" height="860" loading="eager" decoding="async" />
+          <figcaption class="zb-proof-cap"><strong>Zipla Kitchen Screen</strong><span>Actual screenshot of the order queue</span></figcaption>
+        </div>
+      </figure>
+    </section>
+
+    <section class="zb-facts" aria-label="Restaurant billing machine at a glance">
+      <div class="zb-wrap zb-chips">
+        <div class="zb-chip"><strong>Table QR ordering</strong><span>Guests scan, browse the menu and order on their own phones.</span></div>
+        <div class="zb-chip"><strong>Kitchen Screen</strong><span>Orders move through Confirmed, Preparing and Ready.</span></div>
+        <div class="zb-chip"><strong>KOT and bill in 2–3 seconds</strong><span>Printed on the 58mm Bluetooth printer.</span></div>
+        <div class="zb-chip"><strong>3 separate PINs</strong><span>Counter, kitchen and owner each get their own.</span></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="rbm-flow-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Full dine-in and parcel flow</span>
+          <h2 id="rbm-flow-title" class="zb-h2">How does an order travel from the table to the kitchen to the bill?</h2>
+          <p class="zb-sec-p">One order, four hand-offs. Nobody walks a paper slip between the dining area, the kitchen and the counter.</p>
+        </header>
+        <ol class="zb-steps" aria-label="Four steps from table order to printed bill">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Guest orders at the table</h3><p class="zb-steps-p">The guest scans the Table QR and orders from your menu. A waiter can instead enter the order on a phone or tablet at the table.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Kitchen Screen shows it</h3><p class="zb-steps-p">The order lands on the Kitchen Screen under Confirmed. The cook starts it, then marks it Ready.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">The KOT prints</h3><p class="zb-steps-p">The 58mm Bluetooth printer prints the kitchen order ticket in 2–3 seconds, for cooks who work from paper.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Bill and payment</h3><p class="zb-steps-p">At the counter, mark Cash or UPI and tap Print. The customer bill prints in 2–3 seconds; a full order takes 5–6 seconds.</p></li>
+        </ol>
+        <div class="zl-vs">
+          <div class="zl-vs-col">
+            <h3 class="zb-h3">A dine-in order</h3>
+            <ul class="zb-chk">
+              <li>Starts at a Table QR or with a waiter at the table</li>
+              <li>Carries the table number to the Kitchen Screen</li>
+              <li>Is billed at the Billing Counter with Cash or UPI marked</li>
+            </ul>
+          </div>
+          <div class="zl-vs-col">
+            <h3 class="zb-h3">A parcel order</h3>
+            <ul class="zb-chk">
+              <li>Starts at the counter: pick Takeaway as the order type</li>
+              <li>Can use the optional Table / Token field for a token number</li>
+              <li>Is marked Cash or UPI and printed on the same 58mm printer</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="rbm-owner-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Owner control</span>
+          <h2 id="rbm-owner-title" class="zb-h2">How do 3 separate PINs keep the owner in control?</h2>
+          <p class="zb-sec-p">Staff open only the screen they work on. The totals stay with you.</p>
+        </header>
+        <div class="zb-tiles">
+          <div class="zb-tile"><span class="zb-tile-k">PIN 1</span><h3 class="zb-h3">Billing Counter</h3><p>The cashier creates bills, marks Cash or UPI and prints receipts. Nothing else opens with this PIN.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">PIN 2</span><h3 class="zb-h3">Kitchen Screen</h3><p>The kitchen team sees incoming orders and moves them to Preparing and Ready. That PIN opens the kitchen screen only.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">PIN 3</span><h3 class="zb-h3">Owner Dashboard</h3><p>Only you open it. The daily Cash and UPI split stays with the owner.</p></div>
+        </div>
+        <p class="zb-sec-p">Want the wider restaurant workflow, with GST invoices and stock alerts? Read the <a href="/restaurant-pos-software/">restaurant counter, table and kitchen guide</a>.</p>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="rbm-cost-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Under ₹{MONTH_CAP} a month</span>
+          <h2 id="rbm-cost-title" class="zb-h2">What does a billing machine for restaurant owners cost each month?</h2>
+        </header>
+        <div class="zl-math">
+          <div class="zl-stat">
+            <span class="zl-stat-k">1-Year Bundle, per month</span>
+            <span class="zl-stat-n">{BUNDLE_1Y.perMonthText}</span>
+            <p class="zl-stat-s">{BUNDLE_1Y.priceText} over 12 months of software, printer included. The 3-Year Bundle is {BUNDLE_3Y.perMonthText} a month over 3 years.</p>
+          </div>
+          <div>
+            <p class="zi-caption zl-cap" id="zl-cap-res-1">Monthly cost of each plan, all under ₹{MONTH_CAP}</p>
+            <div class="zl-scroll" role="region" aria-label="Monthly cost table, scrolls sideways on small screens" tabindex="0">
+              <table class="zb-wf zb-wf--2" aria-labelledby="zl-cap-res-1">
+                <thead>
+                  <tr><th scope="col">Plan</th><th scope="col">Per month</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">{BUNDLE_3Y.name}, {BUNDLE_3Y.priceText}</th><td>{BUNDLE_3Y.perMonthText}</td></tr>
+                  <tr><th scope="row">{BUNDLE_1Y.name}, {BUNDLE_1Y.priceText}</th><td>{BUNDLE_1Y.perMonthText}</td></tr>
+                  <tr><th scope="row">Software renewal, {RENEWAL.perYear}</th><td>₹{renewalPerMonth}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="zb-sec-p">You pay in full when you buy, so these figures spread the price over the software term. They are not a monthly fee.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="rbm-bundle-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Bundle pricing</span>
+          <h2 id="rbm-bundle-title" class="zb-h2">Pick the bundle for your restaurant</h2>
+          <p class="zb-sec-p">Both bundles include the same printer and the same Table QR, Kitchen Screen and PIN features. Only the software period differs.</p>
+        </header>
+      </div>
+      <div class="zl-bundles" data-shared-offer>
+        <OfferCard />
+        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_POLICY} {DELIVERY_POLICY}</p></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="rbm-faq-title">
+      <div class="zb-wrap zb-faq-wrap">
+        <header class="zb-faq-l">
+          <span class="zb-kicker">Restaurant owner questions</span>
+          <h2 id="rbm-faq-title" class="zb-h2">Restaurant billing machine FAQs</h2>
+          <p class="zi-faq-intro">Every answer is visible on this page and matches the FAQPage markup. For more, see the full <a href="/faq/">Zipla Billing Machine FAQ</a>.</p>
+        </header>
+        <FaqList faqs={faqs} />
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="rbm-next-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Next step</span>
+          <h2 id="rbm-next-title" class="zb-h2">Check the machine, then the price</h2>
+          <p class="zb-sec-p">The <a href="/zipla-billing-machine/">Zipla Billing Machine page</a> lists the full specifications and the in-the-box contents. The <a href="/pricing/">pricing page</a> compares every plan.</p>
+        </header>
+        <div class="zi-rows">
+          <a class="zi-row" href="/bluetooth-mini-billing-machine/"><strong class="zi-row-h">Counter-only service?</strong><span class="zi-row-p">The Bluetooth mini billing machine, no computer →</span></a>
+          <a class="zi-row" href="/small-shop-billing-machine/"><strong class="zi-row-h">A small shop or stall?</strong><span class="zi-row-p">Replace the handwritten kacha parchi →</span></a>
+        </div>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
