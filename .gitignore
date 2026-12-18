@@ -4,3 +4,13 @@ dist/
 .astro/
 repomix*.xml
 NPX-Repomix-*.xml
+
+# Secrets (keep .env.example tracked)
+.env
+.env.local
+.env.production
+.env.development
+.env.*.local
+*.pem
+*.key
+!.env.example
