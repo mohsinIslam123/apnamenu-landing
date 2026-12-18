@@ -1,3 +1,11 @@
+## CRITICAL REPO, SEO & DEPLOY SAFETY RULES (NON-NEGOTIABLE)
+
+- NEVER run destructive git/shell commands (`rm -rf`, `git push origin main`, `git push --force`, `git push -f`, `git reset --hard`, `git clean -fd`, `git checkout -- .`, `git restore .`) without explicit written approval from the user in the current turn.
+- NEVER deploy directly to production (`wrangler pages deploy`, `wrangler deploy`) without explicit user confirmation.
+- NEVER delete, overwrite, or strip critical SEO/GEO/routing files (`robots.txt`, `sitemap*.xml`, `_redirects`, `_headers`, canonical tags, structured JSON-LD schema) unless explicitly instructed.
+- NEVER read or modify `.env*` secrets (except `.env.example`), `.claude/settings.json`, or `.claude/hooks/*` unless explicitly instructed.
+- Always start Claude Code from the repository root so project hooks stay active.
+
 # zipla.in marketing site: rules for agents
 
 Astro 7 static site (`output: 'static'`, `trailingSlash: 'always'`) for the Zipla Billing Machine, deployed on Cloudflare Pages.
