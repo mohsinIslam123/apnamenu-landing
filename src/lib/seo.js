@@ -1,8 +1,8 @@
 // Shared SEO helpers: JSON-LD serialization, the site-wide entity nodes and the one page-date map.
 // Layout.astro renders one @graph per page from these nodes; astro.config.mjs reads PAGE_LASTMOD for the sitemap.
 import {
-  PRODUCT_NAME, ENTERPRISE_NAME, CONTACT, BUNDLES, SOFTWARE_ONLY, PRINTER_BUNDLED, PRINTER_COMPAT,
-  WARRANTY_POLICY, PAYMENT_POLICY, RENEWAL_POLICY, RENEWAL_TERMS,
+  PRODUCT_NAME, ENTERPRISE_NAME, CONTACT, HERO_BUNDLE, PRINTER_BUNDLED,
+  PAYMENT_POLICY, RENEWAL_POLICY,
 } from './offer.js';
 
 export const SITE = 'https://zipla.in';
@@ -11,6 +11,7 @@ export const WEBSITE_ID = `${SITE}/#website`;
 export const PRODUCT_ID = `${SITE}/#product`;
 export const SOFTWARE_ID = `${SITE}/#software`;
 export const PRODUCT_URL = `${SITE}/zipla-billing-machine/`;
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.zipla.pos';
 
 /** Release date of the December 2026 pricing alignment. Only pages whose content changed in that release carry it. */
 export const RELEASE_DATE = '2026-12-04';
@@ -125,32 +126,32 @@ export const organizationNode = {
   '@type': 'Organization',
   '@id': ORG_ID,
   name: ENTERPRISE_NAME,
-  // "Zipla POS" is the Play Store name of the Android app; it lives only here and on the Play Store compliance pages.
   alternateName: [PRODUCT_NAME, 'Zipla POS'],
   url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/zipla-logo.webp`, width: 640, height: 211 },
-  description: `${ENTERPRISE_NAME} is an ${CONTACT.registration} in ${CONTACT.region}. It sells the ${PRODUCT_NAME}, a ${PRINTER_BUNDLED} bundled with billing software for Indian food businesses.`,
+  description: `${ENTERPRISE_NAME} is an ${CONTACT.registration} in Muradnagar, Uttar Pradesh, India. It sells the ${PRODUCT_NAME}, a ${PRINTER_BUNDLED} bundled with 15 months of Zipla Billing Software for Indian food businesses.`,
   email: CONTACT.email,
-  telephone: CONTACT.phoneDisplay,
+  telephone: '+91-7817851009',
   areaServed: 'IN',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Ghaziabad',
+    addressLocality: 'Muradnagar',
     addressRegion: 'Uttar Pradesh',
+    postalCode: '201206',
     addressCountry: 'IN',
   },
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer support',
+    telephone: '+91-7817851009',
     email: CONTACT.email,
-    telephone: CONTACT.phoneDisplay,
     areaServed: 'IN',
+    availableLanguage: ['English', 'Hindi'],
   },
   sameAs: [
+    PLAY_STORE_URL,
     'https://www.youtube.com/@ziplapos',
     'https://www.instagram.com/poszipla/',
-    'https://x.com/ziplapos',
-    // TODO: add the Google Play Store listing, LinkedIn, IndiaMART, G2 and SoftwareSuggest profile URLs once each is verified.
   ],
 };
 
@@ -166,27 +167,28 @@ export const productNode = {
   '@type': 'Product',
   '@id': PRODUCT_ID,
   name: PRODUCT_NAME,
+  alternateName: ['Zipla POS', 'Zipla Billing Software'],
   url: PRODUCT_URL,
   sku: 'ZIPLA-BM-58MM',
   image: `${SITE}/images/hero-printer-billing-machine.webp`,
-  description: `${PRODUCT_NAME}: a ${PRINTER_BUNDLED} bundled with billing software for Indian restaurants, cafes, bakeries, sweet shops, QSRs and dhabas. The 3-Year Bundle includes 3 years of software and the 1-Year Bundle includes 12 months. ${RENEWAL_POLICY} The software works on Android and Windows with ${PRINTER_COMPAT}.`,
+  description: `${PRODUCT_NAME}: a ${PRINTER_BUNDLED} with 15 Months Zipla Billing Software (1 Year + 3 Months Extra), ${HERO_BUNDLE.underPerDayText}. Includes Android smartphone billing, offline billing after menu load, Cash and UPI split payments, Table QR and Home QR ordering with Kitchen Screen sync and live order status, inventory, and 3 separate PINs.`,
   category: 'Bluetooth thermal billing printer with billing software',
   brand: { '@id': ORG_ID },
   additionalProperty: [
     { '@type': 'PropertyValue', name: 'Bundled printer', value: `${PRINTER_BUNDLED} (no ink or cartridge required)` },
     { '@type': 'PropertyValue', name: 'Battery backup', value: '6 to 8 hours' },
-    { '@type': 'PropertyValue', name: 'Included in the box', value: '58mm Bluetooth thermal printer, charging cable/charger, 2 sample thermal paper rolls (same for both bundles)' },
-    { '@type': 'PropertyValue', name: 'Billing software included', value: '3 years (3-Year Bundle) or 12 months (1-Year Bundle)' },
-    { '@type': 'PropertyValue', name: 'Software printer compatibility', value: `${PRINTER_COMPAT} on Android and Windows; Bluetooth printing is not supported on iPhone` },
-    { '@type': 'PropertyValue', name: 'Warranty', value: WARRANTY_POLICY },
+    { '@type': 'PropertyValue', name: 'Included in the box', value: '58mm Bluetooth thermal receipt printer, charging cable/charger, 2 sample thermal paper rolls' },
+    { '@type': 'PropertyValue', name: 'Billing software included', value: '15 Months Zipla Billing Software (1 Year + 3 Months Extra)' },
+    { '@type': 'PropertyValue', name: 'Device compatibility', value: 'Android smartphones and tablets; Bluetooth thermal printing is not supported on iPhone' },
+    { '@type': 'PropertyValue', name: 'Warranty', value: '1-year manufacturing warranty' },
   ],
-  offers: BUNDLES.map((b) => ({
+  offers: {
     '@type': 'Offer',
-    name: b.name,
-    sku: `ZIPLA-BM-${b.years}Y`,
-    description: `${b.includes}. ${PAYMENT_POLICY}`,
+    name: HERO_BUNDLE.name,
+    sku: 'ZIPLA-BM-15M',
+    description: `${HERO_BUNDLE.includes}. ${PAYMENT_POLICY}`,
     url: PRODUCT_URL,
-    price: String(b.amount),
+    price: String(HERO_BUNDLE.amount),
     priceCurrency: 'INR',
     priceValidUntil: '2027-12-31',
     availability: 'https://schema.org/InStock',
@@ -206,49 +208,44 @@ export const productNode = {
         transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 4, unitCode: 'DAY' },
       },
     },
-  })),
+  },
 };
 
 export const softwareNode = {
   '@type': 'SoftwareApplication',
   '@id': SOFTWARE_ID,
-  name: `${PRODUCT_NAME} billing software`,
+  name: 'Zipla POS',
+  alternateName: 'Zipla Billing Software',
   url: `${SITE}/pricing/`,
+  downloadUrl: PLAY_STORE_URL,
+  installUrl: PLAY_STORE_URL,
   applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Android, Windows',
-  description: 'Billing and ordering software for Indian food businesses: counter billing, configured GST and non-GST bills, Table QR Ordering, Customer QR Home Ordering, Kitchen Display System, sales reports, and offline billing after the menu loads.',
+  operatingSystem: 'Android',
+  description: 'Zipla Billing Software for Indian food businesses: Android smartphone billing, offline billing after menu load, Cash and UPI split payments, Table QR digital menu, Home QR ordering website with live order status, Kitchen Screen sync, inventory tracking, 3 separate PINs, and 58mm Bluetooth thermal receipt printing.',
   featureList: [
-    'Counter billing and invoice generation',
-    'Mobile billing on Android phones and tablets',
-    'Billing on Windows PCs and laptops',
-    'Staff roles',
-    'Barcode scanning to add packaged products to inventory',
-    'GST calculation using the restaurant\'s configured rates',
+    'Android smartphone and tablet billing',
+    '58mm Bluetooth thermal receipt printing',
     'Offline billing after the menu loads',
-    'Online payments through the restaurant\'s own Razorpay account when online',
-    'Table QR Ordering',
-    'Customer QR Home Ordering',
-    'Captain App: waiters take table orders on a phone or tablet, sent to the counter and kitchen KOT',
-    'Own delivery staff can connect directly with the customer on direct delivery orders, including Customer Home QR orders',
-    'Google review prompt after a Table QR or Customer Home QR order is completed',
-    'Kitchen Display System and cashier-to-kitchen handoff',
+    'Cash and UPI split payments',
+    'Table QR Digital Menu',
+    'Home QR Ordering Website with Live Order Status',
+    'Kitchen Screen sync',
+    'Inventory tracking with low-stock alerts',
+    '3 separate PINs for owner and staff access',
     'Sales analytics and day-close reports',
-    'WhatsApp bill sharing',
-    `Thermal printing on ${PRINTER_COMPAT}`,
+    'Google Review prompt after completed QR orders',
   ],
   author: { '@id': ORG_ID },
-  offers: [
-    { years: 1, amount: SOFTWARE_ONLY.amount },
-    { years: 3, amount: SOFTWARE_ONLY.threeYearAmount },
-  ].map(({ years, amount }) => ({
+  offers: {
     '@type': 'Offer',
-    name: `${SOFTWARE_ONLY.name}, ${years} ${years === 1 ? 'year' : 'years'}`,
-    description: `Billing software without the printer, ${RENEWAL_TERMS}, ${SOFTWARE_ONLY.forWho}. Starts with a ${SOFTWARE_ONLY.trial}. Also the renewal price after a bundle's included term.`,
+    name: HERO_BUNDLE.name,
     url: `${SITE}/pricing/`,
-    price: String(amount),
+    price: String(HERO_BUNDLE.amount),
     priceCurrency: 'INR',
+    availability: 'https://schema.org/InStock',
+    description: `15 months of Zipla Billing Software (1 year + 3 months extra) is included with the ${HERO_BUNDLE.priceText} ${PRODUCT_NAME} hardware bundle. ${RENEWAL_POLICY}`,
     seller: { '@id': ORG_ID },
-  })),
+  },
 };
 
 // ---------- per-page node builders ----------
