@@ -323,7 +323,7 @@ html:has(body.zp) { color-scheme: light; scroll-padding-top: 8px; }
 /* ---------- sticky bar, phones only ---------- */
 .zp .zh-sbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--zp-z-sticky); display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px 12px 10px; background: var(--zp-card); border-top: 1px solid var(--zp-line-2); box-shadow: var(--zp-sh-sheet); color: var(--zp-ink); }
 .zp .zh-sbar-lab { font-family: var(--zp-font-mono); font-size: var(--zp-fs-label); line-height: 1.3; color: var(--zp-ink-3); text-align: center; }
-/* two equal buttons on one row: "3-Yr ₹11,999" and "1-Yr ₹4,999" fit side by side down to 320 px */
+/* two equal buttons on one row: "Buy ₹4,999" and "WhatsApp" fit side by side down to 320 px */
 .zp .zh-sbar-b { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .zp .zh-sbar .zh-btn { min-width: 0; min-height: var(--zp-tap); padding: 0 10px; font-size: var(--zp-fs-body); white-space: nowrap; }
 .zp:has(.zh-sbar) .zp-foot { padding-bottom: 96px; }

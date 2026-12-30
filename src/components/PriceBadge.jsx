@@ -1,10 +1,11 @@
-import { BUNDLES } from '../lib/offer.js'
+import { HERO_BUNDLE } from '../lib/offer.js'
 
-// Above-the-fold price strip for the product, pricing and sweet-shop heroes: the printer photo plus both bundles with
-// their cost per day and per month (computed in src/lib/offer.js). Locked order: 3-Year first, 1-Year second.
+// Above-the-fold price strip: printer photo plus the single ₹4,999 15-Month bundle with
+// its cost per day and per month (computed in src/lib/offer.js).
 // The photo is the page's first image, so it is eager with fetchpriority high and fixed width/height (no layout shift).
 // `alt` is page-specific. No Buy links here: each page renders its own Buy buttons right below.
 export default function PriceBadge({ alt }) {
+  const b = HERO_BUNDLE
   return (
     <div className="zi-pb">
       <img
@@ -17,14 +18,12 @@ export default function PriceBadge({ alt }) {
         fetchpriority="high"
         decoding="async"
       />
-      <ul className="zi-pb-list" aria-label="Zipla Billing Machine bundle prices">
-        {BUNDLES.map((b) => (
-          <li key={b.id}>
-            <strong>{b.short} {b.priceText}</strong>
-            {b.years === 1 && <span className="zi-pb-tag">Under ₹14/day</span>}
-            <span className="zi-pb-sub">{b.perDayText}/day · {b.perMonthText}/month</span>
-          </li>
-        ))}
+      <ul className="zi-pb-list" aria-label="Zipla Billing Machine price">
+        <li>
+          <strong>{b.short} · {b.priceText}</strong>
+          <span className="zi-pb-tag">{b.underPerDayText}</span>
+          <span className="zi-pb-sub">{b.perDayText}/day · {b.perMonthText}/month · {b.badge}</span>
+        </li>
       </ul>
     </div>
   )
