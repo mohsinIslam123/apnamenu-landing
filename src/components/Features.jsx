@@ -1,16 +1,25 @@
-import { OFFLINE_NOTE, DEVICE_NOTE, BUNDLES_SENTENCE, RENEWAL_POLICY, SOFTWARE_ONLY, REVIEWS_NOTE, CAPTAIN_NOTE, DELIVERY_CONNECT_NOTE } from '../lib/offer.js'
-function PosIcon() {
+import { OFFLINE_NOTE, DEVICE_NOTE, REVIEWS_NOTE, DELIVERY_CONNECT_NOTE } from '../lib/offer.js'
+
+function PhoneIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="2" y="3" width="20" height="14" rx="2" />
-      <line x1="8" y1="21" x2="16" y2="21" />
-      <line x1="12" y1="17" x2="12" y2="21" />
-      <line x1="6" y1="8" x2="10" y2="8" />
+      <rect x="6" y="2" width="12" height="20" rx="2" />
+      <line x1="12" y1="18" x2="12" y2="18.01" strokeWidth="3" />
     </svg>
   )
 }
 
-function KdsIcon() {
+function PrintIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="6 9 6 2 18 2 18 9" />
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+      <rect x="6" y="14" width="12" height="8" />
+    </svg>
+  )
+}
+
+function KitchenIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <rect x="2" y="4" width="20" height="13" rx="2" />
@@ -33,26 +42,6 @@ function QrIcon() {
   )
 }
 
-function HardwareIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="5" y="2" width="14" height="20" rx="2" />
-      <line x1="12" y1="18" x2="12" y2="18.01" strokeWidth="3" />
-    </svg>
-  )
-}
-
-function CaptainIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="5" y="2" width="14" height="20" rx="2" />
-      <line x1="9" y1="8" x2="15" y2="8" />
-      <line x1="9" y1="12" x2="15" y2="12" />
-      <line x1="9" y1="16" x2="12" y2="16" />
-    </svg>
-  )
-}
-
 function CustomerIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -71,32 +60,31 @@ function StarIcon() {
 }
 
 const CAPABILITIES = [
-  { icon: PosIcon, label: 'Counter checkout + GST' },
-  { icon: KdsIcon, label: 'Kitchen order queue' },
-  { icon: QrIcon, label: 'Table QR Ordering' },
-  { icon: QrIcon, label: 'Customer QR Home Ordering' },
-  { icon: HardwareIcon, label: '58mm/80mm printing via Bluetooth or USB' }
+  { icon: PhoneIcon, label: 'Phone se billing' },
+  { icon: PrintIcon, label: '58mm Bluetooth thermal print' },
+  { icon: QrIcon, label: 'Table QR digital menu' },
+  { icon: QrIcon, label: 'Home QR ordering (0% commission)' },
+  { icon: KitchenIcon, label: 'Kitchen Screen sync' },
 ]
 
-// Captain App, own-delivery contact and the Google review prompt. Static, no hydration. Sentences come from offer.js (same as the FAQs).
 const FLOOR_ITEMS = [
   {
-    icon: CaptainIcon,
-    title: 'Captain App for table orders',
-    body: CAPTAIN_NOTE,
-    flow: ['Table order', 'Counter', 'Kitchen KOT'],
+    icon: QrIcon,
+    title: 'Table QR digital menu',
+    body: 'Guests scan a QR code at the table to view your menu and send orders directly to your counter and Kitchen Screen sync queue — fewer rush-hour mix-ups.',
+    flow: ['Table QR', 'Counter', 'Kitchen Screen'],
   },
   {
     icon: CustomerIcon,
-    title: 'Own delivery staff can reach the customer',
-    body: DELIVERY_CONNECT_NOTE,
-    flow: ['Direct or Home QR order', 'Own delivery staff', 'Customer'],
+    title: 'Home QR ordering & own delivery',
+    body: `Customers place direct home orders with 0% commission and live order status updates. ${DELIVERY_CONNECT_NOTE}`,
+    flow: ['Home QR order', 'Live status', 'Doorstep delivery'],
   },
   {
     icon: StarIcon,
     title: 'Google review prompt after the order',
-    body: `${REVIEWS_NOTE} That makes genuine local Google reviews easy to collect.`,
-    flow: ['Table QR or Home QR', 'Order completed', 'Google review'],
+    body: `${REVIEWS_NOTE} That makes genuine local reviews easy for satisfied guests to share.`,
+    flow: ['Order completed', 'Review prompt', 'Google review'],
   },
 ]
 
@@ -104,7 +92,6 @@ export default function QuickAnswer() {
   return (
     <section className="zh-band" id="features" aria-labelledby="features-title">
       <div className="zh-wrap zh-sec">
-        {/* TOP CAPABILITIES STRIP */}
         <ul className="zh-caps">
           {CAPABILITIES.map((c) => {
             const Icon = c.icon
@@ -118,101 +105,95 @@ export default function QuickAnswer() {
         </ul>
 
         <div className="zh-feat2">
-          {/* LEFT COLUMN: FEATURE SUMMARY & TRUST POINTS */}
           <div>
-            <span className="zh-kicker">FEATURES</span>
+            <span className="zh-kicker">Features</span>
             <h2 id="features-title" className="zh-h2">
-              What does each Zipla Billing Machine workflow help you run?
+              Simple phone se billing — start in 10 minutes
             </h2>
             <p className="zh-feat-p">
-              Choose the workflow that matches your outlet: counter checkout, table service, customer home ordering, kitchen handoff, or weight- and piece-based billing.
+              Built for busy shop owners and counter teams who want straightforward mobile se billing without a computer, monitor, technical background, or long training.
             </p>
             <p className="zh-feat-p">
-              The Complete plan also supports mobile billing, barcode scanning for packaged inventory, automatic GST calculation and online payments through the restaurant's own Razorpay account when internet is available.
+              Pair the 58mm Bluetooth thermal receipt printer with your Android smartphone, add your menu, and print clean receipts in 2–3 seconds (5–6 seconds for a full order).
             </p>
 
             <ul className="zh-chk">
-              <li><span><strong>Offline billing:</strong> {OFFLINE_NOTE}</span></li>
-              <li><span><strong>Supported setup:</strong> {DEVICE_NOTE}</span></li>
-              <li><span><strong>Mobile billing:</strong> Use Zipla Billing Machine on Android phones and tablets with staff roles</span></li>
-              <li><span><strong>Barcode inventory:</strong> Scan packaged products to add them to inventory</span></li>
-              <li><span><strong>Automatic GST:</strong> The configured GST rate is applied when the bill is generated</span></li>
-              <li><span><strong>Online payments:</strong> Connect your own Razorpay account; internet is required</span></li>
-              <li><span><strong>Bill sharing:</strong> Share bills with customers on WhatsApp when a digital copy is needed</span></li>
-              <li><span><strong>Pricing:</strong> {BUNDLES_SENTENCE} {RENEWAL_POLICY} The software-only plan is {SOFTWARE_ONLY.perYear} with a {SOFTWARE_ONLY.trial}. See the <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>.</span></li>
+              <li><span><strong>Mobile-first setup:</strong> Runs directly on your Android smartphone — no desktop or monitor needed.</span></li>
+              <li><span><strong>Fast thermal receipts:</strong> 58mm Bluetooth thermal receipt printer prints bills in 2–3 seconds (5–6 seconds per full order).</span></li>
+              <li><span><strong>Works offline:</strong> {OFFLINE_NOTE}</span></li>
+              <li><span><strong>Cash &amp; UPI split tracking:</strong> Mark Cash, UPI, or split payments on every bill in seconds.</span></li>
+              <li><span><strong>3 separate PINs:</strong> Separate access for Billing Counter, Kitchen Screen, and Owner Dashboard.</span></li>
+              <li><span><strong>Inventory tracking:</strong> Keep everyday menu stock organized alongside daily billing.</span></li>
+              <li><span><strong>Supported devices:</strong> {DEVICE_NOTE}</span></li>
             </ul>
           </div>
 
-          {/* RIGHT COLUMN: WORKFLOW COMPARISON TABLE */}
           <div className="zh-feat-card">
-            <h3 className="zh-cb-h">Which workflow fits your current service?</h3>
+            <h3 className="zh-cb-h">Everyday counter and kitchen flow</h3>
             <p className="zh-cb-p">
-              Choose a plan around the operational handoff your team needs to manage.
+              Every core workflow works straight from your phone and included Bluetooth printer.
             </p>
 
             <div className="zh-wf-wrap" style={{ overflowX: 'auto' }}>
-            <table className="zh-wf">
-              <thead>
-                <tr>
-                  <th scope="col">Operational Need</th>
-                  <th scope="col">Relevant Zipla Billing Machine Workflow</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Counter rush: bill, payment marking and GST invoice in one checkout</th>
-                  <td>
-                    The <strong>Complete plan</strong> covers counter billing, GST invoices and payment-mode tracking.{' '}
-                    <a href="#pricing">See plan pricing &rarr;</a>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Table orders that need a clear kitchen handoff</th>
-                  <td>
-                    It also covers Kitchen Display System (KDS), table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Home orders that customers should track on their phone</th>
-                  <td>
-                    Customer QR ordering lets a customer enter their name, phone number and address, receive order-status updates, and follow the cashier-to-kitchen handoff from accepted to preparing to completed.
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Weight-, piece- or fixed-price items at the same counter</th>
-                  <td>
-                    Use dedicated workflows for{' '}
-                    <a href="/bakery-billing-software/">Bakery</a> or{' '}
-                    <a href="/sweet-shop-billing/">Sweet Shop</a>{' '}
-                    for items sold by weight, piece, or fixed box price.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+              <table className="zh-wf">
+                <thead>
+                  <tr>
+                    <th scope="col">Shop Need</th>
+                    <th scope="col">How Zipla Billing Machine Helps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Fast counter rush</th>
+                    <td>
+                      Tap items on your phone, track Cash and UPI splits, and print 58mm Bluetooth receipts in 2–3 seconds.{' '}
+                      <a href="#pricing">See ₹4,999 offer &rarr;</a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Table orders &amp; kitchen handoff</th>
+                    <td>
+                      Table QR digital menu sends dine-in orders straight into your counter and Kitchen Screen sync queue.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Direct home orders</th>
+                    <td>
+                      Home QR ordering website runs at 0% commission with live order status updates from accepted to preparing to completed.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bakery &amp; sweet shop counters</th>
+                    <td>
+                      Simple counter and parcel billing tailored for{' '}
+                      <a href="/bakery-billing-software/">Bakeries</a> and{' '}
+                      <a href="/sweet-shop-billing/">Sweet Shops</a>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
-        {/* TABLE SERVICE, OWN DELIVERY, GOOGLE REVIEWS */}
         <div className="zh-fl">
-          <h3 className="zh-cb-h">Table service, own delivery and Google reviews</h3>
+          <h3 className="zh-cb-h">Table QR, Home QR, and Google reviews</h3>
           <p className="zh-cb-p">
-            For outlets that serve at the table, deliver with their own staff, or want Google reviews to be easier to collect.
+            Included at ₹0 extra so you can take direct orders without commission fees.
           </p>
           <ul className="zh-fl3">
             {FLOOR_ITEMS.map((item) => {
               const Icon = item.icon
-              const flow = item.flow || []
               return (
                 <li key={item.title} className="zh-fl3-i">
                   <Icon />
                   <h4 className="zh-fl3-h">{item.title}</h4>
                   <p className="zh-fl3-p">{item.body}</p>
                   <p className="zh-flow">
-                    {flow.map((node, i) => (
+                    {item.flow.map((node, i) => (
                       <span key={node} className="zh-flow-g">
                         <span className="zh-flow-n">{node}</span>
-                        {i < flow.length - 1 && <span className="zh-flow-a" aria-hidden="true">&rarr;</span>}
+                        {i < item.flow.length - 1 && <span className="zh-flow-a" aria-hidden="true">&rarr;</span>}
                       </span>
                     ))}
                   </p>
