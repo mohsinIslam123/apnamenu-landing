@@ -19,9 +19,9 @@ html:has(body.zp) { color-scheme: light; scroll-padding-top: 8px; }
 .zp .zh-btn-ghost:hover { background: var(--zp-paper-2); }
 .zp .zh-btn-lg { min-height: var(--zp-btn-lg); padding: 10px 24px; }
 .zp .zh-btn-wide { width: 100%; }
-.zp .zh-eyebrow { margin: 0 0 14px; display: flex; align-items: center; gap: 10px; font-family: var(--zp-font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--zp-ink); }
+.zp .zh-eyebrow { margin: 0 0 14px; display: flex; align-items: flex-start; gap: 10px; font-family: var(--zp-font-mono); font-size: var(--zp-fs-label); font-weight: 500; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; text-wrap: balance; color: var(--zp-ink); }
 .zp .zh-eyebrow--sub { margin-top: -6px; color: var(--zp-ink-3); }
-.zp .zh-dot { flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--zp-gold); }
+.zp .zh-dot { flex: none; width: 10px; height: 10px; margin-top: calc((1.4em - 10px) / 2); border-radius: 2px; background: var(--zp-gold); }
 .zp .zh-kicker { display: block; margin: 0 0 12px; font-family: var(--zp-font-mono); font-size: var(--zp-fs-label); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--zp-ink-3); }
 .zp .zh-h1 { margin: 0; font-family: var(--zp-font-head); font-weight: 700; font-size: var(--zp-fs-h1); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
 .zp .zh-hl { background-image: linear-gradient(transparent 62%, var(--zp-gold) 62%, var(--zp-gold) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
