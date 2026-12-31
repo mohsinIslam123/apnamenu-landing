@@ -10,16 +10,21 @@ import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
 
-import { BUNDLE_3Y, BUNDLE_1Y, TAX_NOTE, CONTACT, PRODUCT_NAME } from '../lib/offer.js';
+import {
+  HERO_BUNDLE,
+  TAX_NOTE,
+  CONTACT,
+  PRODUCT_NAME,
+  ASK_WHATSAPP_URL,
+} from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, pageDate, formatDate } from '../lib/seo.js';
 
-// Both bundles are bought with full payment on a Razorpay payment page; the customer enters the delivery address there.
-// Prices and policy wording come from src/lib/offer.js. Same shell as Privacy, Terms and Refund: the slim machine band, then the reading column.
 const path = '/shipping-policy/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
-const title = `${PRODUCT_NAME} Shipping Policy`;
-const description = `${PRODUCT_NAME} delivery: full payment on a Razorpay page, dispatch within 24 to 48 hours of payment, free delivery across India by DTDC.`;
+const title = `Shipping Policy | ${PRODUCT_NAME}`;
+const description = `Free pan-India shipping for the ${HERO_BUNDLE.priceText} ${PRODUCT_NAME} bundle: 24–48 working hour dispatch, 3–4 working day delivery, and damage cover.`;
+const LOCATION = 'Muradnagar, Ghaziabad, Uttar Pradesh 201206, India';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,18 +43,63 @@ const jsonLd = {
 
     <article class="zb-wrap zr-body zr-body--top">
       <div class="zr-read">
+        <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine</p>
         <h1 class="zb-h1 zr-h1">Zipla Billing Machine <span class="zb-hl">Shipping Policy</span></h1>
-        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time></p>
-        <p>We ship the Zipla Billing Machine by DTDC to all of India. Shipping is free.</p>
-        <p>This policy applies to both bundles: the 3-Year Bundle ({BUNDLE_3Y.priceText}) and the 1-Year Bundle ({BUNDLE_1Y.priceText}).</p>
-        <p>Each bundle has its own Razorpay payment page. You pay the full amount there and enter your delivery address on the same page, so the address is collected at checkout.</p>
-        <p>Your order is dispatched within 24 to 48 hours of payment confirmation. Delivery takes 3 to 4 working days after dispatch.</p>
-        <p>{TAX_NOTE} You pay no extra charge at delivery.</p>
-        <p>If the machine arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos. We send a free replacement.</p>
-        <p>To cancel before dispatch, see the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a>.</p>
-        <p>See what comes in the box on the <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and comparison</a> page.</p>
+        <p class="zi-dateline">Last updated: <time datetime={updated}>{formatDate(updated)}</time></p>
+        <p><strong>Key takeaway:</strong> Shipping is free across India (₹0 shipping fee) for the prepaid {HERO_BUNDLE.priceText} Zipla Billing Machine bundle ({HERO_BUNDLE.underPerDayText}). Orders are dispatched within 24 to 48 working hours of payment confirmation, with typical delivery in 3 to 4 working days after dispatch.</p>
+
+        <h2>Which order does this policy cover?</h2>
+        <p>This Shipping Policy applies to the single prepaid <strong>{HERO_BUNDLE.name}</strong> ({HERO_BUNDLE.priceText} all-inclusive, {HERO_BUNDLE.underPerDayText}), paid online via the verified Razorpay payment page. You pay the full amount in Indian Rupees (INR) and enter your delivery address directly on the Razorpay checkout page.</p>
+        <p>{TAX_NOTE} You pay ₹0 shipping fee and no extra charge at delivery.</p>
+
+        <h2>What is included inside the shipped box?</h2>
+        <ul>
+          <li><strong>58mm Bluetooth thermal receipt printer</strong> (with manual tear bar, no ink or cartridge required)</li>
+          <li><strong>Charging cable / charger</strong></li>
+          <li><strong>2 sample thermal paper rolls</strong></li>
+        </ul>
+        <p><strong>Software &amp; setup:</strong> Your purchase includes {HERO_BUNDLE.softwareTerm} of Zipla Billing Software (Counter Billing, Cash &amp; UPI split tracking, Table QR digital menu, Home QR ordering website with live order status, Kitchen Screen sync, Inventory tracking, and 3 separate PINs) plus guided online setup at no extra charge. Android smartphone or tablet billing is supported; Bluetooth thermal printing is not supported on iPhone.</p>
+
+        <h2>Dispatch, courier, and delivery timelines</h2>
+        <div class="zb-table-wrap">
+          <table class="zb-wf zb-wf--2">
+            <thead>
+              <tr><th scope="col">Stage</th><th scope="col">Timeline &amp; details</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Shipping fee</th><td>₹0 — free pan-India shipping across serviceable pin codes.</td></tr>
+              <tr><th scope="row">Order dispatch</th><td>Within <strong>24 to 48 working hours</strong> after prepaid Razorpay payment confirmation.</td></tr>
+              <tr><th scope="row">Courier partner</th><td>Shipped via DTDC (or an equivalent serviceable courier partner for specific pin codes).</td></tr>
+              <tr><th scope="row">Estimated delivery</th><td>Typically <strong>3 to 4 working days</strong> after dispatch across India.</td></tr>
+              <tr><th scope="row">Tracking updates</th><td>Courier tracking details are shared via WhatsApp and email once dispatched.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Remote areas and courier delays:</strong> Delivery timelines are estimates and may take longer for remote or non-metro pin codes, during public holidays, extreme weather, or courier network disruptions beyond ZIPLA's control. Please ensure your delivery address, pin code, and reachable phone number are entered accurately on the Razorpay payment page.</p>
+
+        <h2>Damaged or missing parcel on delivery</h2>
+        <p>If the Zipla Billing Machine arrives damaged in transit or with missing box items, report it within <strong>48 hours of delivery</strong> with an <strong>uncut unboxing video</strong> and clear photos sent to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or on <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp ({CONTACT.phoneDisplay})</a>. Once verified, we send a free replacement.</p>
+        <p>If the outer parcel appears severely tampered with or torn at handover, note it with the delivery executive and record the uncut unboxing video before opening the package.</p>
+
+        <h2>Cancellations before dispatch</h2>
+        <p>To cancel an order before it is dispatched, review the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a> and contact us immediately with your Razorpay payment reference.</p>
+
+        <h2>Contact ZIPLA about shipping</h2>
         <div class="zr-contact">
-          <p>Contact: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+          <p><strong>ZIPLA Support</strong><br />
+          {LOCATION}<br />
+          Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />
+          Phone: <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a><br />
+          WhatsApp: <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message {CONTACT.phoneDisplay} on WhatsApp</a></p>
+        </div>
+
+        <nav aria-labelledby="shipping-related-title">
+          <h2 id="shipping-related-title">Related ZIPLA policies and pages</h2>
+          <p>Read the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a>, review the <a href="/terms-and-conditions/">Terms and Conditions</a>, see box specifications on the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> page, check <a href="/pricing/">pricing</a>, or visit <a href="/contact-us/">contact details</a>.</p>
+        </nav>
+
+        <div class="zi-back">
+          <a href="/" class="zi-backlink">← Back to Zipla Billing Machine</a>
         </div>
       </div>
     </article>

@@ -11,32 +11,59 @@ import '../styles/business.css';
 import '../styles/inner.css';
 import '../styles/reading.css';
 import {
-  BUNDLE_3Y, BUNDLE_1Y, SOFTWARE_ONLY, RENEWAL, RENEWAL_TERMS, PAYMENT_POLICY, CANCEL_POLICY, SETUP_POLICY, TAX_NOTE, NO_HARDWARE_TRIAL, CONTACT, ONSITE_VISIT,
+  HERO_BUNDLE,
+  RENEWAL_TERMS,
+  CANCEL_POLICY,
+  TAX_NOTE,
+  NO_HARDWARE_TRIAL,
+  CONTACT,
+  ASK_WHATSAPP_URL,
+  OFFLINE_NOTE,
 } from '../lib/offer.js';
-import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, formatDateMDY } from '../lib/seo.js';
+import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDateMDY } from '../lib/seo.js';
 
-const title = "Zipla Billing Machine Terms and Conditions for India";
-const description = "Zipla Billing Machine Terms and Conditions for users in India: eligibility, software-only trial, bundle pricing, payment, refunds, acceptable use.";
-const path = "/terms-and-conditions/";
+const title = 'Terms and Conditions | Zipla Billing Machine';
+const description = `Terms and Conditions for the ${HERO_BUNDLE.priceText} Zipla Billing Machine bundle in India: 15-month software scope, renewals, refunds, warranty, and privacy.`;
+const path = '/terms-and-conditions/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
+const LOCATION = 'Muradnagar, Ghaziabad, Uttar Pradesh 201206, India';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.zipla.pos';
 
 const termsFaqs = [
-  { question: "Who can use Zipla Billing Machine?", answer: "These Terms say that users must be at least 18, act for a business, provide accurate registration information and comply with applicable laws." },
-  { question: "Does Zipla Billing Machine offer a free trial?", answer: `Only for the software-only plan. These Terms state that the software-only plan (${SOFTWARE_ONLY.perYear}) starts with a 14-day free trial with no credit card or payment required. ${NO_HARDWARE_TRIAL}` },
-  { question: "What are the current Zipla Billing Machine prices?", answer: `The 3-Year Bundle is ${BUNDLE_3Y.priceText} and the 1-Year Bundle is ${BUNDLE_1Y.priceText}, each with a 58mm Bluetooth thermal printer. Software renewal and the software-only plan are ${RENEWAL_TERMS}. ${SETUP_POLICY}. ${TAX_NOTE}` },
-  { question: "What does the Terms refund policy say?", answer: "These Terms state a 7-day refund window for paid software subscriptions, subject to the conditions listed in the Refund Policy section. Hardware damaged in transit must be reported within 48 hours of delivery with an uncut unboxing video." },
-  { question: "How can I stop using Zipla Billing Machine or request account deletion?", answer: `You may stop using Zipla Billing Machine at any time. To request account and data deletion, email ${CONTACT.email} as stated in these Terms.` },
-  { question: "Where can I read Zipla Billing Machine privacy practices?", answer: "Read the Zipla Billing Machine Privacy Policy, which these Terms incorporate by reference for the collection and use of personal data." },
+  {
+    question: 'Who can use Zipla Billing Machine?',
+    answer: 'Users must be at least 18 years old, act on behalf of a business, provide accurate registration information, and comply with all applicable laws in India.',
+  },
+  {
+    question: 'What is included in the Zipla Billing Machine bundle and price?',
+    answer: `The single prepaid bundle is ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}): a 58mm Bluetooth thermal receipt printer (charging cable/charger and 2 sample thermal paper rolls), ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software, free pan-India shipping, and guided online setup. ${NO_HARDWARE_TRIAL}`,
+  },
+  {
+    question: 'What happens after the included 15 months of software end?',
+    answer: `You may optionally renew the software at ${RENEWAL_TERMS}, all-inclusive (Billing, Table QR, Home QR, and Kitchen Screen with zero separate add-on fees). Subscriptions do not auto-renew. The printer hardware remains permanently owned by you even if you do not renew.`,
+  },
+  {
+    question: 'What do these Terms say about cancellations, refunds, and warranty?',
+    answer: `${CANCEL_POLICY} Approved refunds are processed within 7–10 working days to the original payment method. Optional software renewals carry a 7-day refund window from payment.`,
+  },
+  {
+    question: 'How can I stop using Zipla Billing Machine or request account deletion?',
+    answer: `You may stop using the service at any time. To request account and data deletion, use Restaurant Settings → Account & Data inside the app or email ${CONTACT.email} from your registered owner email, as described on the Delete Account page.`,
+  },
+  {
+    question: 'Where can I read Zipla Billing Machine privacy practices?',
+    answer: 'Read the Zipla Billing Machine Privacy Policy, which these Terms incorporate by reference for the collection and use of personal data.',
+  },
 ];
 
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     webPageNode({ path, name: title, description }),
-    breadcrumbNode(path, [["Terms and Conditions", path]]),
+    breadcrumbNode(path, [['Terms and Conditions', path]]),
     faqNode(path, termsFaqs),
-  ]
+  ],
 };
 ---
 
@@ -51,70 +78,70 @@ const jsonLd = {
         <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine</p>
         <h1 class="zb-h1 zr-h1">Zipla Billing Machine <span class="zb-hl">Terms and Conditions</span></h1>
         <p class="zi-dateline">Last updated &amp; effective for new orders: <time datetime={updated}>{formatDateMDY(updated)}</time>. Existing subscribers receive 15 days' prior email notice for material changes per Section 12.</p>
-        <p><strong>Key takeaway:</strong> These Terms and Conditions explain the service, hardware bundle, software-only trial, subscription, refund, acceptable-use, account and contact terms stated for Zipla Billing Machine.</p>
-        <p><strong>Who this is for:</strong> people who visit, register for or use Zipla Billing Machine on behalf of a business. <strong>Use these Terms when:</strong> you want to understand the conditions that apply before buying a bundle, starting the software-only trial, subscribing, managing an account or contacting ZIPLA.</p>
+        <p><strong>Key takeaway:</strong> These Terms and Conditions govern orders, software access, pricing, renewals, cancellations, warranty, acceptable use, liability, account deletion, and governing law for the {HERO_BUNDLE.priceText} Zipla Billing Machine bundle in India.</p>
+        <p><strong>Who this is for:</strong> people who visit zipla.in, purchase the Zipla Billing Machine bundle, or operate a Zipla Billing Software account on behalf of a business. <strong>Use these Terms when:</strong> you want to understand your rights and responsibilities before ordering, renewing, or managing an account.</p>
 
-        <p>These Terms and Conditions ("Terms") govern your access to and use of <strong>Zipla Billing Machine</strong>, operated by ZIPLA ("we", "us", "our"), accessible at <a href="https://app.zipla.in">app.zipla.in</a> and via our Android application.</p>
+        <p>These Terms and Conditions ("Terms") govern your access to and use of <strong>Zipla Billing Machine</strong> and its accompanying billing software, operated by <strong>ZIPLA</strong> ("we", "us", "our"), accessible at <a href="https://app.zipla.in" target="_blank" rel="noopener noreferrer">app.zipla.in</a> and via the <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" data-playstore-app-name>official Android app (Zipla POS)</a> on Google Play.</p>
 
-        <p>By creating an account or using Zipla Billing Machine in any capacity, you confirm that you have read, understood, and agreed to these Terms. If you do not agree, do not use our services.</p>
+        <p>By placing an order, creating an account, or using Zipla Billing Machine in any capacity, you confirm that you have read, understood, and agreed to these Terms. If you do not agree, do not purchase or use our services.</p>
 
         <h2>1. Who is eligible to use Zipla Billing Machine?</h2>
-        <p><strong>Short answer:</strong> These Terms say that users must be at least 18, act for a business, provide accurate registration information and comply with applicable laws.</p>
-        <p>To use Zipla Billing Machine, you must:</p>
+        <p><strong>Short answer:</strong> Users must be at least 18, act for a business, provide accurate registration information, and comply with applicable laws.</p>
+        <p>To purchase or use Zipla Billing Machine, you must:</p>
         <ul>
           <li>Be at least 18 years of age</li>
           <li>Be a business owner, authorized representative, or employee acting on behalf of a business</li>
-          <li>Provide accurate registration information</li>
+          <li>Provide accurate registration, billing, and delivery information</li>
           <li>Comply with all applicable laws in India and your local jurisdiction</li>
         </ul>
 
         <h2>2. What are your account registration responsibilities?</h2>
-        <p><strong>Short answer:</strong> You are responsible for keeping account access secure, activity under the account and reporting suspected unauthorized access.</p>
-        <p>You must create an account to use Zipla Billing Machine. You are responsible for:</p>
+        <p><strong>Short answer:</strong> You are responsible for keeping account credentials and PINs secure, for activity under your account, and for reporting suspected unauthorized access.</p>
+        <p>You must create an account to use Zipla Billing Software. You are responsible for:</p>
         <ul>
-          <li>Keeping your password secure and confidential</li>
-          <li>All activity that occurs under your account</li>
+          <li>Keeping your password and 3 separate owner/staff PINs secure and confidential</li>
+          <li>All activity and orders recorded under your account</li>
           <li>Notifying us immediately at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> if you suspect unauthorized access</li>
         </ul>
         <p>We reserve the right to suspend or terminate accounts that provide false information, violate these Terms, or are used for fraudulent purposes.</p>
 
-        <h2>3. Does Zipla Billing Machine offer a free trial?</h2>
-        <p><strong>Short answer:</strong> These Terms state that the software-only plan ({SOFTWARE_ONLY.perYear}) offers a <strong>14-day free trial</strong> with no credit card or payment required to start. The trial applies only to the software-only plan; the hardware bundles have no free trial.</p>
-        <p>After the trial period ends, you must subscribe to a paid plan to continue using the service. Trial accounts that are not converted to paid plans will be automatically deactivated. Trial data may be retained for 30 days after deactivation, after which it will be permanently deleted.</p>
+        <h2>3. Trial availability and Android compatibility</h2>
+        <p><strong>Short answer:</strong> {NO_HARDWARE_TRIAL} The billing software is built for Android smartphones and tablets paired with the included 58mm Bluetooth thermal receipt printer.</p>
+        <p>Orders for the {HERO_BUNDLE.priceText} Zipla Billing Machine bundle are prepaid online with no trial period. Before ordering, please confirm device compatibility: the software runs on Android phones and tablets, and Bluetooth thermal printing is not supported on iPhone. {OFFLINE_NOTE}</p>
 
-        <h2>4. How do Zipla Billing Machine subscriptions and payments work?</h2>
-        <p><strong>Short answer:</strong> These Terms list the hardware bundle prices, the software renewal and software-only price, payment details and manual renewal terms below.</p>
+        <h2>4. How do pricing, payments, and renewals work?</h2>
+        <p><strong>Short answer:</strong> The bundle is {HERO_BUNDLE.priceText} prepaid in INR for the printer and 15 months of software. Optional renewal after 15 months is {RENEWAL_TERMS}, all-inclusive, with manual renewal only.</p>
 
-        <h3>a) What are the Zipla Billing Machine prices?</h3>
+        <h3>a) Bundle pricing and included software scope</h3>
         <ul>
-          <li><strong>{BUNDLE_3Y.name}:</strong> {BUNDLE_3Y.priceText} ({BUNDLE_3Y.includes})</li>
-          <li><strong>{BUNDLE_1Y.name}:</strong> {BUNDLE_1Y.priceText} ({BUNDLE_1Y.includes})</li>
-          <li><strong>Software renewal after a bundle's included term:</strong> {RENEWAL_TERMS}</li>
-          <li><strong>Software-only plan:</strong> {SOFTWARE_ONLY.terms}, {SOFTWARE_ONLY.forWho}</li>
-          <li><strong>Setup and training:</strong> Guided online setup and online training are included. An optional in-person onboarding visit in Delhi NCR costs {ONSITE_VISIT.text}.</li>
+          <li><strong>{HERO_BUNDLE.name}:</strong> {HERO_BUNDLE.priceText} all-inclusive ({HERO_BUNDLE.underPerDayText}) — includes the 58mm Bluetooth thermal receipt printer (manual tear bar, charging cable/charger, and 2 sample thermal paper rolls) plus {HERO_BUNDLE.softwareTerm} of Zipla Billing Software.</li>
+          <li><strong>Included software features (₹0 extra):</strong> Counter Billing, Cash and UPI split tracking, Table QR Digital Menu, Home QR Ordering Website (0% commission with live order status), Kitchen Screen sync, Inventory tracking, and 3 separate PINs.</li>
+          <li><strong>Shipping:</strong> Free pan-India shipping (₹0 shipping fee).</li>
+          <li><strong>Setup:</strong> Guided online setup is included with every order.</li>
+          <li><strong>Optional renewal after 15 months:</strong> {RENEWAL_TERMS}, all-inclusive (Billing, Table QR, Home QR, and Kitchen Screen with zero separate add-on fees).</li>
+          <li><strong>Permanent hardware ownership:</strong> The 58mm Bluetooth thermal receipt printer remains permanently owned by the buyer even if software is not renewed after the included 15 months.</li>
         </ul>
-        <p>All prices are in Indian Rupees (INR). {TAX_NOTE} Pricing is subject to change with at least 30 days advance notice to existing subscribers.</p>
+        <p>All prices are in Indian Rupees (INR). {TAX_NOTE} Any applicable taxes required by law are included in or reflected with the final price. Pricing for future renewals is subject to change with at least 30 days' advance notice to existing subscribers.</p>
 
-        <h3>b) How are bundle purchases and subscription payments processed?</h3>
-        <p>{PAYMENT_POLICY} {CANCEL_POLICY} See the <a href="/shipping-policy/">Shipping Policy</a> for dispatch and delivery.</p>
-        <p>Online subscription payments are processed through <strong>Razorpay</strong>, a licensed payment aggregator in India. We do not store your payment card or UPI credentials. By making a payment, you also agree to Razorpay's <a href="https://razorpay.com/terms/" target="_blank" rel="noopener">Terms of Service</a>.</p>
+        <h3>b) Payment processing and dispatch</h3>
+        <p>Buy online by paying {HERO_BUNDLE.priceText} in full on the verified Razorpay checkout page and entering your delivery address there. Orders are dispatched within 24 to 48 working hours of payment confirmation. {CANCEL_POLICY} See the <a href="/shipping-policy/">Shipping Policy</a> for dispatch and delivery details.</p>
+        <p>Online payments are processed through <strong>Razorpay</strong>, a licensed payment aggregator in India. We do not store your payment card numbers or UPI credentials. By making a payment, you also agree to Razorpay's <a href="https://razorpay.com/terms/" target="_blank" rel="noopener noreferrer">Terms of Service</a>.</p>
 
-        <h3>c) Do subscriptions renew automatically?</h3>
-        <p>Subscriptions do not auto-renew. You will receive an email reminder before your subscription expires. You must manually renew to continue using the service after your subscription period ends.</p>
+        <h3>c) Manual renewal only</h3>
+        <p>Software renewals do not auto-renew. You will receive an email reminder before your 15-month included period or subsequent renewal period expires. You must manually renew to continue using software features after expiry.</p>
 
-        <h2>5. What does the Zipla Billing Machine refund policy say?</h2>
-        <p><strong>Short answer:</strong> These Terms state a 7-day refund window for paid software subscriptions, subject to the conditions listed below. Hardware bundles follow the damage, warranty and returns terms in the <a href="/refund-policy/">Refund Policy</a>.</p>
-        <p>We offer a <strong>7-day refund window</strong> from the date of payment for paid software subscriptions, subject to the following conditions:</p>
+        <h2>5. Cancellations, refunds, transit damage, and warranty</h2>
+        <p><strong>Short answer:</strong> {CANCEL_POLICY} Optional paid software renewals carry a 7-day refund window from payment. Full details are in the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a>.</p>
         <ul>
-          <li>Refund request must be submitted within 7 days of payment via email to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-          <li>No refunds for partial periods — we do not prorate subscriptions</li>
-          <li>Refunds will be processed within 7–10 working days to the original payment method</li>
+          <li><strong>Hardware bundle cancellation:</strong> {CANCEL_POLICY}</li>
+          <li><strong>Transit damage:</strong> Report damage or out-of-the-box defects within <strong>48 hours of delivery</strong> with an uncut unboxing video and clear photos for a free replacement.</li>
+          <li><strong>1-year hardware warranty:</strong> The printer motherboard carries a 1-year manufacturing warranty with repair support from the delivery date. Physical damage, water or liquid damage, burn or voltage surge damage, and consumable thermal paper rolls are excluded.</li>
+          <li><strong>Optional software renewals:</strong> Refund requests for paid software renewals must be emailed to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> within 7 days of payment. No refunds are issued for partial periods, and ZIPLA may decline requests showing clear signs of abuse.</li>
+          <li><strong>Refund timeline:</strong> Approved refunds are processed within <strong>7–10 working days</strong> to the <strong>original payment method</strong>.</li>
         </ul>
-        <p>We reserve the right to decline refund requests that show clear signs of abuse of this policy.</p>
-        <p>If a hardware bundle arrives damaged, report it within 48 hours of delivery with an uncut unboxing video and photos; we send a free replacement.</p>
 
         <h2>6. What is acceptable use of Zipla Billing Machine?</h2>
-        <p><strong>Short answer:</strong> Zipla Billing Machine may be used only for lawful business purposes. These Terms list actions that users must not take.</p>
+        <p><strong>Short answer:</strong> Zipla Billing Machine may be used only for lawful business purposes.</p>
         <p>You agree to use Zipla Billing Machine only for lawful business purposes. You must not:</p>
         <ul>
           <li>Use the platform to process fraudulent transactions or fake billing</li>
@@ -122,84 +149,86 @@ const jsonLd = {
           <li>Share your account credentials with persons outside your business</li>
           <li>Use the service for any purpose that violates Indian law or any applicable regulation</li>
           <li>Upload malicious code, scripts, or data that could harm our systems or other users</li>
-          <li>Resell or sublicense access to Zipla Billing Machine to third parties without written permission</li>
+          <li>Resell or sublicense access to Zipla Billing Machine software to third parties without written permission</li>
         </ul>
         <p>Violation of this section may result in immediate account termination without refund.</p>
 
         <h2>7. Who owns Zipla Billing Machine and business data?</h2>
-        <p><strong>Short answer:</strong> These Terms state that ZIPLA owns its software, code, design, content, trademarks and branding, while business data created in the platform belongs to the user.</p>
-        <p>All software, code, design, content, trademarks, and branding related to Zipla Billing Machine — including the name "Zipla", the Zipla logo, and all product features — are the exclusive intellectual property of ZIPLA. You may not copy, modify, distribute, or create derivative works from any part of our software or branding.</p>
-        <p>Your business data (menu items, bills, customer records) belongs to you. We claim no ownership over data you create within the platform.</p>
+        <p><strong>Short answer:</strong> ZIPLA owns its software, code, design, content, trademarks, and branding. Your business data belongs to you, and the purchased printer hardware belongs to you.</p>
+        <p>All software, code, design, content, trademarks, and branding related to Zipla Billing Machine — including the name "Zipla", the Zipla logo, and all software features — are the exclusive intellectual property of ZIPLA. You may not copy, modify, distribute, or create derivative works from any part of our software or branding.</p>
+        <p>Your business data (menu items, bills, customer records) belongs to you. We claim no ownership over data you create within the platform. As noted in Section 4, the printer hardware included in your prepaid bundle remains permanently owned by you.</p>
 
         <h2>8. Is Zipla Billing Machine service availability guaranteed?</h2>
-        <p><strong>Short answer:</strong> No. These Terms say that uninterrupted service is not guaranteed and describe planned-maintenance communication where possible.</p>
-        <p>We aim to keep Zipla Billing Machine available 24/7, but we do not guarantee uninterrupted service. Downtime may occur due to maintenance, infrastructure issues, or circumstances beyond our control. We will not be liable for losses arising from service unavailability.</p>
+        <p><strong>Short answer:</strong> No. Uninterrupted service is not guaranteed; planned maintenance is communicated in advance where possible.</p>
+        <p>We aim to keep Zipla Billing Software continuously available, but we do not guarantee uninterrupted service. Downtime may occur due to maintenance, infrastructure issues, internet outages, or circumstances beyond our control. We will not be liable for losses arising from service unavailability.</p>
         <p>Planned maintenance will be communicated at least 24 hours in advance where possible.</p>
 
         <h2>9. How do these Terms handle data and privacy?</h2>
-        <p><strong>Short answer:</strong> The collection and use of personal data are governed by the <a href="/privacy-policy/">Zipla Billing Machine Privacy Policy</a>, which these Terms incorporate by reference.</p>
-        <p>Our collection and use of your personal data is governed by our <a href="/privacy-policy/">Privacy Policy</a>, which is incorporated into these Terms by reference. By using Zipla Billing Machine, you consent to data practices described in the Privacy Policy.</p>
+        <p><strong>Short answer:</strong> Personal data collection and use are governed by the <a href="/privacy-policy/">Privacy Policy</a>, incorporated by reference, and account deletion steps are documented on the <a href="/delete-account/">Delete Account</a> page.</p>
+        <p>Our collection and use of your personal data is governed by our <a href="/privacy-policy/">Privacy Policy</a>, which is incorporated into these Terms by reference. By using Zipla Billing Machine, you consent to the data practices described in the Privacy Policy.</p>
 
         <h2>10. What limits apply to Zipla Billing Machine liability?</h2>
-        <p><strong>Short answer:</strong> These Terms list the categories of loss for which ZIPLA is not liable and state an aggregate-liability limit.</p>
+        <p><strong>Short answer:</strong> ZIPLA excludes indirect losses listed below and caps aggregate liability at the amount paid in the preceding year.</p>
         <p>To the maximum extent permitted by applicable law, ZIPLA shall not be liable for:</p>
         <ul>
           <li>Any indirect, incidental, or consequential losses arising from use of our service</li>
           <li>Loss of business data due to technical failure (always maintain your own records)</li>
-          <li>Losses resulting from third-party integrations (Razorpay, Supabase, etc.)</li>
+          <li>Losses resulting from third-party integrations (Razorpay, Supabase, courier partners, etc.)</li>
           <li>Decisions made based on reports or data generated by Zipla Billing Machine</li>
         </ul>
-        <p>Our total aggregate liability to you shall not exceed the total subscription amount paid by you in the 12 months immediately preceding the claim.</p>
+        <p>Our total aggregate liability to you shall not exceed the total amount paid by you to ZIPLA in the one year immediately preceding the claim.</p>
 
-        <h2>11. How can a Zipla Billing Machine account be terminated?</h2>
-        <p><strong>Short answer:</strong> You may stop using Zipla Billing Machine at any time and request account deletion by email. These Terms also list the situations in which ZIPLA may suspend or terminate an account.</p>
+        <h2>11. How can a Zipla Billing Machine account be terminated or deleted?</h2>
+        <p><strong>Short answer:</strong> You may stop using the service at any time and request deletion inside the app or by emailing {CONTACT.email}. Full steps are on the <a href="/delete-account/">Delete Account</a> page.</p>
 
-        <h3>How can you end your account?</h3>
-        <p>You may stop using Zipla Billing Machine at any time. To delete your account and data, email us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. Subscription fees already paid are non-refundable beyond the 7-day refund window.</p>
+        <h3>How can you end or delete your account?</h3>
+        <p>You may stop using Zipla Billing Software at any time. To request permanent deletion of your account and data, either submit a deletion request inside the app (<strong>Restaurant Settings &rarr; Account &amp; Data</strong> using your registered Restaurant Name and Owner Admin PIN) or email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> from your registered owner email with your Restaurant Name, Restaurant Slug, and Registered Mobile Number.</p>
+        <p>After owner email verification, there is a <strong>7-day cancellation window</strong> before permanent deletion, during which you may cancel the request or request an export of your business data. Minimal tax and invoice records are retained only where legally required under Indian law. See the <a href="/delete-account/">Delete Account</a> page for the complete list of deleted and retained data. Hardware bundle cancellations and software renewal refunds remain governed by Section 5 and the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a>.</p>
 
         <h3>When can ZIPLA terminate an account?</h3>
         <p>We may terminate or suspend your account without prior notice if you:</p>
         <ul>
           <li>Violate these Terms</li>
           <li>Engage in fraudulent activity</li>
-          <li>Fail to pay subscription fees after the grace period</li>
+          <li>Fail to pay applicable renewal fees after expiry</li>
         </ul>
-        <p>Upon termination, your access to the service will end immediately. Your data will be retained for 30 days before permanent deletion, during which you may request an export.</p>
+        <p>Upon termination, your software access ends immediately. You may contact <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> regarding data export requests before permanent deletion, subject to applicable Indian law.</p>
 
         <h2>12. How will ZIPLA update these Terms and Conditions?</h2>
-        <p><strong>Short answer:</strong> These Terms state that material changes will be communicated by email to registered users at least 15 days before they take effect.</p>
+        <p><strong>Short answer:</strong> Material changes are communicated by email to registered users at least 15 days before they take effect.</p>
         <p>We reserve the right to update these Terms at any time. Material changes will be communicated via email to registered users at least 15 days before they take effect. Continued use of Zipla Billing Machine after the effective date of changes means you accept the updated Terms.</p>
 
         <h2>13. Which law governs these Terms and Conditions?</h2>
-        <p><strong>Short answer:</strong> These Terms state that Indian law governs and that disputes are subject to the jurisdiction described below.</p>
+        <p><strong>Short answer:</strong> These Terms are governed by the laws of India, with exclusive jurisdiction in the courts of Uttar Pradesh, India.</p>
         <p>These Terms are governed by the laws of India. Any disputes arising out of or relating to these Terms or your use of Zipla Billing Machine shall be subject to the exclusive jurisdiction of the courts in Uttar Pradesh, India.</p>
         <p>Before initiating legal action, we encourage you to contact us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> to resolve the issue informally. Most concerns are resolved within 5–7 working days.</p>
 
         <h2>14. How can you contact ZIPLA about these Terms?</h2>
-        <p><strong>Short answer:</strong> For questions about these Terms, email {CONTACT.email}.</p>
-        <p>For any questions about these Terms:</p>
+        <p><strong>Short answer:</strong> For questions about these Terms, email {CONTACT.email}, call {CONTACT.phoneDisplay}, or message us on WhatsApp.</p>
         <div class="zr-contact">
           <p><strong>ZIPLA</strong><br />
-          Uttar Pradesh, India<br />
-          Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+          {LOCATION}<br />
+          Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />
+          Phone: <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a><br />
+          WhatsApp: <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message {CONTACT.phoneDisplay} on WhatsApp</a></p>
         </div>
 
         <section aria-labelledby="terms-faq-title">
-        <h2 id="terms-faq-title">Terms and Conditions FAQs</h2>
-        <p>Short answers drawn from the visible Terms above for people considering, starting or managing a Zipla Billing Machine account.</p>
+          <h2 id="terms-faq-title">Terms and Conditions FAQs</h2>
+          <p>Short answers drawn from the Terms above for buyers and existing Zipla Billing Machine account owners.</p>
           <FaqList faqs={termsFaqs} heading="h3" />
         </section>
 
-      <nav aria-labelledby="terms-related-title">
-        <h2 id="terms-related-title">Where can you find related ZIPLA information?</h2>
-        <p><strong>Short answer:</strong> Read the <a href="/privacy-policy/">Zipla Billing Machine Privacy Policy</a> for data practices, use the <a href="/faq/">Zipla Billing Machine FAQ</a> for product and account answers, or return to the <a href="/">Zipla Billing Machine homepage</a>.</p>
-      </nav>
+        <nav aria-labelledby="terms-related-title">
+          <h2 id="terms-related-title">Related ZIPLA policies and pages</h2>
+          <p>Read the <a href="/privacy-policy/">Privacy Policy</a>, review the <a href="/delete-account/">Delete Account</a> instructions, check the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a> and <a href="/shipping-policy/">Shipping Policy</a>, or visit <a href="/contact-us/">contact details</a>.</p>
+        </nav>
 
-      <div class="zi-back">
-        <a href="/" class="zi-backlink">← Back to Zipla Billing Machine</a>
-        &nbsp;&nbsp;
-        <a href="/privacy-policy/" class="zi-backlink">Privacy Policy →</a>
-      </div>
+        <div class="zi-back">
+          <a href="/" class="zi-backlink">← Back to Zipla Billing Machine</a>
+          &nbsp;&nbsp;
+          <a href="/privacy-policy/" class="zi-backlink">Privacy Policy →</a>
+        </div>
       </div>
     </article>
   </main>
