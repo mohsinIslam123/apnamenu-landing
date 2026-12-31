@@ -55,6 +55,16 @@
 .zp .zm-ocard-b:hover { background: var(--zp-gold-hover); }
 .zp .zm-ocard-b.zm-buy-b--alt { background: transparent; box-shadow: inset 0 0 0 1.5px var(--zp-ink); }
 .zp .zm-ocard-b.zm-buy-b--alt:hover { background: var(--zp-paper-2); }
+/* scoped modifiers for the single ₹4,999 offer card and compact strip CTAs */
+.zp .zm-strip-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.zp .zm-ocards--single { grid-template-columns: minmax(0, 680px); justify-content: center; }
+.zp .zm-ocards--single + .zm-ocards-note { margin-left: auto; margin-right: auto; max-width: 680px; }
+.zp .zm-ocard--single { padding: clamp(20px, 3vw, 28px); }
+.zp .zm-ocard-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+.zp .zm-ocard-act .zm-ocard-b { margin-top: 0; }
+.zp .zm-ocard-foot { margin: 4px 0 0; font-size: var(--zp-fs-xs); line-height: 1.45; color: var(--zp-ink-3); }
+.zp .zm-ocard-lnk { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--zp-leader); }
+.zp .zm-ocard-lnk:hover { text-decoration-color: currentColor; }
 
 /* ---------- wide screens ---------- */
 @media (min-width: 900px) {

@@ -1,11 +1,10 @@
-import { buyAttrs, PRODUCT_NAME, BUNDLES } from '../lib/offer.js'
+import { buyAttrs, PRODUCT_NAME, HERO_BUNDLE, RAZORPAY_CHECKOUT_URL } from '../lib/offer.js'
 
-// Machine band, size S: a slim band above the H1. The legal and account pages use it.
-// No heading and no sample bill. Both bundles in the locked order (3-Year first) with compact labels for 360 px phones.
-// Every price, label and Razorpay link comes from src/lib/offer.js. The printer photo is eager with width and height set.
+// Machine band, size S: understated single-offer summary band used on legal and account policy pages.
+// Keeps factual, neutral wording appropriate for policy and Play Store compliance pages.
 export default function MachineBandS() {
   return (
-    <section className="zm-band" aria-label={`${PRODUCT_NAME} offer`}>
+    <section className="zm-band" aria-label={`${PRODUCT_NAME} summary`}>
       <div className="zb-wrap zm-band-in">
         <div className="zm-band-vis">
           <div className="zm-stage zm-stage--solo">
@@ -13,22 +12,31 @@ export default function MachineBandS() {
               <img
                 className="zm-mach-img"
                 src="/images/hero-printer-billing-machine.webp"
-                alt="Zipla Billing Machine, a 58mm Bluetooth thermal printer"
+                alt="Zipla Billing Machine, a 58mm Bluetooth thermal receipt printer"
                 width="760"
                 height="1025"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </div>
           </div>
         </div>
         <div className="zm-band-t">
-          <p className="zm-band-d"><strong>{PRODUCT_NAME}</strong> with billing software: {BUNDLES.map((b, i) => <span key={b.id}>{i > 0 && ' · '}<span className="zm-band-p">{b.compact}</span></span>)}. Pay online on Razorpay.</p>
+          <p className="zm-band-d">
+            <strong>{PRODUCT_NAME}</strong>: <span className="zm-band-p">{HERO_BUNDLE.compact}</span> ({HERO_BUNDLE.underPerDayText}). 58mm Bluetooth thermal printer with 15 months of billing software. Free pan-India shipping.
+          </p>
         </div>
         <div className="zm-band-act">
-          {BUNDLES.map((b, i) => (
-            <a key={b.id} className={i === 0 ? 'btn btn-gold zm-buy-b' : 'zm-buy-b zm-buy-b--alt'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'machine_band')}>{`Buy ${b.years}-Yr`}</a>
-          ))}
+          <a
+            className="btn btn-gold zm-buy-b"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'machine_band')}
+          >
+            {HERO_BUNDLE.buyCompact}
+          </a>
           <a className="zm-band-a" href="/pricing/">See pricing</a>
         </div>
       </div>

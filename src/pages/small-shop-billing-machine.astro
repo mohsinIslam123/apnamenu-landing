@@ -5,9 +5,18 @@ import Footer from '../components/Footer.jsx';
 import OfferCard from '../components/OfferCard.jsx';
 import FaqList from '../components/FaqList.jsx';
 import PriceBadge from '../components/PriceBadge.jsx';
-import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL_TERMS, CANCEL_POLICY, DELIVERY_POLICY, SETUP_POLICY,
-  IPHONE_NOTE, PRINTER_COMPAT, ASK_WHATSAPP_URL,
+import {
+  buyAttrs,
+  PRODUCT_NAME,
+  HERO_BUNDLE,
+  RAZORPAY_CHECKOUT_URL,
+  RENEWAL_TERMS,
+  RENEWAL_POLICY,
+  DELIVERY_POLICY,
+  IPHONE_NOTE,
+  NO_HARDWARE_TRIAL,
+  PRINTER_COMPAT,
+  ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
 import '../index.css';
@@ -19,35 +28,39 @@ import '../styles/hardware-landing.css';
 const path = '/small-shop-billing-machine/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
-const title = `Small Shop Billing Machine: Printed Bills | ${BUNDLE_1Y.priceText}`;
-const description = `${PRODUCT_NAME}: a small billing machine for shop counters. Bills print in 2–3 seconds from your Android phone. ${BUNDLE_1Y.priceText}, ${BUNDLE_1Y.underPerDayText}.`;
+const title = `Small Food Shop Billing Machine — 58mm Printer ${HERO_BUNDLE.priceText}`;
+const description = `Compact 58mm billing machine for small Indian food counters: chai, chaat, juice & snack stalls. 2–3s receipts, 6–8h battery, ${HERO_BUNDLE.priceText} for 15 months.`;
 
-const summary = `${PRODUCT_NAME} is a small billing machine for shop counters: a 58mm Bluetooth thermal receipt printer plus Zipla Billing Software on an Android phone. It replaces the handwritten kacha parchi with a printed bill in 2–3 seconds, tallies Cash and UPI for the day, and keeps the Owner Dashboard behind its own PIN.`;
+const summary = `${PRODUCT_NAME} is a compact 58mm Bluetooth thermal receipt printer built for small Indian food counters — chai stalls, juice bars, chaat corners, and snack kiosks. Pair it with your Android phone to swap handwritten parchi slips for neat 2–3 second receipts, automatic Cash & UPI totals, and 15 months of billing software for ${HERO_BUNDLE.priceText}.`;
 
-// Cost per bill, worked out from the 1-Year Bundle price spread over 365 days. Illustration only, never a promise about bills per day.
-const perDay = BUNDLE_1Y.amount / 365;
+const SETUP_LOCAL = 'Guided online setup included';
+const CANCEL_LOCAL = `Cancel before dispatch for a full refund. Once the ${PRODUCT_NAME} has been dispatched or delivered, or its licence has been activated, there is no return and no refund, apart from the 48-hour transit-damage cover and the 1-year hardware warranty.`;
+const WARRANTY_LOCAL = '1-year hardware warranty covering manufacturing defects, with repair support. Physical, water, and burn damage are not covered.';
+
+// Cost per bill spread across 15 months (450 days = ₹11.11/day, Under ₹12/day). Illustration only.
+const perDay = HERO_BUNDLE.amount / (HERO_BUNDLE.months * 30);
 const costRows = [25, 50, 100].map((bills) => ({ bills, paise: Math.round((perDay * 100) / bills) }));
 
 const faqs = [
   {
-    question: 'I only know handwritten bills. Is billing on a phone hard to learn?',
-    answer: `A bill has three steps: select the items, choose Cash or UPI, tap Print. The guided online setup that comes with the bundle walks you through pairing the printer and loading your menu. ${SETUP_POLICY}.`,
+    question: 'I only use handwritten parchi slips. Is phone se billing hard to start?',
+    answer: `Not at all. Making a receipt takes three quick taps: pick the food items, mark Cash or UPI, and tap Print. There is no computer, monitor, or long training needed — ${SETUP_LOCAL.toLowerCase()} helps you pair the printer, add your menu, and start billing in about 10 minutes.`,
   },
   {
-    question: 'Can my helper bill without seeing my daily sales?',
-    answer: 'Yes. Billing Counter, Kitchen Screen and Owner Dashboard each open with their own PIN, so a helper who bills at the counter sees only that screen. You keep the Owner Dashboard PIN, and with it the daily Cash and UPI split.',
+    question: 'Can my counter helper print bills without seeing my daily sales?',
+    answer: 'Yes. Billing Counter, Kitchen Screen, and Owner Dashboard each open with a separate PIN. Your helper prints customer bills from the counter screen while only your private Owner Dashboard PIN shows daily Cash and UPI totals.',
   },
   {
-    question: 'What happens at my shop if the power goes off?',
-    answer: 'The printer has 6 to 8 hours of battery backup, and your phone or tablet runs on its own battery, so billing continues. Once the menu has loaded, bills can also be created without internet.',
+    question: 'What happens at a small food stall during a power cut or weak network?',
+    answer: 'The 58mm Bluetooth printer carries a 6 to 8 hour battery backup and uses zero ink or toner, while your Android phone runs on its own battery. Once your menu has loaded with internet, you can keep creating and printing bills offline. Full multi-device offline sync is not included.',
   },
   {
-    question: 'Does the machine add GST to my bills?',
-    answer: 'You choose the tax setup in the software, which supports configured GST and non-GST bills. Separately, ZIPLA, the seller of this machine, is not GST-registered, so no GST is added to the bundle price: all listed prices are final.',
+    question: 'What comes in the ₹4,999 box and what are the renewal terms?',
+    answer: `You receive the ${PRINTER_COMPAT} (manual tear bar), charging cable/charger, and 2 sample 58mm rolls, plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software, Table QR digital menu, Home QR ordering website, Kitchen Screen sync, inventory tracking, and 3 separate PINs at ₹0 extra. ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL}`,
   },
   {
-    question: 'Which phone do I need, and can I use an iPhone?',
-    answer: `An Android phone or tablet is all you need, and the software also runs on Windows PCs and laptops. It prints to ${PRINTER_COMPAT}. ${IPHONE_NOTE}`,
+    question: 'Which phone works with this compact food counter printer?',
+    answer: `Any Android smartphone or tablet connects wirelessly via Bluetooth to the included ${PRINTER_COMPAT}. You do not need a desktop computer or monitor on a tight counter. ${IPHONE_NOTE}`,
   },
 ];
 
@@ -71,60 +84,66 @@ const jsonLd = {
 
     <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="ssb-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Shop counter billing</span>
-        <h1 id="ssb-title" class="zb-h1">Small Shop Billing Machine: Replace the Kacha Parchi</h1>
-        <PriceBadge alt="Zipla Billing Machine 58mm Bluetooth printer that prints bills at a small shop counter in place of a handwritten kacha parchi" />
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Compact hardware for small food counters</span>
+        <h1 id="ssb-title" class="zb-h1">Small Shop Billing Machine for <span class="zb-hl">Food Counters</span></h1>
+        <PriceBadge alt="Zipla Billing Machine compact 58mm Bluetooth thermal printer for small chai, chaat, juice, and snack food counters" />
         <div class="zb-btnrow">
-          {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
-          ))}
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'hero')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
         </div>
-        <p class="zi-ask">Have a question first? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
+        <p class="zi-ask">Running a fast-food token queue? See <a href="/qsr-billing-software/">QSR billing software</a> →</p>
         <p id="ssb-summary" class="zb-lede">{summary}</p>
-        <ul class="zb-ticks" aria-label="What a small shop gets">
-          <li>Printed bill in 2–3 seconds</li>
-          <li>Daily Cash and UPI tally</li>
-          <li>3 separate PINs</li>
+        <ul class="zb-ticks" aria-label="Small food counter highlights">
+          <li>No computer or cables</li>
+          <li>2–3s receipt · 6–8h battery</li>
+          <li>3 PINs · Cash &amp; UPI tally</li>
         </ul>
       </div>
       <figure class="zl-vis">
         <div class="zb-proof-frame zb-proof-frame--phone">
-          <div class="zb-pf"><img src="/images/screen-new-order.webp" alt="Zipla Billing Software New Order screen on an Android phone with a Search items box, Popular items and Add buttons for snacks and drinks" width="585" height="1188" loading="eager" decoding="async" /></div>
-          <figcaption class="zb-proof-cap"><strong>Zipla Billing Software</strong><span>Actual New Order screen, tap Add on an item</span></figcaption>
+          <div class="zb-pf"><img src="/images/screen-order-created.webp" alt="Zipla Billing Software Order Created screen on an Android phone with 58mm paper selected and Bluetooth printer connected" width="720" height="1464" loading="eager" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Ready on your phone</strong><span>Paired wirelessly to the 58mm Bluetooth printer</span></figcaption>
         </div>
       </figure>
     </section>
 
-    <section class="zb-facts" aria-label="Small shop billing at a glance">
+    <section class="zb-facts" aria-label="Small food counter billing at a glance">
       <div class="zb-wrap zb-chips">
-        <div class="zb-chip"><strong>Printed in 2–3 seconds</strong><span>The receipt, from the tap on Print.</span></div>
-        <div class="zb-chip"><strong>Full bill in 5–6 seconds</strong><span>Select items, Cash or UPI, then print.</span></div>
-        <div class="zb-chip"><strong>Cash and UPI tally</strong><span>Both totals shown separately at day close.</span></div>
-        <div class="zb-chip"><strong>3 separate PINs</strong><span>Billing Counter, Kitchen Screen, Owner Dashboard.</span></div>
+        <div class="zb-chip"><strong>2–3s receipt print</strong><span>Manual tear bar; 5–6s full order.</span></div>
+        <div class="zb-chip"><strong>Small counter fit</strong><span>Sits cleanly beside a tea kettle or cash box.</span></div>
+        <div class="zb-chip"><strong>6–8h battery backup</strong><span>Prints through power cuts with zero ink.</span></div>
+        <div class="zb-chip"><strong>3 separate PINs</strong><span>Counter, Kitchen Screen &amp; Owner Dashboard.</span></div>
       </div>
     </section>
 
     <section class="zb-sec zb-band" aria-labelledby="ssb-compare-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Kacha parchi vs printed bill</span>
-          <h2 id="ssb-compare-title" class="zb-h2">Handwritten kacha parchi or Zipla Billing Machine: what changes at the counter?</h2>
-          <p class="zb-sec-p">A kacha parchi costs almost nothing to start. The table shows what you give up and what you gain when the bill is printed instead.</p>
+          <span class="zb-kicker">Paper parchi vs printed receipt</span>
+          <h2 id="ssb-compare-title" class="zb-h2">Moving from handwritten parchi to neat 58mm thermal bills</h2>
+          <p class="zb-sec-p">When evening rush hits a small snack stall, paper slips get smudged, totals get misread, and Cash vs UPI tallying takes an extra hour. A compact Bluetooth printer removes that friction on a small budget.</p>
         </header>
-        <p class="zi-caption zl-cap" id="zl-cap-sma-1">Handwritten kacha parchi compared with the Zipla Billing Machine</p>
+        <p class="zi-caption zl-cap" id="zl-cap-sma-1">Handwritten parchi slips compared with the Zipla Billing Machine</p>
         <div class="zl-scroll" role="region" aria-label="Comparison table, scrolls sideways on small screens" tabindex="0">
           <table class="zb-wf zb-wf--3" aria-labelledby="zl-cap-sma-1">
             <thead>
-              <tr><th scope="col">At the counter</th><th scope="col">Handwritten kacha parchi</th><th scope="col">Zipla Billing Machine</th></tr>
+              <tr><th scope="col">At your food counter</th><th scope="col">Handwritten parchi</th><th scope="col">Zipla Billing Machine</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Making the bill</th><td>Write each item and add the total by hand</td><td>Select items on the phone; the software adds the total</td></tr>
-              <tr><th scope="row">Reading the bill</th><td>Depends on handwriting and the pen</td><td>Printed lines on a 58mm thermal receipt</td></tr>
-              <tr><th scope="row">Time per bill</th><td>Grows with every item you write</td><td>Receipt prints in 2–3 seconds; a full order takes 5–6 seconds</td></tr>
-              <tr><th scope="row">Cash and UPI at night</th><td>Sort the slips, then add each pile</td><td>Each bill is marked Cash or UPI; the day-close report shows both totals</td></tr>
-              <tr><th scope="row">Who can see sales</th><td>Anyone who picks up the pad</td><td>The Owner Dashboard opens only with its own PIN</td></tr>
-              <tr><th scope="row">Running cost</th><td>Pen and paper pad</td><td>58mm thermal paper rolls; no ink or cartridge</td></tr>
-              <tr><th scope="row">Where the parchi still wins</th><td>Nothing to charge and nothing to pair</td><td>Needs a charged printer and an Android phone at the counter</td></tr>
+              <tr><th scope="row">Totaling an order</th><td>Write items and add manually</td><td>Tap items on your phone; totals calculate automatically</td></tr>
+              <tr><th scope="row">Bill clarity</th><td>Depends on handwriting</td><td>Crisp printed lines on 58mm thermal paper</td></tr>
+              <tr><th scope="row">Time per order</th><td>Slower as items grow</td><td>2–3s receipt print; 5–6s full order</td></tr>
+              <tr><th scope="row">Cash &amp; UPI tally</th><td>Sort loose slips after closing</td><td>Separate Cash and UPI totals ready at day close</td></tr>
+              <tr><th scope="row">Sales privacy</th><td>Anyone sees the paper pad</td><td>Owner Dashboard stays locked behind its own PIN</td></tr>
+              <tr><th scope="row">Consumables</th><td>Pens and paper pads</td><td>Standard 58mm thermal rolls; zero ink or ribbon</td></tr>
+              <tr><th scope="row">Power &amp; space</th><td>No charging needed</td><td>Needs a charged printer &amp; Android phone (6–8h battery)</td></tr>
             </tbody>
           </table>
         </div>
@@ -134,38 +153,80 @@ const jsonLd = {
     <section class="zb-sec" aria-labelledby="ssb-fit-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Best-fit counters</span>
-          <h2 id="ssb-fit-title" class="zb-h2">Which small shop counters should pick a billing machine for shop use?</h2>
-          <p class="zb-sec-p">Zipla Billing Software is built for food counters. These four set-ups match how it works today.</p>
+          <span class="zb-kicker">Made for small Indian food counters</span>
+          <h2 id="ssb-fit-title" class="zb-h2">Compact counters where this 58mm printer shines</h2>
+          <p class="zb-sec-p">Designed exclusively for food and beverage counters operating in tight spaces with simple day-one mobile se billing.</p>
         </header>
         <div class="zb-tiles">
-          <div class="zb-tile"><span class="zb-tile-k">Snacks</span><h3 class="zb-h3">Tikki, fries and wraps</h3><p>Repeat items sit on the menu list. Tap Add for each one and the bill is ready to print.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Juice and chaat</span><h3 class="zb-h3">Busy stalls, quick bills</h3><p>Short orders, many customers. Mark UPI or Cash on each bill so the evening tally is already done.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Takeaway</span><h3 class="zb-h3">Parcel counters</h3><p>The payment screen has a Takeaway order type and an optional table or token field.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Packaged items</span><h3 class="zb-h3">Counters that also sell packets</h3><p>Barcode scanning adds packaged products to inventory, so packaged items can sit beside what you cook.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Chai &amp; snacks</span><h3 class="zb-h3">Tea stalls &amp; samosa corners</h3><p>Fast repeat items stay pinned at the top of your phone screen for instant tap-and-print receipts during morning and evening tea rush.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Chaat &amp; street food</span><h3 class="zb-h3">Pani puri, tikki &amp; roll stalls</h3><p>Keep hands free of smudged notebooks — mark Cash or UPI on each plate and close the night with accurate totals.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Juice &amp; shakes</span><h3 class="zb-h3">Juice bars &amp; lassi kiosks</h3><p>Minimal counter footprint with no monitor, keyboard, or power cords cluttering your blender area.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Momo &amp; takeaway</span><h3 class="zb-h3">Small parcel &amp; snack booths</h3><p>Add an optional token number on the payment screen before tearing a neat 58mm slip along the manual tear bar.</p></div>
         </div>
-        <p class="zb-sec-p">Selling mithai by the kilo? The <a href="/sweet-shop-billing/">sweet shop billing page</a> covers weight billing. Want 80mm receipts? Use your own 80mm printer with the software.</p>
+        <ol class="zb-steps zl-steps3" aria-label="Three easy steps to print a small counter receipt">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Tap food items</h3><p class="zb-steps-p">Select chai, chaat, momos, or juice straight from big buttons on your Android phone.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Pick Cash or UPI</h3><p class="zb-steps-p">Record how the customer paid and add a parcel token number if the stall is busy.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Print &amp; tear</h3><p class="zb-steps-p">The 58mm receipt prints in 2–3 seconds — pull gently along the manual tear bar and serve.</p></li>
+        </ol>
+        <div class="zb-cols">
+          <div>
+            <h3 class="zb-h3">Start in about 10 minutes</h3>
+            <p class="zb-sec-p">No technical background or bulky computer needed. Your phone handles the menu, payment tracking, and Home QR ordering website (0% commission + live order status), while the compact printer produces crisp receipts all shift. Also explore our <a href="/bluetooth-mini-billing-machine/">Bluetooth mini billing machine</a> for travel-friendly portability or <a href="/sweet-shop-billing/">sweet shop billing</a> for mithai counters.</p>
+          </div>
+          <figure class="zb-proof-frame zb-proof-frame--phone">
+            <div class="zb-pf"><img src="/images/screen-payment.webp" alt="Zipla Billing Software payment screen on an Android phone with Dine-In, Takeaway, Delivery, Table or Token field, and Cash or UPI selection" width="585" height="1186" loading="lazy" decoding="async" /></div>
+            <figcaption class="zb-proof-cap"><strong>Simple checkout screen</strong><span>Takeaway token field with clear Cash &amp; UPI split</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="ssb-cost-title">
+    <section id="specifications" class="zb-sec zb-band" aria-labelledby="ssb-spec-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Daily cost math</span>
-          <h2 id="ssb-cost-title" class="zb-h2">What does a bill printing machine for shop use cost per day?</h2>
+          <span class="zb-kicker">Hardware specifications</span>
+          <h2 id="ssb-spec-title" class="zb-h2">58mm Bluetooth food counter printer specifications</h2>
+          <p class="zb-sec-p">Same verified hardware inside every <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a> bundle.</p>
+        </header>
+        <p class="zi-caption zl-cap" id="zl-cap-sma-spec">Compact 58mm Bluetooth thermal printer details</p>
+        <div class="zl-scroll" role="region" aria-label="Specifications table, scrolls sideways on small screens" tabindex="0">
+          <table class="zb-wf zb-wf--2" aria-labelledby="zl-cap-sma-spec">
+            <thead>
+              <tr><th scope="col">Specification</th><th scope="col">Detail</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Printer type</th><td>58mm Bluetooth thermal receipt printer with manual tear bar (no ink)</td></tr>
+              <tr><th scope="row">Supported devices</th><td>Android smartphone or tablet via Bluetooth. {IPHONE_NOTE}</td></tr>
+              <tr><th scope="row">Print speed</th><td>2–3 seconds per receipt · 5–6 seconds full order</td></tr>
+              <tr><th scope="row">Battery backup</th><td>6 to 8 hours per charge</td></tr>
+              <tr><th scope="row">In the box</th><td>58mm Bluetooth printer, charging cable/charger, 2 sample 58mm paper rolls</td></tr>
+              <tr><th scope="row">Offline capability</th><td>Prints bills offline after menu load. Full multi-device offline sync is not included.</td></tr>
+              <tr><th scope="row">Shipping &amp; setup</th><td>{DELIVERY_POLICY} {SETUP_LOCAL}.</td></tr>
+              <tr><th scope="row">Warranty</th><td>{WARRANTY_LOCAL}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="ssb-cost-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Small-budget math</span>
+          <h2 id="ssb-cost-title" class="zb-h2">What does a printed food counter bill cost per day?</h2>
         </header>
         <div class="zl-math">
           <div class="zl-stat">
-            <span class="zl-stat-k">1-Year Bundle, per day</span>
-            <span class="zl-stat-n">{BUNDLE_1Y.perDayText}</span>
-            <p class="zl-stat-s">{BUNDLE_1Y.priceText} spread over 365 days, printer and 12 months of software included. That is {BUNDLE_1Y.underPerDayText}. The 3-Year Bundle works out to {BUNDLE_3Y.perDayText} a day.</p>
+            <span class="zl-stat-k">15-Month bundle, per day</span>
+            <span class="zl-stat-n">{HERO_BUNDLE.perDayText}</span>
+            <p class="zl-stat-s">{HERO_BUNDLE.priceText} spread across 450 days (1 year + 3 months extra), printer and software included — {HERO_BUNDLE.underPerDayText}.</p>
           </div>
           <div>
-            <p class="zi-caption zl-cap" id="zl-cap-sma-2">Machine cost per bill at different counter volumes</p>
+            <p class="zi-caption zl-cap" id="zl-cap-sma-2">Estimated bundle cost per bill at daily stall volumes</p>
             <div class="zl-scroll" role="region" aria-label="Cost per bill table, scrolls sideways on small screens" tabindex="0">
               <table class="zb-wf zb-wf--2" aria-labelledby="zl-cap-sma-2">
                 <thead>
-                  <tr><th scope="col">Bills in a day</th><th scope="col">Machine cost per bill</th></tr>
+                  <tr><th scope="col">Bills in a day</th><th scope="col">Bundle cost per bill</th></tr>
                 </thead>
                 <tbody>
                   {costRows.map((row) => (
@@ -174,49 +235,49 @@ const jsonLd = {
                 </tbody>
               </table>
             </div>
-            <p class="zb-sec-p">Illustration only: it divides {BUNDLE_1Y.perDayText} by the number of bills and ignores paper rolls beyond the 2 sample rolls in the box. After the included software term, renewal is {RENEWAL_TERMS}.</p>
+            <p class="zb-sec-p">Illustration only: divides {HERO_BUNDLE.perDayText} by daily bills (excluding paper rolls after the 2 sample rolls in the box). Optional renewal after 15 months is {RENEWAL_TERMS}, all-inclusive.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="ssb-bundle-title">
+    <section class="zb-sec zb-band" aria-labelledby="ssb-bundle-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Bundle pricing</span>
-          <h2 id="ssb-bundle-title" class="zb-h2">Choose the bundle for your shop</h2>
-          <p class="zb-sec-p">Same printer in both. Pick the 3-Year Bundle if the shop will bill for years; pick the 1-Year Bundle to start with a lower payment.</p>
+          <span class="zb-kicker">All-inclusive offer</span>
+          <h2 id="ssb-bundle-title" class="zb-h2">Complete small-counter setup: {HERO_BUNDLE.priceText} ({HERO_BUNDLE.underPerDayText})</h2>
+          <p class="zb-sec-p">One honest price includes the 58mm Bluetooth printer, {HERO_BUNDLE.softwareTerm} of software, Table QR, Home QR, Kitchen Screen sync, inventory, and 3 separate PINs at ₹0 extra. {RENEWAL_POLICY}</p>
         </header>
       </div>
       <div class="zl-bundles" data-shared-offer>
         <OfferCard />
-        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_POLICY} {DELIVERY_POLICY}</p></div>
+        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_LOCAL} {DELIVERY_POLICY}</p></div>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="ssb-faq-title">
+    <section class="zb-sec" aria-labelledby="ssb-faq-title">
       <div class="zb-wrap zb-faq-wrap">
         <header class="zb-faq-l">
-          <span class="zb-kicker">Shop owner questions</span>
+          <span class="zb-kicker">Food stall owner questions</span>
           <h2 id="ssb-faq-title" class="zb-h2">Small shop billing machine FAQs</h2>
-          <p class="zi-faq-intro">Every answer is visible on this page and matches the FAQPage markup. For more, see the full <a href="/faq/">Zipla Billing Machine FAQ</a>.</p>
+          <p class="zi-faq-intro">All five answers match the FAQPage markup on this page. For full warranty and delivery details, visit the <a href="/faq/">{PRODUCT_NAME} FAQ</a>.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="ssb-next-title">
+    <section class="zb-sec zb-band" aria-labelledby="ssb-next-title">
       <div class="zb-wrap">
         <header class="zb-head">
           <span class="zb-kicker">Next step</span>
-          <h2 id="ssb-next-title" class="zb-h2">See the full machine, or pick your counter type</h2>
-          <p class="zb-sec-p">Read the full <a href="/zipla-billing-machine/">Zipla Billing Machine page</a> for the specification table and in-the-box contents, or compare plans on the <a href="/pricing/">pricing page</a>.</p>
+          <h2 id="ssb-next-title" class="zb-h2">Explore the full bundle or compare counter types</h2>
+          <p class="zb-sec-p">Check the <a href="/zipla-billing-machine/">{PRODUCT_NAME} page</a> and <a href="/pricing/">all-inclusive pricing</a>, or read our <a href="/qsr-billing-software/">QSR billing software</a> guide for busy takeaway queues.</p>
         </header>
         <div class="zi-rows">
-          <a class="zi-row" href="/bluetooth-mini-billing-machine/"><strong class="zi-row-h">Want the compact set-up?</strong><span class="zi-row-p">How the Bluetooth mini billing machine works without a computer →</span></a>
-          <a class="zi-row" href="/restaurant-billing-machine/"><strong class="zi-row-h">Running tables and a kitchen?</strong><span class="zi-row-p">The restaurant billing machine for dine-in and parcel →</span></a>
-          <a class="zi-row" href="/bakery-billing-machine/"><strong class="zi-row-h">Selling bread, puffs and cakes?</strong><span class="zi-row-p">The bakery billing machine for fast counter bills →</span></a>
-          <a class="zi-row" href="/coffee-shop-billing-machine/"><strong class="zi-row-h">Serving coffee and shakes?</strong><span class="zi-row-p">The coffee shop billing machine with a barista screen →</span></a>
+          <a class="zi-row" href="/bluetooth-mini-billing-machine/"><strong class="zi-row-h">Need pocket-sized mobility?</strong><span class="zi-row-p">Portable Bluetooth mini billing machine →</span></a>
+          <a class="zi-row" href="/restaurant-billing-machine/"><strong class="zi-row-h">Running dine-in tables?</strong><span class="zi-row-p">Restaurant billing machine for table &amp; parcel →</span></a>
+          <a class="zi-row" href="/bakery-billing-machine/"><strong class="zi-row-h">Selling cakes &amp; puffs?</strong><span class="zi-row-p">Compact bakery billing machine →</span></a>
+          <a class="zi-row" href="/coffee-shop-billing-machine/"><strong class="zi-row-h">Serving coffee &amp; shakes?</strong><span class="zi-row-p">Coffee shop billing machine →</span></a>
         </div>
         <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
       </div>

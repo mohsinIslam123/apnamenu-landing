@@ -57,7 +57,7 @@ const allGlobalNodes: Array<Record<string, unknown>> = [websiteNode, organizatio
 // Organization and WebSite are always rendered. Each node lives once, in allGlobalNodes above.
 const optionalNodeIds: Record<string, boolean> = {
   [PRODUCT_ID]: includeProductSchema,
-  [SOFTWARE_ID]: includeSoftwareSchema,
+  [SOFTWARE_ID]: includeSoftwareSchema || includeProductSchema,
 };
 const omittedNodeIds = Object.keys(optionalNodeIds).filter((id) => !optionalNodeIds[id]);
 const globalGraph = allGlobalNodes.filter((node) => optionalNodeIds[node["@id"] as string] !== false);

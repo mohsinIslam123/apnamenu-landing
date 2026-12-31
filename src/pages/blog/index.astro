@@ -4,7 +4,9 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, TRIAL_SCOPE_NOTE, PAYMENT_POLICY_SHORT } from '../../lib/offer.js';
+import {
+  buyAttrs, HERO_BUNDLE, RENEWAL, RENEWAL_TERMS, NO_HARDWARE_TRIAL, RAZORPAY_CHECKOUT_URL, ASK_WHATSAPP_URL, PRODUCT_NAME,
+} from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
@@ -14,16 +16,28 @@ import '../../styles/inner.css';
 import '../../styles/reading.css';
 
 const title = 'Restaurant Billing & POS Guides for India | Zipla Blog';
-const description = 'Restaurant Billing & POS Guides for India for restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners comparing billing workflows and bill formats.';
+const description = 'Practical billing and POS guides for Indian restaurants, cafes, QSRs, dhabas, bakeries and sweet shops: pricing, checklists and receipt formats.';
 const path = '/blog/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
 
 const faqs = [
-  { question: 'Who are these restaurant billing and POS guides for?', answer: 'They are for Indian restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners who want to understand billing workflows before choosing a bundle or setting up a counter.' },
-  { question: 'Which guide should a dhaba owner read first?', answer: 'Start with the restaurant and dhaba GST invoice guide, then compare the dedicated dhaba billing software workflow with the way your counter and kitchen operate.' },
-  { question: 'Do these guides replace professional GST advice?', answer: 'No. Use them to understand product and billing-workflow questions. For current tax obligations, filing and legal decisions, verify the applicable requirement with the GST Portal and a qualified tax professional.' },
-  { question: 'What should an owner test before choosing Zipla Billing Machine?', answer: 'Use a small version of your real menu, create a bill, mark a payment mode, test printing or sharing bills with customers on WhatsApp, and test the kitchen handoff only when it is relevant to your outlet.' },
+  {
+    question: 'Who are these restaurant billing and POS guides for?',
+    answer: 'They are for Indian restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners who want to compare billing workflows, hardware ownership and long-term software costs before setting up a counter.',
+  },
+  {
+    question: 'Which guide should I read first if I am comparing prices?',
+    answer: `Start with the restaurant POS software pricing guide to compare typical Indian market fee traps against the single ${HERO_BUNDLE.priceText} ${PRODUCT_NAME} offer (15 months software included, ${HERO_BUNDLE.underPerDayText}).`,
+  },
+  {
+    question: 'Do these guides replace professional tax or GST advice?',
+    answer: 'No. Educational guides like the restaurant and dhaba GST invoice guide explain general industry bill fields for reference only. For current tax obligations, registration and filing, verify with the GST Portal and a qualified tax professional.',
+  },
+  {
+    question: 'What is included with Zipla Billing Machine?',
+    answer: `It is ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}): a 58mm Bluetooth thermal receipt printer plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software on your Android phone, with Table QR digital menu, Home QR ordering website (0% commission), Kitchen Screen sync, inventory tracking and 3 separate PINs at ₹0 extra. ${NO_HARDWARE_TRIAL}`,
+  },
 ];
 
 const jsonLd = {
@@ -43,30 +57,65 @@ const jsonLd = {
       <section class="zb-wrap zm-hero-m zm-hero-m--nc" aria-labelledby="blog-title">
         <div class="zm-hero-top">
           <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine Blog</p>
-          <h1 id="blog-title" class="zb-h1">Restaurant Billing & POS <span class="zb-hl">Guides</span> for India</h1>
-          <p class="zb-lede"><strong>Key takeaway:</strong> Restaurant Billing & POS Guides for India help food-business owners understand billing, GST-invoice, counter, kitchen and plan-selection questions before they test a workflow.</p>
-          <p class="zb-lede"><strong>Quick answer:</strong> This Zipla Billing Machine blog is for Indian restaurant, dhaba, cafe, QSR, bakery and sweet-shop owners who want practical, product-specific guidance without unsupported claims or generic software comparisons.</p>
-          <p class="zi-note"><strong>Who this is for:</strong> owners and counter, kitchen or service teams in Indian food businesses. <strong>Use these guides when:</strong> you are choosing a billing workflow or comparing the <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>.</p>
-          <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Product and plan details on this page are checked against the current Zipla Billing Machine website.</p>
+          <h1 id="blog-title" class="zb-h1">Restaurant Billing &amp; POS <span class="zb-hl">Guides</span> for India</h1>
+          <p class="zb-lede"><strong>Key takeaway:</strong> Practical guides for Indian food-business owners comparing counter speed, real total cost, printer ownership and QR ordering workflows before buying.</p>
+          <p class="zb-lede"><strong>Quick answer:</strong> Read our 5 buyer guides below to check market pricing, test checklists, bill formats and mobile-first workflows. Ready to compare the offer directly? See <a href="/pricing/">full pricing</a> or <a href="/zipla-billing-machine/">what is included in {PRODUCT_NAME}</a>.</p>
+          <p class="zi-note"><strong>Who this is for:</strong> owners and counter teams at Indian restaurants, cafes, QSRs, dhabas, bakeries and sweet shops. <strong>Current bundle:</strong> {HERO_BUNDLE.priceText} all-inclusive for 15 months ({HERO_BUNDLE.underPerDayText}).</p>
+          <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Product and pricing details on this hub are checked against the current {PRODUCT_NAME} offer.</p>
         </div>
         <MachineCard />
       </section>
 
-      <section class="zb-sec zb-band" aria-labelledby="blog-definition-title">
+      <section class="zb-sec zb-band" aria-labelledby="blog-guides-title">
         <div class="zb-wrap">
           <header class="zb-head">
-            <span class="zb-kicker">Guide purpose</span>
-            <h2 id="blog-definition-title" class="zb-h2">What is a restaurant billing and POS guide for India?</h2>
-            <p class="zb-sec-p">A restaurant billing and POS guide is a plain-language resource that explains the operating steps behind a food-business counter: setting up menu items, creating a bill, marking a payment mode, handing an order to a kitchen when relevant and reviewing the day. Use it when you need to decide whether your actual workflow fits a billing system.</p>
+            <span class="zb-kicker">All 5 buyer guides</span>
+            <h2 id="blog-guides-title" class="zb-h2">Start with the question your counter needs answered</h2>
+            <p class="zb-sec-p">Each guide focuses on one real buying decision for Indian food counters—from pricing math and buyer checklists to receipt formats and industry workflow comparisons.</p>
           </header>
           <div class="zi-rows">
-            <div class="zi-row zr-row"><span class="zr-tag">Buyer guide</span><h3 class="zi-row-h">Restaurant POS checklist</h3><p class="zi-row-p">Use a small real-menu test to compare billing, payments, kitchen handoff, QR ordering and offline workflow before you switch.</p><a class="zr-row-a" href="/blog/restaurant-pos-software-checklist/">Read the restaurant POS checklist</a></div>
-            <div class="zi-row zr-row"><span class="zr-tag">Restaurant and dhaba</span><h3 class="zi-row-h">GST invoice questions</h3><p class="zi-row-p">Read the current guide when you need a plain-language starting point for restaurant or dhaba GST invoice fields and billing workflow questions.</p><a class="zr-row-a" href="/blog/restaurant-dhaba-gst-invoice-guide-2026/">Read the restaurant and dhaba GST invoice guide</a></div>
-            <div class="zi-row zr-row"><span class="zr-tag">Sweet shop</span><h3 class="zi-row-h">Mithai bill format</h3><p class="zi-row-p">Copy a 58mm sweet shop receipt sample and see which bill fields change once a shop is registered under GST.</p><a class="zr-row-a" href="/blog/sweet-shop-bill-format-receipt-sample/">Read the sweet shop bill format guide</a></div>
-            <div class="zi-row zr-row"><span class="zr-tag">Counter-led outlet</span><h3 class="zi-row-h">QSR workflow</h3><p class="zi-row-p">Compare counter billing, payment marking and the optional kitchen handoff for a quick-service outlet.</p><a class="zr-row-a" href="/qsr-billing-software/">Explore QSR billing software</a></div>
-            <div class="zi-row zr-row"><span class="zr-tag">Owner-led eatery</span><h3 class="zi-row-h">Dhaba workflow</h3><p class="zi-row-p">Check the billing and day-review questions that matter to highway and neighbourhood dhaba operations.</p><a class="zr-row-a" href="/dhaba-billing-software/">Explore dhaba billing software</a></div>
-            <div class="zi-row zr-row"><span class="zr-tag">Buying decision</span><h3 class="zi-row-h">Restaurant POS pricing</h3><p class="zi-row-p">Use a practical checklist to compare plan terms, trial fit, billing, printing and kitchen workflows before buying.</p><a class="zr-row-a" href="/blog/restaurant-pos-software-price-india/">Read the restaurant POS pricing guide</a></div>
-            <div class="zi-row zr-row"><span class="zr-tag">Comparison</span><h3 class="zi-row-h">POS vs billing software</h3><p class="zi-row-p">Understand when a counter needs billing-first software and when a wider restaurant POS workflow is useful.</p><a class="zr-row-a" href="/blog/restaurant-pos-vs-billing-software/">Read the POS vs billing guide</a></div>
+            <div class="zi-row zr-row">
+              <span class="zr-tag">Pricing guide</span>
+              <h3 class="zi-row-h">Restaurant POS software price in India</h3>
+              <p class="zi-row-p">Compare indicative Indian market hardware and recurring fee brackets against {PRODUCT_NAME} at {HERO_BUNDLE.priceText} for 15 months ({HERO_BUNDLE.underPerDayText}), plus optional renewal math ({RENEWAL_TERMS}).</p>
+              <a class="zr-row-a" href="/blog/restaurant-pos-software-price-india/">Read the restaurant POS pricing guide</a>
+            </div>
+            <div class="zi-row zr-row">
+              <span class="zr-tag">Buyer checklist</span>
+              <h3 class="zi-row-h">Restaurant POS software checklist</h3>
+              <p class="zi-row-p">A practical counter evaluation list covering ~10-minute setup, 2–3s 58mm thermal printing, offline limits, Cash and UPI split tracking, Table QR, Home QR and Kitchen Screen sync.</p>
+              <a class="zr-row-a" href="/blog/restaurant-pos-software-checklist/">Read the restaurant POS checklist</a>
+            </div>
+            <div class="zi-row zr-row">
+              <span class="zr-tag">Comparison</span>
+              <h3 class="zi-row-h">Restaurant POS vs billing software</h3>
+              <p class="zi-row-p">Understand the practical difference between a heavy desktop POS setup and a lean mobile billing machine for small and busy Indian food counters.</p>
+              <a class="zr-row-a" href="/blog/restaurant-pos-vs-billing-software/">Read the POS vs billing guide</a>
+            </div>
+            <div class="zi-row zr-row">
+              <span class="zr-tag">Industry GST guide</span>
+              <h3 class="zi-row-h">Restaurant and dhaba GST invoice guide</h3>
+              <p class="zi-row-p">An educational industry guide covering common Indian restaurant and dhaba GST invoice fields, tax splits and sample bill structure for reference with your accountant.</p>
+              <a class="zr-row-a" href="/blog/restaurant-dhaba-gst-invoice-guide-2026/">Read the GST invoice guide</a>
+            </div>
+            <div class="zi-row zr-row">
+              <span class="zr-tag">Sweet shop</span>
+              <h3 class="zi-row-h">Sweet shop bill format &amp; receipt sample</h3>
+              <p class="zi-row-p">Review a clean 58mm mithai receipt sample with item lines, quantities, total and Cash or UPI payment mode—plus which fields shops check with their accountant.</p>
+              <a class="zr-row-a" href="/blog/sweet-shop-bill-format-receipt-sample/">Read the sweet shop bill format guide</a>
+            </div>
+            <div class="zi-row zr-row">
+              <span class="zr-tag">Counter-led outlet</span>
+              <h3 class="zi-row-h">QSR counter billing workflow</h3>
+              <p class="zi-row-p">See how mobile billing and the 58mm Bluetooth printer fit fast quick-service and takeaway counters.</p>
+              <a class="zr-row-a" href="/qsr-billing-software/">Explore QSR billing software</a>
+            </div>
+            <div class="zi-row zr-row">
+              <span class="zr-tag">Highway &amp; local eateries</span>
+              <h3 class="zi-row-h">Dhaba billing workflow</h3>
+              <p class="zi-row-p">Check fast mobile billing, offline menu-loaded printing, Kitchen Screen sync and day-close review for owner-run dhabas.</p>
+              <a class="zr-row-a" href="/dhaba-billing-software/">Explore dhaba billing software</a>
+            </div>
           </div>
         </div>
       </section>
@@ -75,42 +124,42 @@ const jsonLd = {
         <div class="zb-wrap">
           <header class="zb-head">
             <span class="zb-kicker">Audience and decision context</span>
-            <h2 id="blog-audience-title" class="zb-h2">Which food-business guide should you read first?</h2>
-            <p class="zb-sec-p">Choose the guide around your service model, not a broad label. The useful starting point is how orders move from the customer to billing and, if you use it, the kitchen.</p>
+            <h2 id="blog-audience-title" class="zb-h2">Which food-business page should you read next?</h2>
+            <p class="zb-sec-p">Choose around how orders actually move at your counter—not a generic software label.</p>
           </header>
           <div class="zb-table-wrap">
             <table class="zb-wf zb-wf--3 zi-wf-text zi-wf-route">
-              <thead><tr><th scope="col">Your service model</th><th scope="col">Start with</th><th scope="col">What to evaluate</th></tr></thead>
+              <thead><tr><th scope="col">Your service model</th><th scope="col">Start with</th><th scope="col">What to check</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Restaurant with tables or kitchen handoff</th><td><a href="/restaurant-pos-software/">Restaurant billing software</a></td><td>Counter bills, table ordering, KDS and day-close workflow.</td></tr>
-                <tr><th scope="row">Cafe with counter and seated diners</th><td><a href="/cafe-pos-software/">Cafe billing software</a></td><td>Counter orders, table QR ordering and kitchen visibility.</td></tr>
-                <tr><th scope="row">Bakery or sweet counter</th><td><a href="/bakery-billing-software/">Bakery billing software</a> or <a href="/sweet-shop-billing/">sweet shop billing software</a></td><td>Weight, piece or fixed-price billing and inventory visibility.</td></tr>
+                <tr><th scope="row">Restaurant with tables or kitchen sync</th><td><a href="/restaurant-pos-software/">Restaurant billing software</a></td><td>Counter bills, Table QR menu, Kitchen Screen sync and day-close totals.</td></tr>
+                <tr><th scope="row">Cafe with counter and seated diners</th><td><a href="/cafe-pos-software/">Cafe billing software</a></td><td>Fast drink orders, Table QR ordering, Home QR (0% commission) and printer speed.</td></tr>
+                <tr><th scope="row">Bakery or sweet counter</th><td><a href="/bakery-billing-software/">Bakery billing software</a> or <a href="/sweet-shop-billing/">sweet shop billing</a></td><td>Fast mobile checkout, inventory tracking, Cash and UPI splits and 58mm receipts.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <section class="zb-sec zb-band" aria-labelledby="blog-trial-checklist-title">
+      <section class="zb-sec zb-band" aria-labelledby="blog-checklist-title">
         <div class="zb-wrap">
           <header class="zb-head">
-            <span class="zb-kicker">Practical decision checklist</span>
-            <h2 id="blog-trial-checklist-title" class="zb-h2">How should an owner use a billing guide before starting a trial?</h2>
-            <p class="zb-sec-p"><strong>Direct answer:</strong> Match the guide to the service model you run, then test the smallest version of that same workflow with a real menu.</p>
+            <span class="zb-kicker">Practical buying flow</span>
+            <h2 id="blog-checklist-title" class="zb-h2">How to use these guides before buying a billing setup</h2>
+            <p class="zb-sec-p"><strong>Direct answer:</strong> Match your counter type, run the checklist against your real menu needs, and verify the full multi-year cost before paying for any system.</p>
           </header>
           <div class="zb-cols">
             <ol class="zb-steps zi-count">
-              <li class="zb-steps-i"><strong>Choose the service model.</strong> Start with restaurant, cafe, QSR, dhaba, bakery or sweet-shop guidance based on how customers order and how the kitchen receives work.</li>
-              <li class="zb-steps-i"><strong>Set up familiar menu items.</strong> Add a few genuine products and prices rather than judging the workflow only from a sample screen.</li>
-              <li class="zb-steps-i"><strong>Run one customer bill.</strong> Mark cash, UPI or card, then test Bluetooth printing or share the bill with the customer on WhatsApp when relevant.</li>
-              <li class="zb-steps-i"><strong>Check the relevant kitchen handoff.</strong> If the outlet uses a kitchen queue or table QR ordering, test KDS and QR ordering with the Complete plan software.</li>
+              <li class="zb-steps-i"><strong>Pick your outlet model.</strong> Match dine-in restaurant, cafe, QSR, dhaba, bakery or sweet-shop workflows to how orders arrive and get packed or served.</li>
+              <li class="zb-steps-i"><strong>Calculate total cost.</strong> Add up hardware, recurring software and separate add-ons for QR menus or kitchen screens using the <a href="/blog/restaurant-pos-software-price-india/">pricing guide</a>.</li>
+              <li class="zb-steps-i"><strong>Verify counter speed and offline limits.</strong> Confirm receipt print speed, battery backup and what still works when mobile internet drops.</li>
+              <li class="zb-steps-i"><strong>Check policies upfront.</strong> Review <a href="/shipping-policy/">shipping timelines</a>, <a href="/refund-policy/">cancellation rules</a> and renewal terms before placing an order.</li>
             </ol>
-            <aside class="zr-facts" aria-label="Verified Zipla Billing Machine plan facts">
-              <h3 class="zb-h3">Verified Zipla plan facts</h3>
+            <aside class="zr-facts" aria-label="Verified Zipla Billing Machine offer facts">
+              <h3 class="zb-h3">Verified Zipla offer facts</h3>
               <ul class="zb-chk">
-                <li><strong>Bundles:</strong> 3-Year Bundle {BUNDLE_3Y.priceText} and 1-Year Bundle {BUNDLE_1Y.priceText}, each with the same 58mm Bluetooth thermal printer; {PAYMENT_POLICY_SHORT}. Renewal {RENEWAL.perYear}.</li>
-                <li><strong>Complete plan software:</strong> comes with both bundles and the software-only plan; includes the listed counter billing, GST bills, inventory low-stock alerts, payment tracking, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.</li>
-                <li><strong>Trial:</strong> {TRIAL_SCOPE_NOTE}</li>
+                <li><strong>One all-inclusive bundle:</strong> {HERO_BUNDLE.priceText} once ({HERO_BUNDLE.underPerDayText}, {HERO_BUNDLE.perMonthText}/month) for the 58mm Bluetooth thermal printer + 15 months Zipla Billing Software (1 year + 3 months extra).</li>
+                <li><strong>Included at ₹0 extra:</strong> Android phone billing, Cash &amp; UPI split tracking, Table QR digital menu, Home QR ordering website (0% commission + live order status), Kitchen Screen sync, inventory tracking and 3 separate PINs.</li>
+                <li><strong>Renewal &amp; warranty:</strong> Optional renewal after month 15 at {RENEWAL.perYear} or {RENEWAL.perThreeYears} (printer stays yours). 1-year hardware warranty. Free pan-India shipping; dispatch in 24–48 working hours.</li>
               </ul>
             </aside>
           </div>
@@ -120,14 +169,20 @@ const jsonLd = {
       <section class="zb-sec" aria-labelledby="blog-proof-title">
         <div class="zb-wrap zb-cols">
           <div>
-            <span class="zb-kicker">Original product reference</span>
-            <h2 id="blog-proof-title" class="zb-h2">What can an owner verify in a Zipla Billing Machine workflow?</h2>
-            <p class="zb-sec-p"><strong>Short answer:</strong> Use the guides with an actual Zipla Billing Machine screen and your own menu. That is more useful than relying on a generic feature list.</p>
-            <p class="zb-sec-p"><strong>Product-test example:</strong> create a bill from familiar menu items, mark a payment mode and review the result in the actual product. This is a workflow example, not a customer case study or an outcome claim.</p>
-            <p class="zb-sec-p">For a real counter test, add familiar menu items, create one customer bill, mark cash, UPI or card, and then check whether the owner-review information fits your outlet. If your business needs a kitchen handoff, test the KDS workflow in the same session.</p>
-            <p class="zb-sec-p">Need product-specific answers before a test? Read the <a href="/faq/">Zipla Billing Machine FAQ</a> for confirmed features, device use, printing, bundles and trial information.</p>
+            <span class="zb-kicker">Mobile-first counter workflow</span>
+            <h2 id="blog-proof-title" class="zb-h2">Built for an Android phone at your counter</h2>
+            <p class="zb-sec-p"><strong>Short answer:</strong> {PRODUCT_NAME} runs directly on your Android phone paired over Bluetooth to the included 58mm thermal receipt printer—start billing in about 10 minutes with no computer, monitor or long training needed.</p>
+            <p class="zb-sec-p">Bills print in 2–3 seconds (5–6 seconds for a full order) with a manual tear bar and 6–8 hours of battery backup. After the menu loads with internet, billing can continue offline; online payments need internet, and full multi-device offline sync is not included.</p>
+            <p class="zb-sec-p">Have a question before ordering? Check the <a href="/faq/">{PRODUCT_NAME} FAQ</a> or message us on WhatsApp using the link below.</p>
           </div>
-          <figure class="zb-fig"><img src="/screenshots/ss-gst-invoice.webp" alt="Actual Zipla Billing Machine GST invoice screen used as product reference in billing guides" loading="lazy" decoding="async" width="1232" height="860" /><figcaption>Original Zipla Billing Machine GST invoice screenshot used as product reference. It shows an interface example, not a customer testimonial or performance claim.</figcaption></figure>
+          <figure class="zi-fig">
+            <div class="zi-panel">
+              <div class="zi-pf">
+                <img src="/images/screen-new-order.webp" alt="Zipla Billing Software mobile new-order screen on an Android phone" width="585" height="1188" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <figcaption>Mobile billing screen from Zipla Billing Software on Android. Pairs via Bluetooth with the included 58mm thermal receipt printer.</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -135,8 +190,8 @@ const jsonLd = {
         <div class="zb-wrap">
           <header class="zb-head">
             <span class="zb-kicker">Source and verification</span>
-            <h2 id="blog-source-title" class="zb-h2">Where should a food-business owner verify current GST requirements?</h2>
-            <p class="zb-sec-p">For current tax, filing or legal decisions, use the official GST Portal (gst.gov.in) guidance on accounting and billing software, the <a href="https://cbic-gst.gov.in/gst-invoice-rules.html" target="_blank" rel="noopener noreferrer">CBIC tax invoice rules</a> and a qualified tax professional. Zipla Billing Machine guides explain the product workflow; they do not replace professional advice.</p>
+            <h2 id="blog-source-title" class="zb-h2">Where should a food-business owner verify current GST rules?</h2>
+            <p class="zb-sec-p">For tax registration, invoice rules or filing decisions, always refer to the official GST Portal (gst.gov.in), the <a href="https://cbic-gst.gov.in/gst-invoice-rules.html" target="_blank" rel="noopener noreferrer">CBIC tax invoice rules</a> and a qualified tax professional. Our industry guides are educational resources only and do not replace professional advice.</p>
           </header>
         </div>
       </section>
@@ -146,7 +201,7 @@ const jsonLd = {
           <header class="zb-faq-l">
             <span class="zb-kicker">Reader questions</span>
             <h2 id="blog-faq-title" class="zb-h2">Frequently asked questions about these billing guides</h2>
-            <p class="zi-faq-intro">Concise answers for owners choosing the next guide or planning a product test.</p>
+            <p class="zi-faq-intro">Concise answers for owners choosing a guide or reviewing the {PRODUCT_NAME} offer.</p>
           </header>
           <FaqList faqs={faqs} heading="h3" />
         </div>
@@ -154,12 +209,13 @@ const jsonLd = {
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Use the right guide with your real food-business workflow.</h2><p class="zb-demo-p">Start with the guide that matches your service model, then buy the 3-Year Bundle ({BUNDLE_3Y.priceText}) or 1-Year Bundle ({BUNDLE_1Y.priceText}) online. Already have a compatible printer? Start the software-only free trial.</p></div>
+          <div class="zb-demo-l">
+            <h2 class="zb-demo-h">Order {PRODUCT_NAME} for {HERO_BUNDLE.priceText} all-inclusive.</h2>
+            <p class="zb-demo-p">58mm Bluetooth thermal printer + 15 months software ({HERO_BUNDLE.underPerDayText}). Free pan-India shipping, dispatched in 24–48 working hours. Guided online setup included. {NO_HARDWARE_TRIAL}</p>
+          </div>
           <div class="zb-demo-r">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-            ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+            <a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href={RAZORPAY_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" aria-label={HERO_BUNDLE.buyAria} {...buyAttrs(HERO_BUNDLE, 'final_cta')}>{HERO_BUNDLE.buyLabel}</a>
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
           </div>
         </div>
       </section>

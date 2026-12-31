@@ -5,9 +5,17 @@ import Footer from '../components/Footer.jsx';
 import OfferCard from '../components/OfferCard.jsx';
 import FaqList from '../components/FaqList.jsx';
 import PriceBadge from '../components/PriceBadge.jsx';
-import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL_TERMS, CANCEL_POLICY, DELIVERY_POLICY, WARRANTY_POLICY,
-  IPHONE_NOTE, ASK_WHATSAPP_URL,
+import {
+  buyAttrs,
+  PRODUCT_NAME,
+  HERO_BUNDLE,
+  RAZORPAY_CHECKOUT_URL,
+  RENEWAL_TERMS,
+  RENEWAL_POLICY,
+  DELIVERY_POLICY,
+  IPHONE_NOTE,
+  NO_HARDWARE_TRIAL,
+  ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatMonth, PRODUCT_ID } from '../lib/seo.js';
 import '../index.css';
@@ -20,31 +28,35 @@ const path = '/bakery-billing-machine/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
 
-const title = `Bakery Billing Machine for Cake Shops & Counters | ${BUNDLE_1Y.priceText}`;
-const description = `${PRODUCT_NAME} for bakeries: bill puffs, pastries, bread and cakes from an Android phone, 58mm receipt in 2–3 seconds. ${BUNDLE_1Y.priceText}, ${BUNDLE_1Y.underPerDayText}.`;
+const title = `Bakery Billing Machine — 58mm Bluetooth Printer ${HERO_BUNDLE.priceText}`;
+const description = `Compact 58mm Bluetooth bakery billing machine for tight glass counters: print in 2–3s from an Android phone, works offline. ${HERO_BUNDLE.priceText} for 15 months.`;
 
-const summary = `${PRODUCT_NAME} turns an Android phone and a 58mm Bluetooth thermal receipt printer into a bakery counter. Tap the veg puff and the pastry slice, mark Cash or UPI, tap Print: the receipt is out in 2–3 seconds and the whole order takes 5–6 seconds, with no computer on the counter.`;
+const summary = `${PRODUCT_NAME} keeps your glass cake display counter clear — no desktop, monitor, or tangle of cables. Pair the compact 58mm Bluetooth thermal receipt printer with your Android phone, tap pastry or box buttons, mark Cash or UPI, and print in 2–3 seconds.`;
+
+const SETUP_LOCAL = 'Guided online setup included';
+const CANCEL_HARDWARE_NOTE = `Cancel before dispatch for a full refund. Once the ${PRODUCT_NAME} has been dispatched or delivered, or its licence has been activated, there is no return and no refund, apart from the 48-hour transit-damage cover and the 1-year hardware warranty.`;
+const WARRANTY_HARDWARE_NOTE = '1-year hardware warranty covering manufacturing defects, with repair support. Physical, water, and burn damage are not covered.';
 
 const faqs = [
   {
-    question: 'Can one bakery bill mix a weighed cake with puffs and a packaged item?',
-    answer: 'Yes. Give the plum cake a per-kg rate, the puffs a per-piece price and the rusk packet a fixed price in your menu. At the counter all three go on the same bill: enter the cake weight, tap the puff quantity, add the packet, and the total is worked out for you.',
+    question: 'Does this 58mm printer fit on a small glass cake display counter?',
+    answer: 'Yes. The compact 58mm Bluetooth thermal receipt printer takes up less space than a small pastry box and sits wirelessly beside your display case. Your Android smartphone works as the billing screen, so no computer, monitor, or keyboard occupies counter space.',
   },
   {
-    question: 'How long does a bakery customer wait for the printed bill?',
-    answer: 'The 58mm Bluetooth thermal receipt printer pushes the receipt out 2–3 seconds after Print is tapped. Counting the item taps and the Cash or UPI choice, one evening bread-and-puff order is done in 5–6 seconds.',
+    question: 'How fast does a printed receipt come out at a busy bakery counter?',
+    answer: 'Tap Print on your phone and the 58mm thermal receipt prints in 2–3 seconds. Counting item selection and Cash or UPI marking, a morning bread or evening puff order finishes in 5–6 seconds.',
   },
   {
-    question: 'Can a cake shop take a custom cake order on the Zipla Billing Machine?',
-    answer: 'You can bill it. Add each cake flavour as its own menu item with a per-kg rate, pick the flavour, enter the weight the customer wants and type a token number in the optional table or token field. Mark Cash or UPI and print the receipt for the customer to bring back at pickup. A separate free-text field for cake writing or design instructions is not among the features listed on this website, so if your cake orders depend on one, ask on WhatsApp before you buy.',
+    question: 'How do bakeries pair and start using the printer?',
+    answer: 'Charge and power on the printer, pair once in Android Bluetooth settings, and select it inside the billing screen. Guided online setup helps you load your menu and start mobile se billing in about 10 minutes with no technical background needed.',
   },
   {
-    question: 'Will the bakery counter keep billing in a power cut or with weak mobile data?',
-    answer: 'The printer runs on its own battery for 6 to 8 hours, and once your bakery menu has loaded the phone keeps creating bills without internet. UPI and Razorpay online payments still need a connection, and full multi-device offline sync is not part of the software.',
+    question: 'Does the printer run during power cuts or weak mobile signal?',
+    answer: 'Yes. The printer has a built-in 6 to 8 hour battery backup and uses zero ink or cartridges. After your bakery menu loads once with internet, you can create and print receipts offline. UPI and Razorpay online payments still need internet, and full multi-device offline sync is not included.',
   },
   {
-    question: 'Which bundle suits a new bakery, and what does it cost per day?',
-    answer: `The 3-Year Bundle at ${BUNDLE_3Y.priceText} works out to ${BUNDLE_3Y.perDayText} a day across its three years of software. The 1-Year Bundle at ${BUNDLE_1Y.priceText} is ${BUNDLE_1Y.perDayText} a day, ${BUNDLE_1Y.underPerDayText}, and suits a bakery that wants the lowest entry price. Both carry the same printer. After the included term the software renews at ${RENEWAL_TERMS}.`,
+    question: 'What is included in the ₹4,999 bakery billing machine bundle?',
+    answer: `For ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}), you receive the 58mm Bluetooth thermal receipt printer, charging cable, 2 sample 58mm thermal paper rolls, and ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software — plus Table QR, Home QR (0% commission + live order status), Kitchen Screen sync, inventory tracking, and 3 separate PINs at ₹0 extra. ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL}`,
   },
 ];
 
@@ -68,159 +80,156 @@ const jsonLd = {
 
     <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="bkm-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Billing machine for bakeries and cake shops</span>
-        <h1 id="bkm-title" class="zb-h1">Bakery Billing Machine for Pastry, Puff and Cake Counters</h1>
-        <PriceBadge alt="Zipla Billing Machine 58mm Bluetooth thermal receipt printer that prints bakery and cake shop bills from an Android phone" />
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Compact 58mm hardware for cake counters</span>
+        <h1 id="bkm-title" class="zb-h1">Bakery Billing Machine — <span class="zb-hl">58mm Bluetooth</span> Counter Printer</h1>
+        <PriceBadge alt="Compact Zipla Billing Machine 58mm Bluetooth thermal receipt printer sitting beside a bakery display counter" />
         <div class="zb-btnrow">
-          {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
-          ))}
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'hero')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
         </div>
-        <p class="zi-ask">Want to check your bakery menu first? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
+        <p class="zi-ask">Need the daily workflow guide instead? Read <a href="/bakery-billing-software/">bakery billing software</a> →</p>
         <p id="bkm-summary" class="zb-lede">{summary}</p>
-        <ul class="zb-ticks" aria-label="How a bakery prices its items">
-          <li>Cakes by weight</li>
-          <li>Puffs by piece</li>
-          <li>Packets at a fixed price</li>
+        <ul class="zb-ticks" aria-label="Compact bakery printer highlights">
+          <li>Fits tight glass counters</li>
+          <li>Wireless Android pairing</li>
+          <li>6–8h battery · no ink</li>
         </ul>
       </div>
       <figure class="zl-vis">
         <div class="zb-proof-frame zb-proof-frame--phone">
-          <div class="zb-pf"><img src="/images/screen-order-created.webp" alt="Zipla Billing Software Order Created screen on an Android phone with 58mm paper selected, a Print Receipt button and Bluetooth printer connected" width="720" height="1464" loading="eager" decoding="async" /></div>
-          <figcaption class="zb-proof-cap"><strong>Zipla Billing Software</strong><span>Actual print screen after a counter order</span></figcaption>
+          <div class="zb-pf"><img src="/images/screen-order-created.webp" alt="Zipla Billing Software Order Created screen on an Android phone with 58mm thermal paper selected and Bluetooth printer connected" width="720" height="1464" loading="eager" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Wireless 58mm printing</strong><span>Connected to your Android phone over Bluetooth</span></figcaption>
         </div>
       </figure>
     </section>
 
-    <section class="zb-facts" aria-label="Bakery billing machine at a glance">
+    <section class="zb-facts" aria-label="Bakery printer hardware highlights">
       <div class="zb-wrap zb-chips">
-        <div class="zb-chip"><strong>Receipt in 2–3 seconds</strong><span>From the moment the counter taps Print.</span></div>
-        <div class="zb-chip"><strong>Whole order in 5–6 seconds</strong><span>Pick items, mark Cash or UPI, print.</span></div>
-        <div class="zb-chip"><strong>Phone as the till</strong><span>No desktop or monitor beside the display case.</span></div>
-        <div class="zb-chip"><strong>Bills without internet</strong><span>Once the menu has loaded on the phone.</span></div>
+        <div class="zb-chip"><strong>Small counter footprint</strong><span>No bulky desktop or monitor blocking cakes.</span></div>
+        <div class="zb-chip"><strong>2–3s receipt print</strong><span>5–6 seconds for a full counter order.</span></div>
+        <div class="zb-chip"><strong>6–8 hours battery</strong><span>Keeps printing through evening power cuts.</span></div>
+        <div class="zb-chip"><strong>Standard 58mm rolls</strong><span>No ink or cartridge; buy rolls anywhere.</span></div>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="bkm-speed-title">
+    <section class="zb-sec zb-band" aria-labelledby="bkm-fit-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Morning bread, evening puffs</span>
-          <h2 id="bkm-speed-title" class="zb-h2">High-Speed Counter Billing for Pastries, Puffs, Breads and Packaged Items</h2>
-          <p class="zb-sec-p">A bakery queue peaks twice: bread and buns before office hours, then patties, puffs and pastries after school. The counter assistant bills from the phone in three moves, so nobody writes a slip and adds it up by hand.</p>
+          <span class="zb-kicker">Save display counter space</span>
+          <h2 id="bkm-fit-title" class="zb-h2">Why tight bakery counters skip desktop computers</h2>
+          <p class="zb-sec-p">Glass cake displays leave only a narrow strip for billing. A cordless 58mm Bluetooth thermal printer paired with your Android phone clears away wires, screens, and UPS boxes so staff serve customers face-to-face.</p>
         </header>
-        <ol class="zb-steps zl-steps3" aria-label="Three moves from item to printed bakery bill">
-          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Tap what the customer points at</h3><p class="zb-steps-p">Two veg puffs, a black forest pastry and a brown bread loaf go on the bill from your popular items list.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Mark Cash or UPI</h3><p class="zb-steps-p">One tap records how the customer paid, which later feeds the owner's daily split.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Print and hand over</h3><p class="zb-steps-p">The 58mm receipt comes out 2–3 seconds after Print, ready to tuck into the paper bag.</p></li>
-        </ol>
         <div class="zl-vs">
           <div class="zl-vs-col">
-            <h3 class="zb-h3">Sold by the piece</h3>
+            <h3 class="zb-h3">Bulky desktop counter</h3>
             <ul class="zb-chk">
-              <li>Veg puffs, paneer patties and cream rolls</li>
-              <li>Pastry slices and cupcakes from the display case</li>
-              <li>Bread loaves, pav packs and buns</li>
+              <li>Desktop tower, monitor, and keyboard crowding pastry trays</li>
+              <li>Power cables and printer cords across the glass top</li>
+              <li>Needs mains power or a heavy UPS backup</li>
+              <li>Longer setup and staff training time</li>
             </ul>
           </div>
-          <div class="zl-vs-col">
-            <h3 class="zb-h3">Sold by weight or fixed price</h3>
+          <div class="zl-vs-col zl-vs-col--us">
+            <h3 class="zb-h3">Compact 58mm mobile setup</h3>
             <ul class="zb-chk">
-              <li>Plum cake and dry cake by the kg rate you set</li>
-              <li>Loose cookies and nankhatai weighed on your scale</li>
-              <li>Rusk, khari and biscuit packets at their printed price</li>
+              <li>Palm-sized wireless printer tucked right beside the jar rack</li>
+              <li>Your Android phone works as the screen (phone se billing)</li>
+              <li>6 to 8 hour built-in battery backup for power cuts</li>
+              <li>Ready to bill in about 10 minutes after pairing</li>
             </ul>
           </div>
         </div>
+        <p class="zb-sec-p">Device note: {IPHONE_NOTE}</p>
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="bkm-cake-title">
+    <section class="zb-sec" aria-labelledby="bkm-speed-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Birthday and party orders</span>
-          <h2 id="bkm-cake-title" class="zb-h2">Cake Shop Billing Machine — Custom Cake Orders by Flavour and Weight</h2>
-          <p class="zb-sec-p">A cake shop sells by flavour and by weight. Set each flavour up once in your menu with a per-kg rate, and a half-kg pineapple or a 2 kg chocolate truffle is priced the moment the weight is entered.</p>
+          <span class="zb-kicker">Built for quick counter handoff</span>
+          <h2 id="bkm-speed-title" class="zb-h2">Three taps from cake box to printed 58mm slip</h2>
+          <p class="zb-sec-p">Keep morning bread queues and after-school puff rushes moving smoothly with pre-set menu buttons and instant wireless thermal printing.</p>
         </header>
-        <div class="zb-tiles">
-          <div class="zb-tile"><span class="zb-tile-k">Flavour</span><h3 class="zb-h3">One menu item per flavour</h3><p>Black forest, butterscotch, pineapple and chocolate truffle each carry their own rate. An eggless version is simply another item.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Weight</span><h3 class="zb-h3">Price from the per-kg rate</h3><p>Type 0.5, 1 or 2 kg and the bill shows the price for that weight, so the counter never multiplies on a calculator.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Pickup</span><h3 class="zb-h3">Token on the receipt</h3><p>Type a token number in the optional table or token field, mark Cash or UPI and hand over the printed receipt for the pickup.</p></div>
+        <ol class="zb-steps zl-steps3" aria-label="Three steps to print a bakery bill wirelessly">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Tap pack or piece buttons</h3><p class="zb-steps-p">Select a 500g truffle cake box, two veg puffs, a chocolate pastry, or a rusk pack from pre-set buttons.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Mark Cash or UPI</h3><p class="zb-steps-p">One tap tracks payment mode so the Owner Dashboard splits Cash and UPI totals cleanly at closing.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Print in 2–3 seconds</h3><p class="zb-steps-p">The wireless 58mm printer prints a neat receipt for your paper bag without ink, toner, or waiting.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="specifications" class="zb-sec zb-band" aria-labelledby="bkm-spec-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Hardware specifications</span>
+          <h2 id="bkm-spec-title" class="zb-h2">58mm Bluetooth bakery printer specifications</h2>
+          <p class="zb-sec-p">Same verified hardware as the flagship <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a>, with 15 months of software included.</p>
+        </header>
+        <p class="zi-caption zl-cap" id="zl-cap-bkm-1">Compact 58mm Bluetooth bakery billing machine specifications</p>
+        <div class="zl-scroll" role="region" aria-label="Specifications table, scrolls sideways on small screens" tabindex="0">
+          <table class="zb-wf zb-wf--2" aria-labelledby="zl-cap-bkm-1">
+            <thead>
+              <tr><th scope="col">Specification</th><th scope="col">Detail</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Printer width</th><td>58mm Bluetooth thermal receipt printer (no ink or cartridge)</td></tr>
+              <tr><th scope="row">Pairing &amp; device</th><td>Wireless Bluetooth to Android smartphone or tablet. {IPHONE_NOTE}</td></tr>
+              <tr><th scope="row">Print speed</th><td>2–3 seconds per receipt · 5–6 seconds complete order</td></tr>
+              <tr><th scope="row">Battery backup</th><td>6 to 8 hours on a full charge</td></tr>
+              <tr><th scope="row">Paper rolls</th><td>Standard 58mm thermal paper rolls (2 sample rolls in the box)</td></tr>
+              <tr><th scope="row">In the box</th><td>58mm Bluetooth thermal printer, charging cable/charger, 2 sample rolls</td></tr>
+              <tr><th scope="row">Offline capability</th><td>Prints bills offline after menu load. Full multi-device offline sync is not included.</td></tr>
+              <tr><th scope="row">Warranty</th><td>{WARRANTY_HARDWARE_NOTE}</td></tr>
+            </tbody>
+          </table>
         </div>
-        <p class="zb-sec-p">Need to record the message for the cake top or a design request? A separate free-text field for that is not among the features listed on this website. <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a> before you buy if your cake orders depend on one.</p>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="bkm-owner-title">
+    <section class="zb-sec" aria-labelledby="bkm-bundle-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Owner controls</span>
-          <h2 id="bkm-owner-title" class="zb-h2">Who in the bakery sees what?</h2>
-          <p class="zb-sec-p">Three separate PINs split the work. The counter assistant cannot open the owner's figures, and the back room never touches billing.</p>
-        </header>
-        <div class="zb-tiles">
-          <div class="zb-tile"><span class="zb-tile-k">PIN 1</span><h3 class="zb-h3">Billing Counter</h3><p>For the person behind the display case: bill, mark Cash or UPI, print. That is all this PIN opens.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">PIN 2</span><h3 class="zb-h3">Kitchen Screen</h3><p>For the baking room, if you use it: orders arrive under Confirmed and move to Preparing and Ready.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">PIN 3</span><h3 class="zb-h3">Owner Dashboard</h3><p>For you alone: the day's Cash and UPI split, so the drawer count at closing can be checked against it.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="zb-sec" aria-labelledby="bkm-spec-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">What you set up</span>
-          <h2 id="bkm-spec-title" class="zb-h2">Bakery counter setup: the verified 58mm specifications</h2>
-        </header>
-        <table class="zb-wf zb-wf--2 zi-wf-text" aria-label="Zipla Billing Machine specifications for a bakery counter">
-          <tbody>
-            <tr><th scope="row">Printer</th><td>58mm Bluetooth thermal receipt printer; thermal paper only, no ink or cartridge</td></tr>
-            <tr><th scope="row">Billing screen</th><td>Your own Android phone or tablet, paired over Bluetooth. {IPHONE_NOTE}</td></tr>
-            <tr><th scope="row">Battery backup</th><td>6 to 8 hours on the printer</td></tr>
-            <tr><th scope="row">In the box</th><td>Printer, charging cable or charger, 2 sample thermal paper rolls</td></tr>
-            <tr><th scope="row">Software included</th><td>3 years with the 3-Year Bundle, 12 months with the 1-Year Bundle; then {RENEWAL_TERMS}</td></tr>
-            <tr><th scope="row">Warranty</th><td>{WARRANTY_POLICY}</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="zb-sec zb-band" aria-labelledby="bkm-bundle-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">Bundle pricing</span>
-          <h2 id="bkm-bundle-title" class="zb-h2">Choose a bundle for your bakery counter</h2>
-          <p class="zb-sec-p">The printer, the box and the bakery features are identical in both. You are choosing how many years of software come prepaid.</p>
+          <span class="zb-kicker">All-inclusive bundle</span>
+          <h2 id="bkm-bundle-title" class="zb-h2">One price: {HERO_BUNDLE.priceText} ({HERO_BUNDLE.underPerDayText})</h2>
+          <p class="zb-sec-p">Printer hardware plus {HERO_BUNDLE.softwareTerm} of Zipla Billing Software, Table QR, Home QR, Kitchen Screen sync, inventory, and 3 separate PINs at ₹0 extra. {SETUP_LOCAL}.</p>
         </header>
       </div>
       <div class="zl-bundles" data-shared-offer>
         <OfferCard />
-        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_POLICY} {DELIVERY_POLICY}</p></div>
+        <div class="zm-wrap zl-fine-wrap"><p class="zl-fine">{CANCEL_HARDWARE_NOTE} {DELIVERY_POLICY}</p></div>
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="bkm-faq-title">
+    <section class="zb-sec zb-band" aria-labelledby="bkm-faq-title">
       <div class="zb-wrap zb-faq-wrap">
         <header class="zb-faq-l">
-          <span class="zb-kicker">Bakery and cake shop questions</span>
+          <span class="zb-kicker">Hardware questions</span>
           <h2 id="bkm-faq-title" class="zb-h2">Bakery billing machine FAQs</h2>
-          <p class="zi-faq-intro">These five answers are the same ones in this page's FAQPage markup. The <a href="/faq/">Zipla Billing Machine FAQ</a> covers delivery, warranty and setup.</p>
+          <p class="zi-faq-intro">These five answers match the FAQPage markup on this page. See more details in the <a href="/faq/">{PRODUCT_NAME} FAQ</a>.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="bkm-next-title">
+    <section class="zb-sec" aria-labelledby="bkm-next-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Before you buy</span>
-          <h2 id="bkm-next-title" class="zb-h2">Compare the machine, the price and the software side</h2>
-          <p class="zb-sec-p">Full specifications sit on the <a href="/zipla-billing-machine/">Zipla Billing Machine page</a>, every plan is on the <a href="/pricing/">pricing page</a>, and the menu, inventory and day-close features are explained on the <a href="/bakery-billing-software/">bakery billing software</a> page. Running a mithai counter as well? See <a href="/sweet-shop-billing/">sweet shop billing</a>.</p>
+          <span class="zb-kicker">Compare options</span>
+          <h2 id="bkm-next-title" class="zb-h2">Explore the software side or other counter machines</h2>
+          <p class="zb-sec-p">See the full <a href="/zipla-billing-machine/">{PRODUCT_NAME} specifications</a>, the <a href="/pricing/">pricing breakdown</a> (optional renewal {RENEWAL_TERMS}), and the workflow guide on <a href="/bakery-billing-software/">bakery billing software</a>. Selling sweets too? Visit <a href="/sweet-shop-billing/">mithai &amp; sweet shop billing</a>.</p>
         </header>
         <div class="zi-rows">
-          <a class="zi-row" href="/coffee-shop-billing-machine/"><strong class="zi-row-h">Coffee and shakes too?</strong><span class="zi-row-p">The coffee shop billing machine →</span></a>
-          <a class="zi-row" href="/bluetooth-mini-billing-machine/"><strong class="zi-row-h">Only need the portable printer?</strong><span class="zi-row-p">How the Bluetooth mini set-up works →</span></a>
-          <a class="zi-row" href="/small-shop-billing-machine/"><strong class="zi-row-h">A tiny stall instead?</strong><span class="zi-row-p">The small shop billing machine →</span></a>
-          <a class="zi-row" href="/restaurant-billing-machine/"><strong class="zi-row-h">Dine-in tables as well?</strong><span class="zi-row-p">The restaurant billing machine →</span></a>
+          <a class="zi-row" href="/bluetooth-mini-billing-machine/"><strong class="zi-row-h">Portable mini printer guide</strong><span class="zi-row-p">Pair any Android phone wirelessly →</span></a>
+          <a class="zi-row" href="/coffee-shop-billing-machine/"><strong class="zi-row-h">Espresso &amp; coffee bar?</strong><span class="zi-row-p">Keep the brew bar clutter-free →</span></a>
+          <a class="zi-row" href="/small-shop-billing-machine/"><strong class="zi-row-h">Small stall or kiosk?</strong><span class="zi-row-p">Replace handwritten slips fast →</span></a>
+          <a class="zi-row" href="/restaurant-billing-machine/"><strong class="zi-row-h">Dine-in tables too?</strong><span class="zi-row-p">Table QR &amp; Kitchen Screen included →</span></a>
         </div>
         <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatMonth(updated)}</time>.</p>
       </div>

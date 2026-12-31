@@ -4,29 +4,67 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, OFFLINE_ANSWER, DEVICE_ANSWER, TRIAL_ANSWER,
-  PAYMENT_POLICY, TRIAL_SCOPE_NOTE, RENEWAL,
+import {
+  buyAttrs,
+  PRODUCT_NAME,
+  HERO_BUNDLE,
+  RAZORPAY_CHECKOUT_URL,
+  RENEWAL_TERMS,
+  RENEWAL_POLICY,
+  DELIVERY_POLICY,
+  IPHONE_NOTE,
+  NO_HARDWARE_TRIAL,
+  PAYMENT_POLICY,
+  OFFLINE_ANSWER,
+  ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/business.css';
 
-const title = 'QSR Billing Software India: Counter and Kitchen Flow | Zipla';
-const description = `QSR billing software for Indian counters: GST bills, cash/UPI/card marking and a kitchen queue, run from an Android phone and a 58mm printer from ${BUNDLE_1Y.priceText}.`;
 const path = '/qsr-billing-software/';
 const canonical = `https://zipla.in${path}`;
+const title = 'QSR & Fast-Food Billing Software — ₹4,999 (15 Months)';
+const description = `High-speed QSR billing software for mobile counters: 2–3s receipts, token queue, Kitchen Screen & Home QR. ${HERO_BUNDLE.priceText} for 15 months (${HERO_BUNDLE.underPerDayText}).`;
+
+const SETUP_LOCAL = 'Guided online setup included';
+const WARRANTY_LOCAL = '1-year hardware warranty covering manufacturing defects, with repair support. Physical, water, and burn damage are not covered.';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.zipla.pos';
 
 const faqs = [
-  { question: 'What is QSR billing software?', answer: 'QSR billing software is a billing workflow for quick-service counters that need to create customer bills, mark payment modes, hand active orders to the kitchen and review the operating day. Zipla Billing Machine brings these steps into one system.' },
-  { question: 'Who should use Zipla Billing Machine for a QSR?', answer: 'Zipla Billing Machine is suitable for Indian counter-led QSRs, takeaway counters, food-court stalls and small fast-food outlets. Choose the workflow based on whether you only need counter billing or also need a kitchen order queue.' },
-  { question: 'What does the Complete plan include for a QSR?', answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, GST invoices, inventory with low-stock alerts, cash/UPI/card payment tracking, staff roles, Kitchen Display System, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.' },
-  { question: 'Can QSR staff use Zipla Billing Machine on Android devices or a Windows PC?', answer: DEVICE_ANSWER },
-  { question: 'How much does Zipla Billing Machine cost for a QSR?', answer: PRICE_ANSWER },
-  { question: 'Is there a free trial for a QSR?', answer: TRIAL_ANSWER },
-  { question: 'Can a QSR create bills if the internet connection drops?', answer: OFFLINE_ANSWER },
-  { question: 'Can a QSR print or share a Zipla Billing Machine bill?', answer: 'Yes. Use Bluetooth thermal printing for a paper bill or share the bill with the customer on WhatsApp for a digital copy.' },
+  {
+    question: 'What makes QSR billing software different from dine-in restaurant software?',
+    answer: 'Quick-service counters follow a pay-first, collect-by-token flow instead of table service. You tap items in three steps on your Android phone, add a token number for takeaway or self-pickup, mark Cash or UPI, and hand off a 58mm thermal receipt in 2–3 seconds while the Kitchen Screen updates automatically.',
+  },
+  {
+    question: 'Which fast-food outlets fit Zipla Billing Machine best?',
+    answer: 'It suits burger joints, pizza counters, momo stalls, kathi roll kiosks, shawarma corners, sandwich counters, and food-court takeaway booths where speed at the counter and a clear prep queue matter most.',
+  },
+  {
+    question: 'How fast can staff punch and print an order during rush hour?',
+    answer: 'On an Android phone paired with the 58mm Bluetooth thermal receipt printer, a receipt prints in 2–3 seconds and a complete order takes 5–6 seconds from item taps to print. There is no computer, monitor, or long training needed — guided online setup helps you start phone se billing in about 10 minutes.',
+  },
+  {
+    question: 'How do direct takeaway and delivery orders work without commissions?',
+    answer: 'Your bundle includes a Home QR ordering website at ₹0 extra. Regulars order straight from their phone with 0% commission and follow live order status (Order Placed, Accepted, Being Prepared, Ready). After the order finishes, customers see a Google review prompt.',
+  },
+  {
+    question: 'Can counter staff bill without seeing daily revenue totals?',
+    answer: 'Yes. Billing Counter, Kitchen Screen, and Owner Dashboard each use a separate PIN. Counter staff only punch and print orders, kitchen staff track active prep tokens, and only the owner views daily sales and the Cash and UPI split.',
+  },
+  {
+    question: 'How much does the QSR software and 58mm printer bundle cost?',
+    answer: `${PRODUCT_NAME} is ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}). It includes the 58mm Bluetooth thermal receipt printer plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software, Table QR digital menu, Home QR ordering website, Kitchen Screen sync, inventory tracking, and 3 separate PINs at ₹0 extra. ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL}`,
+  },
+  {
+    question: 'Does QSR billing keep working if counter internet drops?',
+    answer: OFFLINE_ANSWER,
+  },
+  {
+    question: 'Which phone and printer does Zipla Billing Machine use?',
+    answer: `The bundle runs on your Android smartphone or tablet paired wirelessly with the included 58mm Bluetooth thermal receipt printer (manual tear bar, 6 to 8 hour battery backup, zero ink). ${IPHONE_NOTE}`,
+  },
 ];
 
 const jsonLd = {
@@ -42,72 +80,190 @@ const jsonLd = {
 <Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
   <Header />
   <main class="zb-page">
-    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>QSR Billing Software</span></nav>
-    <article class="qsr-page-article">
-      <section class="zb-wrap zb-hero" aria-labelledby="qsr-hero-title">
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>QSR Billing Software</span>
+    </nav>
+
+    <article>
+      <section class="zb-wrap zb-hero zb-hero--textfirst" aria-labelledby="qsr-hero-title">
         <div class="zb-hero-top">
-          <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>QSR billing software for India</span>
-          <h1 id="qsr-hero-title" class="zb-h1">QSR <span class="zb-hl">Billing Software</span> India</h1>
-          <p class="zb-lede"><strong>Key takeaway:</strong> QSR Billing Software for India gives counter-led food outlets one workflow for customer billing, payment-mode tracking, kitchen handoff and day-close review.</p>
-          <p class="zb-lede"><strong>Quick answer:</strong> {PRODUCT_NAME} is a QSR billing machine for Indian quick-service counters: a 58mm Bluetooth printer with billing software for GST invoices, cash/UPI/card payment marking and a Kitchen Display System. 3-Year Bundle {BUNDLE_3Y.priceText}; 1-Year Bundle {BUNDLE_1Y.priceText}.</p>
+          <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Pay-first token billing for Indian fast-food counters</span>
+          <h1 id="qsr-hero-title" class="zb-h1">Fast QSR <span class="zb-hl">Billing Software</span> for Mobile Counters</h1>
+          <p class="zb-lede"><strong>Short answer:</strong> Built for burger, pizza, momo, roll, shawarma, and takeaway counters where customers pay first and collect by token. Run fast mobile se billing on your Android phone — 2–3 second 58mm receipts (5–6s full order), Kitchen Screen sync, 0% commission Home QR ordering, and 3 separate PINs. All-inclusive at <strong>{HERO_BUNDLE.priceText}</strong> ({HERO_BUNDLE.underPerDayText}, 15 months included).</p>
           <div class="zb-btnrow">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
-            ))}
+            <a
+              class="zb-btn zb-btn-gold zb-btn-lg"
+              href={RAZORPAY_CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={HERO_BUNDLE.buyAria}
+              {...buyAttrs(HERO_BUNDLE, 'hero')}
+            >{HERO_BUNDLE.buyLabel}</a>
+            <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
           </div>
-          <ul class="zb-ticks" aria-label="Device and printer support">
-            <li>Android &amp; Windows</li>
-            <li>58mm/80mm · Bluetooth or USB</li>
-            <li>Offline after the menu loads</li>
+          <p class="zi-ask">Start in about 10 minutes — no computer, no monitor, no long training. View the listing on <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
+          <ul class="zb-ticks" aria-label="QSR billing highlights">
+            <li>2–3s receipt · 5–6s full order</li>
+            <li>Token queue &amp; Kitchen Screen</li>
+            <li>Home QR at 0% commission</li>
           </ul>
         </div>
         <figure class="zb-proof">
-          <div class="zb-proof-frame zb-proof-frame--phone"><div class="zb-pf"><img src="/images/screen-new-order.webp" alt="Actual Zipla Billing Machine new-order screen for a QSR counter billing workflow" width="585" height="1188" loading="lazy" decoding="async" /></div><figcaption class="zb-proof-cap"><strong>Zipla Billing Machine</strong><span>Actual new-order screen for counter billing</span></figcaption></div>
-          <div class="zb-callout"><span class="zb-callout-mark">₹</span><span><strong>Counter billing</strong><small>GST invoices and payment modes</small></span></div>
-          <div class="zb-callout"><span class="zb-callout-mark">KDS</span><span><strong>Kitchen queue</strong><small>Included in the Complete plan</small></span></div>
+          <div class="zb-proof-frame zb-proof-frame--phone">
+            <div class="zb-pf"><img src="/images/screen-new-order.webp" alt="Zipla Billing Software New Order screen on an Android phone showing fast-food wraps, fries, burgers, and Add buttons for QSR counters" width="585" height="1188" loading="lazy" decoding="async" /></div>
+            <figcaption class="zb-proof-cap"><strong>3-tap counter menu</strong><span>Quick item search and Add buttons for fast queues</span></figcaption>
+          </div>
+          <div class="zb-callout"><span class="zb-callout-mark">2s</span><span><strong>Fast receipts</strong><small>2–3s thermal print</small></span></div>
+          <div class="zb-callout"><span class="zb-callout-mark">QR</span><span><strong>Live status</strong><small>Direct takeaway orders</small></span></div>
         </figure>
-        <MachineBand />
+        <MachineBand imgAlt="Zipla Billing Machine 58mm Bluetooth thermal receipt printer for fast-food and QSR takeaway counters" />
       </section>
 
-      <section class="zb-facts" aria-label="QSR billing capabilities"><div class="zb-wrap zb-chips"><div class="zb-chip"><strong>Counter bills</strong><span>Create GST invoices for customer orders.</span></div><div class="zb-chip"><strong>Payment marking</strong><span>Mark cash, UPI or card payments.</span></div><div class="zb-chip"><strong>Kitchen Display</strong><span>Use a KDS order queue.</span></div><div class="zb-chip"><strong>Day-close review</strong><span>Use sales analytics and reports.</span></div></div></section>
+      <section class="zb-facts" aria-label="QSR billing capabilities">
+        <div class="zb-wrap zb-chips">
+          <div class="zb-chip"><strong>2–3s thermal receipt</strong><span>5–6 seconds for a full token order.</span></div>
+          <div class="zb-chip"><strong>Token prep queue</strong><span>Syncs straight to the Kitchen Screen.</span></div>
+          <div class="zb-chip"><strong>Home QR (₹0 extra)</strong><span>0% commission takeaway with live order status.</span></div>
+          <div class="zb-chip"><strong>3 separate PINs</strong><span>Counter, Kitchen Screen &amp; Owner Dashboard.</span></div>
+        </div>
+      </section>
 
-      <section class="zb-sec zb-band" aria-labelledby="qsr-definition-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Definition and use case</span><h2 id="qsr-definition-title" class="zb-h2">What is QSR billing software for a counter-led outlet?</h2><p class="zb-sec-p">QSR billing software is a point-of-sale workflow for outlets where the order starts at a counter and may need a clear handoff to a kitchen. It connects menu selection, GST billing, payment marking and daily review instead of keeping these steps in separate registers.</p><p class="zb-sec-p zb-sec-p--links">If your business has table service, compare the dedicated <a href="/restaurant-pos-software/">restaurant billing software</a> workflow.</p><p class="zb-sec-p zb-sec-p--links">For a counter plus seated-diner workflow, read the <a href="/cafe-pos-software/">cafe billing software</a> guide.</p><p class="zb-sec-p zb-sec-p--links">For the printer and both bundles, see the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundle comparison</a>.</p><p class="zb-sec-p zb-sec-p--links">For a highway or neighbourhood eatery, see <a href="/dhaba-billing-software/">dhaba billing software</a>.</p></header><div class="zb-tiles"><div class="zb-tile"><span class="zb-tile-k">Counter team</span><h3 class="zb-h3">Close a customer bill</h3><p>Choose menu items, create a GST invoice and mark the customer payment mode from the counter workflow.</p></div><div class="zb-tile"><span class="zb-tile-k">Kitchen handoff</span><h3 class="zb-h3">Keep active orders visible</h3><p>Use the Kitchen Display System when the counter needs a visible kitchen order queue.</p></div><div class="zb-tile"><span class="zb-tile-k">Owner review</span><h3 class="zb-h3">Check the operating day</h3><p>Use inventory and low-stock alerts, sales analytics and day-close reports in the Complete plan software.</p></div></div></div></section>
+      <section class="zb-sec zb-band" aria-labelledby="qsr-definition-title">
+        <div class="zb-wrap">
+          <header class="zb-head">
+            <span class="zb-kicker">Pay-first queue workflow</span>
+            <h2 id="qsr-definition-title" class="zb-h2">Built for fast-food counters, not slow table turns</h2>
+            <p class="zb-sec-p"><strong>Best for:</strong> burger spots, pizza counters, momo stalls, kathi roll kiosks, shawarma joints, and self-pickup booths. Unlike dine-in restaurants that keep open tables for an hour, QSR counters win by clearing every queue quickly with clean token slips and instant kitchen visibility.</p>
+            <p class="zb-sec-p zb-sec-p--links">Running seated table service instead? Compare <a href="/restaurant-pos-software/">restaurant billing software</a>. For coffee and seated snack bars, see <a href="/cafe-pos-software/">cafe billing software</a>. Looking for compact counter hardware? Check <a href="/small-shop-billing-machine/">small shop billing machine</a> and the full <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a> offer.</p>
+          </header>
+          <div class="zb-tiles">
+            <div class="zb-tile"><span class="zb-tile-k">Front counter</span><h3 class="zb-h3">3-tap order entry</h3><p>Search or tap popular burgers, fries, rolls, and cold drinks on your Android phone, mark Cash or UPI, and hand over a neat receipt.</p></div>
+            <div class="zb-tile"><span class="zb-tile-k">Prep line</span><h3 class="zb-h3">Token-ready Kitchen Screen</h3><p>Every confirmed counter bill appears on the Kitchen Screen immediately so cooks prepare by token number with zero shouted orders.</p></div>
+            <div class="zb-tile"><span class="zb-tile-k">Direct pickups</span><h3 class="zb-h3">Home QR &amp; Google reviews</h3><p>Share your Home QR ordering link for 0% commission takeaway and delivery with live order tracking and a Google review prompt after completion.</p></div>
+          </div>
+        </div>
+      </section>
 
-      <section class="zb-sec" aria-labelledby="qsr-workflow-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Counter to kitchen to review</span><h2 id="qsr-workflow-title" class="zb-h2">How does a QSR workflow move through Zipla Billing Machine?</h2><p class="zb-sec-p">The workflow follows the handoffs that a counter-led outlet needs: select the order, pass it to the kitchen when relevant, close the customer bill and review the day.</p></header><div class="zb-steps"><div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Build the order</h3><p class="zb-steps-p">Select the customer’s menu items and create the counter bill.</p></div><div class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Hand off to kitchen</h3><p class="zb-steps-p">Use KDS to keep kitchen orders in a visible queue; Bluetooth KOT auto-print is also included in the Complete plan.</p></div><div class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Close the bill</h3><p class="zb-steps-p">Create the GST invoice, mark cash, UPI or card, then print on Bluetooth or share the bill with the customer on WhatsApp.</p></div><div class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Review the day</h3><p class="zb-steps-p">Review sales analytics and the day-close report after service.</p></div></div></div></section>
+      <section class="zb-sec" aria-labelledby="qsr-workflow-title">
+        <div class="zb-wrap">
+          <header class="zb-head">
+            <span class="zb-kicker">Counter to token pickup</span>
+            <h2 id="qsr-workflow-title" class="zb-h2">How a QSR order clears the queue in four quick steps</h2>
+            <p class="zb-sec-p">Every shift stays simple enough for any team member to learn in minutes — no computer keyboard, no complicated menus, and no lost paper slips.</p>
+          </header>
+          <ol class="zb-steps" aria-label="Four steps for QSR counter and token billing">
+            <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Tap items on phone</h3><p class="zb-steps-p">Select fast-moving combos, sides, and beverages straight from your mobile menu screen.</p></li>
+            <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Add token &amp; payment</h3><p class="zb-steps-p">Pick Takeaway or Delivery, add a token number, and mark Cash or UPI split accurately.</p></li>
+            <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Print &amp; sync prep</h3><p class="zb-steps-p">Print the 58mm receipt in 2–3 seconds (manual tear bar) while the Kitchen Screen updates live.</p></li>
+            <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Track day-close totals</h3><p class="zb-steps-p">Open your private Owner Dashboard PIN after closing to check orders, inventory, and Cash vs UPI totals.</p></li>
+          </ol>
+        </div>
+      </section>
 
-      <section class="zb-sec zb-band" aria-labelledby="qsr-kds-title"><div class="zb-wrap zb-cols"><div class="zb-cols-copy"><header class="zb-head"><span class="zb-kicker">Choose around the handoff</span><h2 id="qsr-kds-title" class="zb-h2">When should a QSR use KDS instead of only counter billing?</h2><p class="zb-sec-p"><strong>Short answer:</strong> Use the Complete plan KDS workflow when orders need to move from the counter into a dedicated kitchen queue.</p></header><p class="zb-sec-p">QSRs are distinct from table-service restaurants because the counter is usually the starting point. The decision is whether the outlet also needs kitchen-side order visibility.</p><ul class="zb-chk"><li><strong>Counter workflow:</strong> use counter billing, GST invoices, inventory with low-stock alerts, payment tracking and staff roles.</li><li><strong>Kitchen queue:</strong> use KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</li><li><strong>Customer bill:</strong> use supported Bluetooth thermal printing or share the bill with the customer on WhatsApp.</li><li><strong>Connectivity:</strong> after the menu has loaded, bills can be created without internet; UPI and online payments need connectivity, and full multi-device offline sync is not included.</li></ul></div><figure class="zb-fig"><img src="/screenshots/ss-kds.webp" alt="Actual Zipla Billing Machine Kitchen Display System screenshot for a QSR kitchen order queue" width="1232" height="860" loading="lazy" decoding="async" /><figcaption>Actual Zipla Billing Machine Kitchen Display System screenshot for a QSR workflow.</figcaption></figure></div></section>
+      <section class="zb-sec zb-band" aria-labelledby="qsr-live-title">
+        <div class="zb-wrap zb-cols">
+          <div>
+            <header class="zb-head">
+              <span class="zb-kicker">Faster pickups, fewer queue questions</span>
+              <h2 id="qsr-live-title" class="zb-h2">Give self-pickup and Home QR customers live order status</h2>
+              <p class="zb-sec-p"><strong>Short answer:</strong> Keep impatient crowds away from your billing counter by letting QR takeaway and delivery guests watch Order Placed, Accepted, Being Prepared, and Ready on their own phone.</p>
+            </header>
+            <ul class="zb-chk">
+              <li><strong>Zero extra fees:</strong> Home QR ordering website, Table QR digital menu, and Kitchen Screen sync are included at ₹0 extra.</li>
+              <li><strong>Direct customer updates:</strong> Customers track prep progress live and get a Google review prompt once the order is complete.</li>
+              <li><strong>Clean owner control:</strong> Separate PINs keep Counter, Kitchen Screen, and Owner Dashboard apart with accurate Cash &amp; UPI tracking.</li>
+              <li><strong>Honest offline note:</strong> After the menu has loaded with internet, bills can be created offline. UPI and online payments need internet, and full multi-device offline sync is not included.</li>
+            </ul>
+            <p class="zb-sec-p">Device note: {IPHONE_NOTE} {SETUP_LOCAL}.</p>
+          </div>
+          <figure class="zb-proof-frame zb-proof-frame--phone">
+            <div class="zb-pf"><img src="/images/screen-order-status.webp" alt="Zipla Billing Software live order status screen on a customer phone showing Order Placed, Accepted, Being Prepared, and Ready steps for a pizza pickup" width="706" height="1432" loading="lazy" decoding="async" /></div>
+            <figcaption class="zb-proof-cap"><strong>Live pickup tracking</strong><span>Customers see prep stages right on their phone</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
       <section class="zb-sec" aria-labelledby="qsr-machine-title">
         <div class="zb-wrap">
           <header class="zb-head">
             <span class="zb-kicker">Counter hardware</span>
             <h2 id="qsr-machine-title" class="zb-h2">Android Food Counter Billing Machine Setup</h2>
-            <p class="zb-sec-p"><strong>Short answer:</strong> A quick-service counter needs only an Android phone and the 58mm Bluetooth thermal receipt printer from the Zipla Billing Machine bundle. The cashier picks the items, marks Cash or UPI and taps Print: the receipt prints in 2–3 seconds, and the full order takes 5–6 seconds.</p>
+            <p class="zb-sec-p"><strong>Short answer:</strong> A quick-service counter needs only an Android phone and the 58mm Bluetooth thermal receipt printer from the {PRODUCT_NAME} bundle. The cashier picks the items, marks Cash or UPI, and taps Print: the receipt prints in 2–3 seconds, and the full order takes 5–6 seconds.</p>
           </header>
           <div class="zb-tiles">
-            <div class="zb-tile"><span class="zb-tile-k">Step 1</span><h3 class="zb-h3">Pair the printer once</h3><p>Pair the 58mm Bluetooth thermal receipt printer with the Android phone at the counter. There is no computer to place and no cable to run across the counter.</p></div>
-            <div class="zb-tile"><span class="zb-tile-k">Step 2</span><h3 class="zb-h3">Give each parcel a token</h3><p>On the payment screen, choose Takeaway as the order type and type the token number in the optional table or token field before you tap Print.</p></div>
-            <div class="zb-tile"><span class="zb-tile-k">Step 3</span><h3 class="zb-h3">Let the kitchen follow along</h3><p>Counter orders also appear on the Kitchen Screen, where the cook moves each one from Confirmed to Preparing to Ready.</p></div>
+            <div class="zb-tile"><span class="zb-tile-k">Step 1</span><h3 class="zb-h3">Pair the printer once</h3><p>Pair the compact 58mm Bluetooth thermal receipt printer with the Android phone at your counter. No bulky computer, monitor, or messy cable is needed.</p></div>
+            <div class="zb-tile"><span class="zb-tile-k">Step 2</span><h3 class="zb-h3">Give each parcel a token</h3><p>On the payment screen, choose Takeaway as the order type and type the token number in the optional table or token field before tapping Print.</p></div>
+            <div class="zb-tile"><span class="zb-tile-k">Step 3</span><h3 class="zb-h3">Let the kitchen follow along</h3><p>Confirmed counter orders appear on the Kitchen Screen, where the cook moves each token from Confirmed to Preparing to Ready.</p></div>
           </div>
-          <p class="zb-sec-p">Bills can still be created offline once the menu has loaded; UPI and Razorpay online payments need internet. Read the full printer and in-the-box specifications on the <a href="/zipla-billing-machine/">Zipla Billing Machine page</a>, and compare the 3-Year and 1-Year bundles on the <a href="/pricing/">pricing page</a>.</p>
+          <p class="zb-sec-p">Bills can still be created offline once the menu has loaded; UPI and Razorpay online payments need internet, and full multi-device offline sync is not included. Read the full printer and in-the-box details on the <a href="/zipla-billing-machine/">{PRODUCT_NAME} page</a>, and review the all-inclusive offer on the <a href="/pricing/">pricing page</a>.</p>
         </div>
       </section>
 
-      <section class="zb-sec" aria-labelledby="qsr-plan-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Bundle decision</span><h2 id="qsr-plan-title" class="zb-h2">Which Zipla Billing Machine bundle fits a QSR billing workflow?</h2><p class="zb-sec-p"><strong>Short answer:</strong> Both bundles include the same printer and the Complete plan software, which fits a QSR that needs counter billing, low-stock alerts and, when relevant, a kitchen queue, Bluetooth KOT auto-print, sales analytics and day-close reports.</p></header><div class="zb-decision"><h3 class="zb-h3">QSR bundle decision</h3><p class="zb-sec-p">The 3-Year Bundle is {BUNDLE_3Y.priceText} and the 1-Year Bundle is {BUNDLE_1Y.priceText}. {PAYMENT_POLICY}</p><div class="zb-table-wrap"><table class="zb-wf zb-wf--3"><thead><tr><th scope="col">QSR situation</th><th scope="col">Relevant Zipla Billing Machine workflow</th><th scope="col">Option to consider</th></tr></thead><tbody><tr><th scope="row">Counter-led takeaway or food-court outlet</th><td>Counter billing, GST invoices, inventory with low-stock alerts, cash/UPI/card payment tracking and staff roles.</td><td><strong>{BUNDLE_1Y.short}</strong><br />{BUNDLE_1Y.priceText}, then {RENEWAL.perYear}</td></tr><tr><th scope="row">Counter with a kitchen order queue</th><td>Kitchen Display System, Bluetooth KOT auto-print, sales analytics and day-close reports. Table QR ordering is also included.</td><td><strong>{BUNDLE_3Y.short}</strong><br />{BUNDLE_3Y.priceText} for 3 years</td></tr><tr><th scope="row">Already own a compatible printer</th><td>Test your own menu, one counter bill and, if relevant, one KDS order during the 14-day free trial.</td><td><strong>Software-only plan</strong><br />{SOFTWARE_ONLY.perYear}, 14-day free trial</td></tr></tbody></table></div></div></div></section>
+      <section class="zb-sec zb-band" aria-labelledby="qsr-plan-title">
+        <div class="zb-wrap">
+          <header class="zb-head">
+            <span class="zb-kicker">One all-inclusive bundle</span>
+            <h2 id="qsr-plan-title" class="zb-h2">Everything your QSR counter needs for {HERO_BUNDLE.priceText}</h2>
+            <p class="zb-sec-p"><strong>Short answer:</strong> One transparent price covers the 58mm Bluetooth printer and 15 months of Zipla Billing Software — zero add-on charges for QR ordering, Kitchen Screen, inventory, or PIN locks. {RENEWAL_POLICY}</p>
+          </header>
+          <div class="zb-decision">
+            <h3 class="zb-h3">Included in the {HERO_BUNDLE.priceText} QSR bundle</h3>
+            <p class="zb-sec-p">{PAYMENT_POLICY}</p>
+            <div class="zb-table-wrap">
+              <table class="zb-wf zb-wf--2">
+                <thead>
+                  <tr><th scope="col">Item</th><th scope="col">Included detail</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Thermal receipt printer</th><td>58mm Bluetooth thermal printer (manual tear bar, 6–8h battery backup, no ink, 2 sample rolls)</td></tr>
+                  <tr><th scope="row">Billing software</th><td>15 Months Zipla Billing Software (1 Year + 3 Months Extra) on Android phone or tablet</td></tr>
+                  <tr><th scope="row">Kitchen &amp; QR suite</th><td>Kitchen Screen sync, Table QR digital menu, Home QR ordering website (0% commission + live order status) — ₹0 extra</td></tr>
+                  <tr><th scope="row">Controls &amp; tracking</th><td>Cash &amp; UPI split tracking, inventory tracking, Google review prompt, and 3 separate PINs</td></tr>
+                  <tr><th scope="row">Setup &amp; shipping</th><td>{SETUP_LOCAL}. {DELIVERY_POLICY}</td></tr>
+                  <tr><th scope="row">Warranty &amp; renewal</th><td>{WARRANTY_LOCAL} Optional renewal: {RENEWAL_TERMS}.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section class="zb-sec zb-band" aria-labelledby="qsr-trial-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Software-only trial with your real outlet flow</span><h2 id="qsr-trial-title" class="zb-h2">What should a QSR test during the software-only free trial?</h2><p class="zb-sec-p"><strong>Short answer:</strong> Test the actual counter order, payment marking, kitchen handoff and owner review that your team will use every day. {TRIAL_SCOPE_NOTE}</p></header><div class="zb-steps"><div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Add familiar items</h3><p class="zb-steps-p">Set up a small version of your real menu so staff can test familiar products.</p></div><div class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Run a counter bill</h3><p class="zb-steps-p">Create a GST invoice, mark a cash, UPI or card payment, then test printing or share the bill with the customer on WhatsApp.</p></div><div class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Test KDS if relevant</h3><p class="zb-steps-p">Send one real-style counter order into the Kitchen Display System and check the kitchen queue.</p></div><div class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Check the owner view</h3><p class="zb-steps-p">Review inventory and low-stock alerts, sales analytics and day-close reporting.</p></div></div></div></section>
+      <section class="zb-sec" aria-labelledby="qsr-faq-title">
+        <div class="zb-wrap zb-faq-wrap">
+          <header class="zb-head zb-faq-l">
+            <span class="zb-kicker">Buyer questions</span>
+            <h2 id="qsr-faq-title" class="zb-h2">What do QSR owners ask before buying?</h2>
+            <p class="zb-sec-p">Straight answers on token queues, Home QR takeaways, offline billing, phone setup, and the {HERO_BUNDLE.priceText} bundle. See more in the <a href="/faq/">{PRODUCT_NAME} FAQ</a>.</p>
+          </header>
+          <FaqList faqs={faqs} />
+        </div>
+      </section>
 
-      <section class="zb-sec" aria-labelledby="qsr-faq-title"><div class="zb-wrap zb-faq-wrap"><header class="zb-head zb-faq-l"><span class="zb-kicker">Buyer questions</span><h2 id="qsr-faq-title" class="zb-h2">What do QSR owners ask before buying?</h2><p class="zb-sec-p"><strong>Short answer:</strong> These answers cover counter use, KDS, bundle pricing, the software-only trial, Android and Windows devices, bill delivery and connectivity.</p></header><FaqList faqs={faqs} /></div></section>
+      <section class="zb-sec zb-band" aria-labelledby="qsr-related-title">
+        <div class="zb-wrap">
+          <div class="zb-related">
+            <h2 id="qsr-related-title" class="zb-h2">Compare related Zipla setups</h2>
+            <p class="zb-sec-p">Explore <a href="/restaurant-pos-software/">restaurant billing software</a> for dine-in table service, <a href="/cafe-pos-software/">cafe billing software</a> for counter plus seated orders, <a href="/small-shop-billing-machine/">small shop billing machine</a> for tight food stalls, or <a href="/dhaba-billing-software/">dhaba billing software</a> for offline eateries. Compare the full <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a> bundle or <a href="/pricing/">see pricing</a>.</p>
+          </div>
+        </div>
+      </section>
 
-      <section class="zb-sec zb-band" aria-labelledby="qsr-related-title"><div class="zb-wrap"><div class="zb-related"><h2 id="qsr-related-title" class="zb-h2">Which Zipla Billing Machine workflows are useful to compare?</h2><p class="zb-sec-p">Explore the <a href="/restaurant-pos-software/">restaurant billing software</a> for table-service operations, the <a href="/cafe-pos-software/">cafe billing software</a> for counter and table service, <a href="/dhaba-billing-software/">dhaba billing software</a> for eatery billing, or the <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p></div></div></section>
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy the QSR billing machine online.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY}</p></div>
+          <div class="zb-demo-l">
+            <h2 class="zb-demo-h">Order your QSR billing setup online.</h2>
+            <p class="zb-demo-p">{HERO_BUNDLE.priceText} all-inclusive ({HERO_BUNDLE.underPerDayText}) · 58mm Bluetooth printer + 15 Months software. {PAYMENT_POLICY}</p>
+          </div>
           <div class="zb-demo-r">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-            ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+            <a
+              class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide"
+              href={RAZORPAY_CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={HERO_BUNDLE.buyAria}
+              {...buyAttrs(HERO_BUNDLE, 'final_cta')}
+            >{HERO_BUNDLE.buyLabel}</a>
+            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
@@ -115,4 +271,3 @@ const jsonLd = {
   </main>
   <Footer />
 </Layout>
-

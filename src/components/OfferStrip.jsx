@@ -1,15 +1,37 @@
-import { BUNDLE_3Y, BUNDLE_1Y, PRODUCT_NAME, PAYMENT_POLICY_SHORT, DELIVERY_POLICY, NO_HARDWARE_TRIAL } from '../lib/offer.js'
+import { buyAttrs, PRODUCT_NAME, HERO_BUNDLE, RAZORPAY_CHECKOUT_URL, WHATSAPP_URL } from '../lib/offer.js'
 
-// Strip after the hero of the Pricing page: what you get, how to buy, warranty, delivery. Facts come from src/lib/offer.js.
-// Home has its own copy (MachineStrip.jsx, classes zh-). This one uses the zm- classes of machine-m.css, so Pricing does not load home.css.
+// Compact strip after the hero on /pricing/: 1-line mobile-first hook + single ₹4,999 offer + Buy Now & WhatsApp CTAs.
+// Uses zm- classes from machine-m.css so /pricing/ does not load home.css.
 export default function OfferStrip() {
   return (
-    <section aria-label={`${PRODUCT_NAME} details`} className="zm-wrap zm-strip-wrap">
+    <section aria-label={`${PRODUCT_NAME} quick offer`} className="zm-wrap zm-strip-wrap">
       <div className="zm-strip">
-        <div className="zm-cell"><span className="zm-cell-l">What you get</span><p className="zm-cell-v">A 58mm Bluetooth thermal printer with {BUNDLE_3Y.softwareTerm} ({BUNDLE_3Y.priceText}) or {BUNDLE_1Y.softwareTerm} ({BUNDLE_1Y.priceText}) of billing software</p></div>
-        <div className="zm-cell"><span className="zm-cell-l">How to buy</span><p className="zm-cell-v">{PAYMENT_POLICY_SHORT}. {NO_HARDWARE_TRIAL}</p></div>
-        <div className="zm-cell"><span className="zm-cell-l">Warranty</span><p className="zm-cell-v">1 year on the motherboard, both bundles. Repair support. No cover for physical damage. Terms are in the <a className="zm-lnk" href="/refund-policy/">Refund Policy</a>.</p></div>
-        <div className="zm-cell"><span className="zm-cell-l">Delivery</span><p className="zm-cell-v">{DELIVERY_POLICY}</p></div>
+        <div className="zm-cell">
+          <span className="zm-cell-l">{HERO_BUNDLE.compact} · {HERO_BUNDLE.underPerDayText}</span>
+          <p className="zm-cell-v">Simple phone se billing in 10 minutes · 2–3s print · works offline</p>
+        </div>
+        <div className="zm-cell">
+          <div className="zm-strip-act">
+            <a
+              className="btn btn-gold zm-buy-b"
+              href={RAZORPAY_CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={HERO_BUNDLE.buyAria}
+              {...buyAttrs(HERO_BUNDLE, 'pricing')}
+            >
+              {HERO_BUNDLE.buyLabel}
+            </a>
+            <a
+              className="zm-buy-b zm-buy-b--alt"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   )

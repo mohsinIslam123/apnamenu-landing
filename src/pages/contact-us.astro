@@ -4,7 +4,7 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineCard from '../components/MachineCard.jsx';
 import FaqList from '../components/FaqList.jsx';
-import { CONTACT, ASK_WHATSAPP_URL } from '../lib/offer.js';
+import { CONTACT, ASK_WHATSAPP_URL, HERO_BUNDLE } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
@@ -12,27 +12,30 @@ import '../styles/machine-m.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 
-const title = 'Contact Zipla Billing Machine | Billing Software Support';
-const description = 'Contact Zipla Billing Machine support for billing software help, subscriptions, cancellations and refund requests by email, phone or WhatsApp.';
+const title = 'Contact ZIPLA — Order Help, Support & WhatsApp';
+const description = `Contact ZIPLA for Zipla Billing Machine orders, guided setup, warranty, or refund help. Email ${CONTACT.email} or WhatsApp ${CONTACT.phoneDisplay}.`;
 const path = '/contact-us/';
 const canonical = `https://zipla.in${path}`;
 
+const LOCATION_LOCAL = 'Muradnagar, Ghaziabad, Uttar Pradesh 201206, India';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.zipla.pos';
+
 const contactFaqs = [
   {
-    question: 'How can I contact Zipla Billing Machine support?',
-    answer: `Contact Zipla Billing Machine support at ${CONTACT.email}, by phone or WhatsApp at ${CONTACT.phoneDisplay}.`,
+    question: 'How can I contact ZIPLA support?',
+    answer: `Email ${CONTACT.email}, call ${CONTACT.phoneDisplay}, or message us on WhatsApp at ${CONTACT.phoneDisplay} for Zipla Billing Machine orders, guided setup, warranty, or account help.`,
   },
   {
-    question: 'What should I include in a Zipla Billing Machine support request?',
-    answer: 'Include your business name, registered phone number and a short description of the issue or request. Do not send passwords, UPI PINs or payment credentials by email or WhatsApp.',
+    question: 'What details should I include in a support message?',
+    answer: 'Share your food business name, registered phone number, order date (if applicable), and a brief description of your question. Never send passwords, OTPs, or UPI PINs by email or WhatsApp.',
   },
   {
-    question: 'How do I request a cancellation or refund?',
-    answer: `Email ${CONTACT.email} from your registered email address. Include your business name, registered phone number, payment date and whether you want cancellation or a refund. Read the Cancellation & Refund Policy for the applicable conditions.`,
+    question: 'How do I request a pre-dispatch cancellation or warranty claim?',
+    answer: `Email ${CONTACT.email} from your registered email address with your business name, phone number, payment date, and request details. For transit damage, keep an uncut unboxing video taken within 48 hours of delivery. Review the Cancellation & Refund Policy for full terms.`,
   },
   {
-    question: 'Can I contact Zipla Billing Machine before starting a trial?',
-    answer: 'Yes. Zipla Billing Machine trial users, customers and Indian food-business owners evaluating the service can use these support contact details for product, subscription and business enquiries.',
+    question: 'Can I ask questions before buying the ₹4,999 bundle?',
+    answer: `Yes. Message us on WhatsApp or call ${CONTACT.phoneDisplay} to confirm your Android phone setup, 58mm Bluetooth thermal printer details, or pan-India shipping before placing your order.`,
   },
 ];
 
@@ -40,7 +43,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     webPageNode({ path, name: title, description, type: 'ContactPage' }),
-    breadcrumbNode(path, [['Contact Zipla Billing Machine Support', path]]),
+    breadcrumbNode(path, [['Contact ZIPLA Support', path]]),
     faqNode(path, contactFaqs),
   ],
 };
@@ -53,43 +56,44 @@ const jsonLd = {
     <article>
       <header class="zb-wrap zm-hero-m zm-hero-m--nc">
         <div class="zm-hero-top">
-          <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine</p>
-          <h1 class="zb-h1">Contact Zipla Billing Machine <span class="zb-hl">Support</span></h1>
-          <p class="zi-dateline">Last updated: <time datetime="2026-09-22">September 22, 2026</time></p>
-          <p class="zb-lede"><strong>Key takeaway:</strong> Contact Zipla Billing Machine support for billing software help, subscription questions, cancellation requests or refund requests.</p>
-          <p class="zi-note"><strong>Who this is for:</strong> Zipla Billing Machine trial users, customers and Indian food-business owners evaluating the service. <strong>Use this page when:</strong> you need product, account, subscription, cancellation or refund help.</p>
+          <p class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>ZIPLA direct support</p>
+          <h1 class="zb-h1">Contact ZIPLA <span class="zb-hl">Support &amp; Order</span> Help</h1>
+          <p class="zi-dateline">Last updated: <time datetime="2026-12-31">December 31, 2026</time></p>
+          <p class="zb-lede"><strong>Short answer:</strong> Reach ZIPLA directly for Zipla Billing Machine orders, guided online setup, 58mm printer warranty support, cancellations, or account help.</p>
+          <p class="zi-note"><strong>Verified channels only:</strong> email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, call <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>, or message <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{CONTACT.phoneDisplay} on WhatsApp</a>. Official app listing: <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" data-playstore-app-name>Zipla POS on Google Play</a>.</p>
         </div>
-        <MachineCard />
+        <MachineCard imgAlt="Zipla Billing Machine 58mm Bluetooth thermal printer support and order overview" />
       </header>
 
       <section class="zb-sec zb-band zi-first">
         <div class="zb-wrap">
-          <p class="zb-sec-p zi-intro">A contact page gives Zipla Billing Machine users and prospective customers a direct route for product support, subscription questions, cancellations and refund requests. Use the contact details below.</p>
-          <h2 class="zb-h2">How can you contact Zipla Billing Machine support?</h2>
-          <p class="zi-qa"><strong>Short answer:</strong> Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, call <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a> or WhatsApp <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{CONTACT.phoneDisplay}</a> using the verified support channels below.</p>
+          <p class="zb-sec-p zi-intro">Use the verified business contact details below for pre-purchase questions about the {HERO_BUNDLE.priceText} all-inclusive bundle, dispatch tracking, guided online setup, or post-purchase help.</p>
+          <h2 class="zb-h2">Direct contact details</h2>
+          <p class="zi-qa"><strong>Quick reach:</strong> Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, call <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>, or message on <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp ({CONTACT.phoneDisplay})</a>.</p>
           <dl class="zi-crows">
-            <div class="zi-crow"><dt>Business name</dt><dd>ZIPLA (Operating as Zipla Billing Machine)</dd></div>
-            <div class="zi-crow"><dt>Support email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
-            <div class="zi-crow"><dt>Support phone</dt><dd><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></dd></div>
-            <div class="zi-crow"><dt>WhatsApp</dt><dd><a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></dd></div>
+            <div class="zi-crow"><dt>Brand</dt><dd>ZIPLA</dd></div>
+            <div class="zi-crow"><dt>Primary email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
+            <div class="zi-crow"><dt>Phone</dt><dd><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></dd></div>
+            <div class="zi-crow"><dt>WhatsApp</dt><dd><a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Chat on WhatsApp ({CONTACT.phoneDisplay})</a></dd></div>
+            <div class="zi-crow"><dt>Location</dt><dd>{LOCATION_LOCAL}</dd></div>
           </dl>
         </div>
       </section>
 
       <section class="zb-sec">
         <div class="zb-wrap">
-          <h2 class="zb-h2">Which Zipla Billing Machine support route should you use?</h2>
-          <p class="zi-qa"><strong>Short answer:</strong> Choose the route that matches your request, then include enough account information for Zipla Billing Machine to identify it safely.</p>
+          <h2 class="zb-h2">Which support channel should you use?</h2>
+          <p class="zi-qa"><strong>Short answer:</strong> Pick the route matching your request and include your business name and registered phone number so we can help quickly.</p>
           <h3 class="zb-h3 zi-h3">Support request guide</h3>
           <div class="zb-table-wrap">
             <table class="zb-wf zb-wf--3 zi-wf-text zi-wf-route">
               <thead>
-                <tr><th scope="col">If you need</th><th scope="col">Contact route</th><th scope="col">Include</th></tr>
+                <tr><th scope="col">If you need</th><th scope="col">Best channel</th><th scope="col">What to include</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Product or setup help</th><td><a href={`mailto:${CONTACT.email}`}>Email</a>, <a href={CONTACT.phoneHref}>call</a> or <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a></td><td>Business name, registered phone number and a short description of the billing-software question.</td></tr>
-                <tr><th scope="row">Subscription, cancellation or refund</th><td><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></td><td>Business name, registered phone number, payment date and the request type.</td></tr>
-                <tr><th scope="row">General business enquiry</th><td><a href={`mailto:${CONTACT.email}`}>Email</a>, <a href={CONTACT.phoneHref}>call</a> or <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a></td><td>Your business name and the information you need before starting a trial.</td></tr>
+                <tr><th scope="row">Pre-order &amp; guided setup help</th><td><a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href={CONTACT.phoneHref}>call</a> or <a href={`mailto:${CONTACT.email}`}>email</a></td><td>Your food business name, Android phone model, and setup question.</td></tr>
+                <tr><th scope="row">Dispatch, cancellation or refund</th><td><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></td><td>Business name, registered phone number, payment date, and request details.</td></tr>
+                <tr><th scope="row">Hardware warranty &amp; repair</th><td><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a></td><td>Order date, brief issue note, and uncut unboxing video for transit damage within 48 hours.</td></tr>
               </tbody>
             </table>
           </div>
@@ -99,18 +103,18 @@ const jsonLd = {
       <section class="zb-sec zb-band">
         <div class="zb-wrap">
           <div class="zi-read">
-            <h2 class="zb-h2">What should you include in a support request?</h2>
-            <p class="zb-sec-p">Use this short checklist so Zipla Billing Machine can identify the right account or request without asking you to share sensitive credentials.</p>
+            <h2 class="zb-h2">What to include in your message</h2>
+            <p class="zb-sec-p">Keep your account safe while giving our team everything needed to locate your order or resolve your question on the first reply.</p>
             <ol class="zi-list">
-              <li>State your business name and registered phone number.</li>
-              <li>Describe the product, subscription, cancellation or refund request in a few sentences.</li>
-              <li>For a payment request, include the payment date.</li>
-              <li>Do not send passwords, UPI PINs or payment credentials by email or WhatsApp.</li>
+              <li>State your food business name and registered phone number.</li>
+              <li>Briefly describe your order, setup, warranty, or account request.</li>
+              <li>For payment or dispatch questions, include the Razorpay payment date.</li>
+              <li>Never send passwords, OTPs, UPI PINs, or card details by email or WhatsApp.</li>
             </ol>
-            <h3 class="zb-h3 zi-h3">Example support email</h3>
+            <h3 class="zb-h3 zi-h3">Sample support email</h3>
             <div class="zi-mail">
-              <p><strong>Subject:</strong> Help with my Zipla Billing Machine account<br />
-              <strong>Include:</strong> business name, registered phone number, the request type and a short description of the issue. For a subscription, cancellation or refund request, also include the payment date.</p>
+              <p><strong>Subject:</strong> Help with my Zipla Billing Machine order<br />
+              <strong>Include:</strong> business name, registered phone number, payment date (if ordered), and a short summary of your request.</p>
             </div>
           </div>
         </div>
@@ -119,17 +123,17 @@ const jsonLd = {
       <section class="zb-sec">
         <div class="zb-wrap">
           <div class="zi-read">
-            <h2 class="zb-h2">Need to cancel or request a refund?</h2>
-            <p class="zi-qa"><strong>Short answer:</strong> Send the request to <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> from your registered email address, then review the applicable conditions in the <a href="/refund-policy/">Zipla Billing Machine Cancellation &amp; Refund Policy</a>.</p>
-            <p class="zb-sec-p">For information about the payment provider's own support process after you have contacted Zipla Billing Machine, use the official <a href="https://razorpay.com/support/" target="_blank" rel="noopener noreferrer">Razorpay Support</a> page. Zipla subscription, cancellation and refund requests should start with Zipla Billing Machine support.</p>
+            <h2 class="zb-h2">Cancellations, shipping, and privacy policies</h2>
+            <p class="zi-qa"><strong>Short answer:</strong> For cancellations, warranty claims, or refunds, email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> from your registered email address and review our <a href="/refund-policy/">Cancellation &amp; Refund Policy</a>.</p>
+            <p class="zb-sec-p">For dispatch timelines and 48-hour transit-damage coverage, check the <a href="/shipping-policy/">Shipping Policy</a>. For data handling and account deletion requests, see the <a href="/privacy-policy/">Privacy Policy</a> and <a href="/delete-account/">Delete Account</a> guide. For Razorpay's own payment-provider process after contacting us, visit <a href="https://razorpay.com/support/" target="_blank" rel="noopener noreferrer">Razorpay Support</a>.</p>
           </div>
         </div>
       </section>
 
       <section class="zb-sec zb-band" aria-labelledby="contact-faq-title">
         <div class="zb-wrap">
-          <h2 id="contact-faq-title" class="zb-h2">Zipla Billing Machine Support FAQs</h2>
-          <p class="zb-sec-p">Concise answers for trial users, customers and food-business owners who need the right Zipla Billing Machine support route.</p>
+          <h2 id="contact-faq-title" class="zb-h2">Support &amp; order help FAQs</h2>
+          <p class="zb-sec-p">Quick answers for food-business owners reaching ZIPLA for orders, setup, warranty, or account requests.</p>
           <div class="zi-faq-narrow"><FaqList faqs={contactFaqs} heading="h3" /></div>
         </div>
       </section>
@@ -138,8 +142,8 @@ const jsonLd = {
         <div class="zb-wrap">
           <div class="zi-read">
             <nav aria-labelledby="contact-related-title">
-              <h2 id="contact-related-title" class="zb-h2">Where can you find related Zipla information?</h2>
-              <p class="zb-sec-p">Read the <a href="/refund-policy/">Cancellation &amp; Refund Policy</a>, the <a href="/terms-and-conditions/">Terms and Conditions</a>, the <a href="/privacy-policy/">Privacy Policy</a>, or return to the <a href="/">Zipla Billing Machine homepage</a>.</p>
+              <h2 id="contact-related-title" class="zb-h2">Helpful ZIPLA pages</h2>
+              <p class="zb-sec-p">Check current <a href="/pricing/">all-inclusive pricing</a>, browse the <a href="/faq/">FAQ hub</a>, or read our <a href="/shipping-policy/">Shipping Policy</a>, <a href="/refund-policy/">Refund Policy</a>, <a href="/privacy-policy/">Privacy Policy</a>, <a href="/terms-and-conditions/">Terms and Conditions</a>, and <a href="/delete-account/">Delete Account</a> page.</p>
             </nav>
             <div class="zi-back">
               <a href="/" class="zi-backlink">← Back to Zipla Billing Machine</a>
