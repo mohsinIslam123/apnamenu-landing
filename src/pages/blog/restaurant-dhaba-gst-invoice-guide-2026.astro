@@ -4,7 +4,10 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, PAYMENT_POLICY_SHORT, ASK_WHATSAPP_URL } from '../../lib/offer.js';
+import {
+  buyAttrs, PRODUCT_NAME, HERO_BUNDLE, RENEWAL_TERMS, NO_HARDWARE_TRIAL,
+  PAYMENT_POLICY_SHORT, RAZORPAY_CHECKOUT_URL, ASK_WHATSAPP_URL,
+} from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
@@ -13,57 +16,59 @@ import '../../styles/business.css';
 import '../../styles/inner.css';
 import '../../styles/reading.css';
 
-const title = "Dhaba & Restaurant GST Bill Format 2026 + Receipt Sample";
-const description = `Dhaba GST bill format for 2026: invoice fields, the 5% CGST + SGST split, composition bills and a 58mm receipt sample. Print it from ${BUNDLE_1Y.priceText}.`;
-const path = "/blog/restaurant-dhaba-gst-invoice-guide-2026/";
+const title = 'Dhaba & Restaurant GST Bill Format 2026 + Sample';
+const headline = 'GST Invoice for Restaurant and Dhaba in India — Step by Step Guide 2026';
+const description = 'Educational 2026 guide to dhaba and restaurant GST invoice fields, composition bills of supply, and a 58mm sample receipt. Verify rules with your CA.';
+const path = '/blog/restaurant-dhaba-gst-invoice-guide-2026/';
 const canonical = `https://zipla.in${path}`;
-const published = "2026-08-20";
+const published = '2026-08-20';
 const updated = pageDate(path);
+
 const gstFaqs = [
   {
-    question: "Does a customer have to ask for a GST invoice, or does the restaurant have to issue it automatically?",
-    answer: "Invoice requirements depend on the type of supply, recipient and applicable conditions. Section 31 contains a below-₹200 exception subject to prescribed conditions; do not treat ₹200 as a universal rule based only on whether the customer is a business or a walk-in customer.",
+    question: 'Does a customer have to ask for a GST invoice, or does the restaurant have to issue it automatically?',
+    answer: 'Invoice requirements depend on the type of supply, recipient and applicable conditions under the GST rules. Check Section 31 conditions (including any below-₹200 exceptions and recipient status) with a qualified CA or on the official GST portal rather than relying on one blanket rule.',
   },
   {
-    question: "What if the customer doesn't have a GSTIN?",
-    answer: "Use the recipient details required for the transaction. If the recipient is not registered, do not invent a GSTIN; follow the applicable invoice rules for the supply and customer type.",
+    question: 'What if the customer does not have a GSTIN?',
+    answer: 'Use the recipient details required for that specific transaction. If the customer is not registered, do not invent a GSTIN; follow the applicable tax invoice or bill of supply rules for that customer type.',
   },
   {
-    question: "Can a highway dhaba issue GST invoices to truck drivers or transport companies?",
-    answer: "If the dhaba is registered and the recipient is a registered business, the recipient may request an invoice with the details required under the applicable rules. Any input-tax-credit eligibility depends on the recipient’s facts and the current GST provisions.",
+    question: 'Can a highway dhaba issue GST invoices to truck drivers or transport companies?',
+    answer: 'If the dhaba itself is GST-registered and supplies food to a registered business recipient, the recipient may request an invoice carrying the required statutory details. Input-tax-credit eligibility always depends on the recipient’s facts and current GST provisions.',
   },
   {
-    question: "How long do restaurants need to keep GST invoice records?",
-    answer: "Registered persons generally retain GST records for 72 months from the due date of the relevant annual return. A longer period may apply when the records relate to an appeal, revision, proceeding or investigation. Use a storage process that meets the applicable rules.",
+    question: 'How long do registered restaurants generally keep GST invoice records?',
+    answer: 'Registered persons generally retain GST records for 72 months from the due date of the relevant annual return, or longer when records relate to an appeal, revision, proceeding or investigation. Confirm your exact retention process with your accountant.',
   },
   {
-    question: "We don't always have internet at our dhaba. Can we still generate GST bills?",
-    answer: "Zipla Billing Machine can continue billing after the menu has loaded, but online payments such as UPI require an internet connection, and full multi-device offline sync is not included. Whether a configured printer can print during an offline period depends on the tested device and printer setup; verify that workflow before relying on it.",
+    question: 'What happens to counter billing on Zipla Billing Machine if internet drops at a highway dhaba?',
+    answer: 'After the menu has loaded with internet, counter bills can still be created offline on your Android phone, and the bundled 58mm Bluetooth thermal printer includes a 6–8 hour battery backup for power cuts. UPI and online payments need internet, and full multi-device offline sync is not included. At closing, share your day-close Cash and UPI sales summary with your CA or accountant.',
   },
 ];
 
 const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
+  '@context': 'https://schema.org',
+  '@graph': [
     webPageNode({ path, name: title, description }),
-    breadcrumbNode(path, [["Blog", "/blog/"], ["GST Invoice Guide for Restaurants 2026", path]]),
+    breadcrumbNode(path, [['Blog', '/blog/'], ['GST Invoice Guide for Restaurants 2026', path]]),
     {
-      "@type": "Article",
-      "@id": `${canonical}#article`,
-      "headline": "GST Invoice for Restaurant and Dhaba in India — Step by Step Guide 2026",
-      "description": description,
-      "url": canonical,
-      "mainEntityOfPage": { "@id": canonical },
-      "image": "https://zipla.in/images/hero-printer-billing-machine.webp",
-      "datePublished": published,
-      "dateModified": updated,
-      "author": { "@id": ORG_ID },
-      "publisher": { "@id": ORG_ID },
-      "inLanguage": "en-IN",
-      "isPartOf": { "@id": canonical }
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline,
+      description,
+      url: canonical,
+      mainEntityOfPage: { '@id': canonical },
+      image: 'https://zipla.in/images/hero-printer-billing-machine.webp',
+      datePublished: published,
+      dateModified: updated,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': canonical },
     },
     faqNode(path, gstFaqs),
-  ]
+  ],
 };
 ---
 
@@ -83,56 +88,57 @@ const jsonLd = {
       <header class="zb-wrap zm-hero-m zr-hero">
         <div class="zm-hero-top">
           <div class="zr-meta">
-            <span class="zr-tag">GST Billing</span>
-            <span class="zr-date">August 20, 2026 · Updated <time datetime={updated}>{formatDate(updated)}</time></span>
+            <span class="zr-tag">Educational guide</span>
+            <span class="zr-date">August 20, 2026 · Updated <time datetime={updated}>{formatDate(updated)}</time> · ~8 min read</span>
           </div>
           <h1 class="zb-h1">GST Invoice for Restaurant and Dhaba in India — <span class="zb-hl">Step by Step Guide 2026</span></h1>
-        <p class="zb-lede">Restaurants under the regular GST scheme generally issue tax invoices, while composition taxpayers use bills of supply. This guide explains the main invoice fields and GST questions to verify before filing.</p>
+          <p class="zb-lede">Restaurants and dhabas under the regular GST scheme generally issue tax invoices, while composition taxpayers issue bills of supply. This educational reference walks through the main statutory fields, common mistakes and a sample 58mm receipt layout to review with your CA.</p>
         </div>
-        <MachineCard imgAlt="Zipla Billing Machine 58mm thermal printer that prints dhaba and restaurant GST bills" />
+        <MachineCard imgAlt="Zipla Billing Machine 58mm Bluetooth thermal printer for fast daily counter receipts and sales summaries" />
       </header>
 
       <div class="zb-wrap zr-body">
         <div class="zr-read">
-          <p>If your restaurant, dhaba, or food counter is registered under the regular GST scheme, invoice requirements apply to its taxable supplies. The exact document, fields, rate and tax treatment depend on the applicable GST rules and the facts of the business.</p>
-          <p>This guide gives general information about restaurant GST invoices. It does not determine your registration status, tax rate, eligibility or filing position.</p>
+          <p>If your restaurant, highway dhaba or food counter is registered under the regular GST scheme, invoice requirements apply to taxable supplies made by the business. The exact document title, fields, tax rate and treatment always depend on current GST provisions and the facts of your outlet.</p>
+          <p class="zi-qa"><strong>Disclaimer:</strong> This article provides general educational information on Indian restaurant and dhaba invoice formats. It does not determine your registration status, tax slab or filing position. Always verify tax applicability, invoice templates and return filing with a qualified Chartered Accountant (CA) or the official GST portal.</p>
 
-          <h2>Does Your Restaurant Need to Issue GST Invoices?</h2>
-          <p>Whether registration is required depends on aggregate turnover, the nature of supplies, the state, and applicable exemptions or notifications. Do not decide registration from a single threshold figure in this article; check the current GST rules for your circumstances.</p>
-          <p>If you are validly under the <strong>Composition Scheme</strong>, you generally issue a <strong>Bill of Supply</strong> instead of a Tax Invoice and cannot collect GST separately from customers. Composition eligibility, limits and tax treatment are subject to current rules and conditions.</p>
-          <p>If you are not required to register, the regular GST tax-invoice rules may not apply. Other conditions can affect registration obligations, so verify the current rules before relying on this position.</p>
+          <h2>Does Your Restaurant or Dhaba Need to Issue GST Invoices?</h2>
+          <p>Whether GST registration is required depends on aggregate turnover, nature of supplies, state thresholds and applicable exemptions or notifications. Do not make registration decisions from a single figure in an online blog; confirm your current status with a qualified tax adviser.</p>
+          <ul>
+            <li><strong>Regular scheme registered businesses:</strong> Generally issue a <strong>Tax Invoice</strong> showing supplier details, serial invoice number, taxable value and applicable tax components.</li>
+            <li><strong>Composition scheme taxpayers:</strong> Generally issue a <strong>Bill of Supply</strong> instead of a Tax Invoice and cannot collect GST separately from customers. Eligibility and limits remain subject to current rules.</li>
+            <li><strong>Unregistered small counters:</strong> Regular tax-invoice rules generally do not apply where registration is not required, though other conditions can affect obligation—always confirm before assuming exemption.</li>
+          </ul>
 
-          <h2>GST Rate for Restaurants and Dhabas in India</h2>
-          <p>GST rates for restaurant and dhaba supplies depend on the applicable service classification, premises status and other conditions. The current CBIC rate table lists restaurant service other than at specified premises at <strong>5%</strong>, subject to the stated ITC condition. For an intra-state supply at that rate, the split is generally <strong>2.5% CGST + 2.5% SGST</strong>.</p>
-          <p>The same CBIC table separately lists <strong>18%</strong> treatment for restaurant service at specified premises and other covered accommodation and food-service categories. It is not safe to reduce the 18% rule to only one hotel-room-tariff scenario.</p>
-          <p>For dhabas, do not assume one GST rate from the word “dhaba” alone. The applicable treatment depends on the supply, classification and conditions.</p>
-          <p><strong>Heading 9963</strong> appears in the CBIC service-rate table for accommodation, food and beverage services. Use the applicable HSN/SAC and invoice particulars required under the current GST rules for your supply; do not treat 9963 as a universal every-invoice rule.</p>
-          <p class="zi-qa">⚠️ GST rates and invoice requirements can change. Check the <a href="https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html" target="_blank" rel="noopener noreferrer">current CBIC rate table</a> and the <a href="https://cbic-gst.gov.in/hindi/CGST-bill-e.html" target="_blank" rel="noopener noreferrer">CGST Act</a> before filing or configuring tax rates. This article is general information, not tax or legal advice.</p>
+          <h2>General GST Basics for Restaurants and Dhabas in India</h2>
+          <p>In general Indian GST practice, restaurant and dhaba rates depend on service classification, premises status and stated input-tax-credit conditions. Historically, CBIC service-rate tables have listed standard non-specified restaurant services at 5% (typically split as 2.5% CGST + 2.5% SGST for intra-state supplies, subject to ITC conditions), alongside separate higher-rate treatment such as 18% for specified premises and covered accommodation-linked food services.</p>
+          <p>Do not assume a single flat rate simply because an outlet calls itself a “dhaba” or “family restaurant.” Applicable treatment depends on the supply, classification and current official notifications. Heading 9963 appears in the CBIC service-rate table for accommodation, food and beverage services; confirm the exact HSN/SAC particulars required for your outlet with your CA.</p>
+          <p>Always review the <a href="https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html" target="_blank" rel="noopener noreferrer">CBIC rate table</a> and the <a href="https://cbic-gst.gov.in/hindi/CGST-bill-e.html" target="_blank" rel="noopener noreferrer">CGST Act reference</a> (or ask your CA) before setting up tax rates or filing returns.</p>
 
-          <h2>Mandatory Fields in a Restaurant GST Invoice</h2>
-          <p>A tax invoice should include the applicable details required by the current GST invoice rules:</p>
+          <h2>Common Fields in a Restaurant Tax Invoice</h2>
+          <p>Under general Indian GST invoice rules, a regular-scheme tax invoice typically lists the following details (confirm mandatory particulars for your category with your CA):</p>
           <ol>
-            <li><strong>"TAX INVOICE" heading</strong> — Must appear clearly at the top of the document</li>
-            <li><strong>Supplier details</strong> — Your restaurant's legal name, registered address, and GSTIN</li>
-            <li><strong>Invoice number</strong> — Use a unique, consecutive serial number within the applicable series, as required by the current rules</li>
-            <li><strong>Invoice date</strong></li>
-            <li><strong>Customer details</strong> — Include the recipient’s name, address and GSTIN where required under the applicable invoice rules</li>
-            <li><strong>HSN/SAC details</strong> — Use the applicable code and required level of detail for the supply and taxpayer category</li>
-            <li><strong>Description of supply</strong> — Include the applicable description and other required supply details</li>
-            <li><strong>Taxable value</strong> — Total amount before GST is applied</li>
-            <li><strong>CGST and SGST amounts</strong> — Show the applicable intra-state tax split when that treatment applies</li>
-            <li><strong>IGST amount</strong> — Use the applicable inter-state treatment where it applies; do not assume one rate for every supply</li>
-            <li><strong>Total invoice amount</strong> — Taxable value plus GST</li>
-            <li><strong>Reverse-charge details</strong> — Include the applicable declaration where required by the current rules</li>
+            <li><strong>“TAX INVOICE” heading</strong> — Clearly shown at the top of the document.</li>
+            <li><strong>Supplier details</strong> — Legal business name, registered address and GSTIN.</li>
+            <li><strong>Invoice number</strong> — A unique, consecutive serial number within the applicable financial-year series.</li>
+            <li><strong>Invoice date</strong> — Date of issue for the transaction.</li>
+            <li><strong>Recipient details</strong> — Customer name, address and GSTIN where required under applicable rules.</li>
+            <li><strong>HSN/SAC code</strong> — The applicable code and required digit level for the supply and taxpayer category.</li>
+            <li><strong>Description of supply</strong> — Clear item names, quantities and unit values.</li>
+            <li><strong>Taxable value</strong> — Subtotal amount before tax is added.</li>
+            <li><strong>CGST and SGST amounts</strong> — Intra-state tax breakup where applicable.</li>
+            <li><strong>IGST amount</strong> — Inter-state tax treatment where applicable.</li>
+            <li><strong>Total invoice amount</strong> — Final payable total combining taxable value and applicable tax.</li>
+            <li><strong>Reverse-charge indicator</strong> — Included where required under current provisions.</li>
           </ol>
 
-          <h2 id="dhaba-bill-format">Dhaba Bill Format &amp; 58mm Thermal Receipt Sample</h2>
-          <p>Most dhabas print bills on a 58mm thermal roll. Below is a sample of a regular-scheme dhaba bill at 5% GST (2.5% CGST + 2.5% SGST, intra-state). The dhaba name, GSTIN and items are placeholders: replace them with your own details and the tax treatment that applies to you.</p>
-          <figure class="zi-receipt" aria-label="Sample 58mm dhaba GST bill">
-            <p class="zi-rc-c"><strong>TAX INVOICE</strong></p>
-            <p class="zi-rc-c">YOUR DHABA NAME</p>
-            <p class="zi-rc-c">Address, City, State</p>
-            <p class="zi-rc-c">GSTIN: your 15-digit GSTIN</p>
+          <h2 id="dhaba-bill-format">Illustrative Dhaba Tax Invoice Format (58mm Width)</h2>
+          <p>Many dhabas print compact customer bills on 58mm thermal paper rolls. Below is an <strong>illustrative educational sample</strong> showing how fields are commonly arranged on a regular-scheme intra-state bill (5% split as 2.5% CGST + 2.5% SGST). The business name, address and GSTIN below are purely placeholders—never copy sample identifiers onto live bills.</p>
+          <figure class="zi-receipt" aria-label="Illustrative 58mm dhaba tax invoice layout sample">
+            <p class="zi-rc-c"><strong>TAX INVOICE (SAMPLE)</strong></p>
+            <p class="zi-rc-c">Highway Dhaba (Sample)</p>
+            <p class="zi-rc-c">Sample Road, City, State</p>
+            <p class="zi-rc-c">GSTIN: 00XXXXX0000X0Z0</p>
             <div class="zi-rc-rule"></div>
             <div class="zi-rc-row"><span>Bill No: 0142</span><span>Table 4</span></div>
             <div class="zi-rc-row"><span>Date: DD-MM-YYYY</span><span>19:45</span></div>
@@ -148,72 +154,71 @@ const jsonLd = {
             <div class="zi-rc-row zi-rc-tot"><span>TOTAL</span><span>588.00</span></div>
             <div class="zi-rc-rule"></div>
             <div class="zi-rc-row"><span>Paid by</span><span>UPI</span></div>
-            <p class="zi-rc-c">Thank you, visit again</p>
+            <p class="zi-rc-c">Illustrative format only</p>
           </figure>
-          <h3>What changes for a composition or non-GST dhaba?</h3>
+          <h3>How the layout differs for composition or unregistered counters</h3>
           <ul>
-            <li><strong>Composition dhaba:</strong> print “BILL OF SUPPLY” instead of “TAX INVOICE”, add the line “Composition taxable person, not eligible to collect tax on supplies”, and leave out the CGST and SGST lines.</li>
-            <li><strong>Dhaba not registered under GST:</strong> do not print a GSTIN or tax lines. A plain bill with the items, total and payment mode is the usual format.</li>
-            <li><strong>Parcel orders:</strong> the same format works. Print “Parcel” where the table number goes.</li>
+            <li><strong>Composition scheme dhaba:</strong> Generally prints “BILL OF SUPPLY” instead of “TAX INVOICE,” carries the mandatory statement <em>“Composition taxable person, not eligible to collect tax on supplies,”</em> and omits separate CGST/SGST tax lines.</li>
+            <li><strong>Unregistered counter:</strong> Omits GSTIN and tax lines entirely, displaying a straightforward plain cash memo or receipt with items, total and payment mode.</li>
+            <li><strong>Takeaway / parcel orders:</strong> Replace the table number with “Parcel” or a token number so kitchen and pickup staff match bags quickly.</li>
           </ul>
-          <p>The <a href="/zipla-billing-machine/">Zipla Billing Machine</a> prints bills like this on its 58mm Bluetooth thermal receipt printer from an Android phone, using the business details and tax rates you configure. See how it fits a highway or city dhaba on the <a href="/dhaba-billing-software/">dhaba billing software</a> page.</p>
 
           <h2>Common GST Billing Mistakes Restaurants Make</h2>
-          <p>These errors are common in manual billing setups and create problems during GSTR-1 filing or GST audits:</p>
+          <p>Handwritten slips and ad-hoc templates often introduce avoidable errors before GSTR-1 reconciliation or accounting review:</p>
 
-          <div>
-            <h3>1. Duplicate invoice numbers</h3>
-            <p>Issuing the same invoice number twice can create reconciliation and record-keeping problems. A controlled numbering process or billing software can help reduce duplicate-number risk, but the business should still review its invoice sequence.</p>
-          </div>
+          <h3>1. Duplicate invoice numbers</h3>
+          <p>Issuing the same invoice number twice creates reconciliation problems for both the outlet and its accountant. A consistent sequential numbering routine should always be reviewed periodically.</p>
 
-          <div>
-            <h3>2. Writing "5% GST" without the CGST/SGST breakup</h3>
-            <p>Where an intra-state supply uses a split CGST/SGST treatment, the applicable tax components should be shown as required by the invoice rules. Do not assume that a single “GST” line is sufficient for every transaction.</p>
-          </div>
+          <h3>2. Showing one combined tax line instead of required breakup</h3>
+          <p>Where intra-state split rules apply, combining tax into a single vague “GST” line instead of separate CGST and SGST lines may not satisfy invoice format rules. Verify layout details with your CA.</p>
 
-          <div>
-            <h3>3. Missing customer GSTIN for business buyers</h3>
-            <p>When a registered business recipient needs an invoice, collect and show the recipient details required by the applicable invoice rules. Missing or incorrect details can affect the recipient’s ability to substantiate its tax position.</p>
-          </div>
+          <h3>3. Missing recipient GSTIN for business buyers</h3>
+          <p>When a registered corporate customer or transport company requests a B2B invoice, capture the required recipient name, address and GSTIN accurately at the time of billing rather than writing them in later by hand.</p>
 
-          <div>
-            <h3>4. SAC code missing from the invoice</h3>
-            <p>Many restaurants skip applicable HSN/SAC details on handwritten or basic printed bills. The required code and level of detail depend on the current invoice rules and the supply.</p>
-          </div>
+          <h3>4. Skipping applicable HSN/SAC details</h3>
+          <p>Handwritten bills frequently leave out SAC details altogether. Confirm which code and level of detail apply to your turnover bracket and supply category.</p>
 
-          <div>
-            <h3>5. Manual arithmetic errors</h3>
-            <p>Repeated manual tax calculations can increase the risk of rounding and multiplication mistakes. Review configured rates and invoice totals before filing returns.</p>
-          </div>
+          <h3>5. Manual arithmetic and rounding mistakes</h3>
+          <p>During busy lunch and dinner peaks, manual subtotal and tax multiplication errors add up quickly. Cross-check totals carefully at closing against actual Cash and UPI receipts.</p>
 
-          <h2>Composition Scheme Restaurants — What's Different</h2>
-          <p>If your restaurant operates under the Composition Scheme:</p>
+          <h2>Composition Scheme Restaurants — Key Differences</h2>
+          <p>Businesses registered under the Composition Scheme follow a distinct document format compared with regular-scheme taxpayers:</p>
           <ul>
-            <li>Issue a <strong>Bill of Supply</strong>, not a Tax Invoice</li>
-            <li>The bill must contain the mandatory text: <em>"Composition taxable person, not eligible to collect tax on supplies"</em></li>
-            <li>You cannot charge GST separately from the customer under the composition treatment</li>
-            <li>Your billing software should support a Composition mode that generates the correct bill format</li>
+            <li>Issue a <strong>Bill of Supply</strong>, not a Tax Invoice.</li>
+            <li>Include the required wording: <em>“Composition taxable person, not eligible to collect tax on supplies.”</em></li>
+            <li>Do not collect GST separately on top of the customer bill.</li>
+            <li>Keep clean daily sales records so periodic composition returns are easy for your CA to prepare.</li>
           </ul>
 
-          <h2>How Billing Software Handles GST Invoices</h2>
-          <p>Manual GST invoicing has several moving parts for a busy restaurant counter — maintaining sequential numbers, applying the configured tax treatment, and including the required invoice details. A controlled billing workflow can help reduce avoidable manual errors.</p>
-          <p>Billing software may help with the following workflow tasks when correctly configured:</p>
+          <h2>What to Keep Ready for Your CA Every Month</h2>
+          <p>Regardless of your registration category, accountants appreciate organized daily summaries rather than loose paper pads:</p>
           <ul>
-            <li>Your GSTIN and business details are entered once and appear on every invoice automatically</li>
-            <li>Configured CGST/SGST values can be calculated consistently — the business remains responsible for the tax setup</li>
-            <li>Invoice numbering can be controlled and auto-incremented — the sequence should still be reviewed</li>
-            <li>The document heading and invoice fields can be standardised for the configured transaction type</li>
-            <li>Recipient GSTIN and details can be captured at billing time where required</li>
-            <li>Bills can be printed on Bluetooth thermal paper or shared with customers on WhatsApp</li>
+            <li>Daily order count and gross counter revenue split clearly by Cash and UPI</li>
+            <li>Separate visibility for dine-in, takeaway and direct home orders</li>
+            <li>Notes on voids, cancelled items or manual discounts issued during the shift</li>
+            <li>Consistent date-wise records archived safely for the required retention window</li>
           </ul>
-          <p><a href="/restaurant-pos-software/">Zipla Billing Machine</a> is presented as a billing workflow for <a href="/dhaba-billing-software/">dhabas</a>, restaurants, <a href="/cafe-pos-software/">cafes</a>, and <a href="/qsr-billing-software/">QSR counters</a>. Before using any software-generated invoice for filing or claiming tax treatment, confirm the business configuration and required invoice details against the current GST rules.</p>
+
+          <h2>Fast Counter Receipts &amp; Day-Close Summaries with {PRODUCT_NAME}</h2>
+          <p><strong>{PRODUCT_NAME}</strong> is built for fast daily counter billing—it is <strong>not statutory tax-filing software</strong>. Instead, it gives small restaurants and dhabas a clean 58mm thermal receipt flow and organized day-close Cash and UPI sales totals that you can hand directly to your CA or accountant.</p>
+          <figure class="zb-fig">
+            <img src="/workflows/day-close-report-screen.webp" alt="Zipla Billing Software day-close report showing orders, revenue, Cash and UPI totals for accountant review" width="994" height="631" loading="lazy" decoding="async" />
+            <figcaption>Example day-close summary screen showing daily orders, revenue breakdown and Cash/UPI totals ready to share with your CA or accountant.</figcaption>
+          </figure>
+          <p>For <strong>{HERO_BUNDLE.priceText} all-inclusive</strong> ({HERO_BUNDLE.underPerDayText}, {HERO_BUNDLE.perMonthText}/month across 450 days), you receive the 58mm Bluetooth thermal receipt printer (permanent ownership, 2–3s receipt print, 5–6s full order, manual tear bar, 6–8h battery backup) plus <strong>15 months</strong> of Zipla Billing Software (1 year + 3 months extra) running on an Android phone (~10-minute setup, guided online setup included).</p>
+          <ul>
+            <li><strong>₹0 extra add-ons included:</strong> Table QR digital menu, Home QR ordering website (0% commission + live order status), Kitchen Screen sync, inventory tracking and 3 separate PINs.</li>
+            <li><strong>Predictable optional renewal:</strong> After Month 15, renew at {RENEWAL_TERMS} (all-inclusive, zero add-on fees); the printer always stays yours.</li>
+            <li><strong>Delivery &amp; warranty:</strong> Free pan-India shipping (24–48 working hours dispatch, 3–4 working days typical delivery) and a 1-year hardware warranty. Read our <a href="/shipping-policy/">Shipping Policy</a> and <a href="/refund-policy/">Refund Policy</a>.</li>
+          </ul>
+          <p>If your dhaba or restaurant needs statutory tax-filing software or formal return preparation, confirm that requirement separately with your CA before purchasing. To see how fast mobile billing fits your counter, visit <a href="/dhaba-billing-software/">Dhaba Billing Software</a>, <a href="/restaurant-pos-software/">Restaurant Billing Software</a>, <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a>, and <a href="/pricing/">Pricing</a>.</p>
 
           <h2>Frequently Asked Questions</h2>
           <FaqList faqs={gstFaqs} heading="h3" />
 
           <div>
             <h2>Related Guides</h2>
-            <p>Zipla Billing Machine billing guides for Indian food businesses: <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>, <a href="/restaurant-pos-software/">Restaurant Billing Software</a>, <a href="/dhaba-billing-software/">Dhaba Billing Software</a>, <a href="/cafe-pos-software/">Cafe Billing Software</a>, <a href="/qsr-billing-software/">QSR Billing Software</a>, <a href="/bakery-billing-software/">Bakery Billing Software</a>.</p>
+            <p>Explore more guides for Indian food counters: <a href="/blog/restaurant-pos-software-price-india/">restaurant software price guide</a>, <a href="/blog/restaurant-pos-software-checklist/">buyer checklist before switching</a>, <a href="/blog/restaurant-pos-vs-billing-software/">POS vs billing software comparison</a>, <a href="/dhaba-billing-software/">Dhaba Billing Software</a>, <a href="/restaurant-pos-software/">Restaurant Billing Software</a>, <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a>, and <a href="/pricing/">Pricing</a>.</p>
           </div>
         </div>
       </div>
@@ -221,13 +226,11 @@ const jsonLd = {
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
           <div class="zb-demo-l">
-            <h2 class="zb-demo-h">GST Invoice Workflows for Your Restaurant</h2>
-            <p class="zb-demo-p">Zipla Billing Machine is designed to support configured invoice workflows with business details, tax fields and invoice numbering. Verify your tax configuration and invoice output against the current GST requirements. 3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY_SHORT}.</p>
+            <h2 class="zb-demo-h">Speed Up Daily Counter Billing for {HERO_BUNDLE.priceText}</h2>
+            <p class="zb-demo-p">58mm Bluetooth thermal printer + 15 months software ({HERO_BUNDLE.underPerDayText}) with clean day-close Cash and UPI summaries to share with your CA. {PAYMENT_POLICY_SHORT}. {NO_HARDWARE_TRIAL}</p>
           </div>
           <div class="zb-demo-r">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-            ))}
+            <a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href={RAZORPAY_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" aria-label={HERO_BUNDLE.buyAria} {...buyAttrs(HERO_BUNDLE, 'final_cta')}>{HERO_BUNDLE.buyLabel}</a>
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
           </div>
         </div>

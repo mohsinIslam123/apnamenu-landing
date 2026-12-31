@@ -4,7 +4,11 @@ import Header from '../../components/Header.jsx';
 import Footer from '../../components/Footer.jsx';
 import MachineCard from '../../components/MachineCard.jsx';
 import FaqList from '../../components/FaqList.jsx';
-import { buyAttrs, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, RENEWAL, OFFLINE_NOTE, PRINTER_BUNDLED, PAYMENT_POLICY_SHORT, ASK_WHATSAPP_URL } from '../../lib/offer.js';
+import {
+  buyAttrs, PRODUCT_NAME, HERO_BUNDLE, RENEWAL, RENEWAL_TERMS, RENEWAL_POLICY,
+  NO_HARDWARE_TRIAL, OFFLINE_NOTE, IPHONE_NOTE, PAYMENT_POLICY_SHORT,
+  RAZORPAY_CHECKOUT_URL, ASK_WHATSAPP_URL,
+} from '../../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, ORG_ID } from '../../lib/seo.js';
 import '../../index.css';
 import '../../styles/machine.css';
@@ -15,16 +19,33 @@ import '../../styles/reading.css';
 
 const title = 'Restaurant POS vs Billing Software for Small Counters';
 const headline = 'Restaurant POS vs Billing Software in India: What Is the Difference?';
-const description = `Restaurant POS vs billing software for Indian food counters: a desktop counter system vs a ${BUNDLE_1Y.priceText} Zipla Billing Machine that bills from a phone.`;
+const description = 'Restaurant POS vs billing software in India: compare multi-terminal POS setups with Zipla Billing Machine at ₹4,999 for 15 months (Under ₹12/day).';
 const path = '/blog/restaurant-pos-vs-billing-software/';
 const canonical = `https://zipla.in${path}`;
 const published = '2026-09-22';
 const updated = pageDate(path);
 
 const faqs = [
-  { question: 'What is the difference between billing software and a restaurant POS?', answer: 'Billing software mainly focuses on creating bills and recording payments. A restaurant POS can connect billing with menu setup, order flow, kitchen handoff, QR ordering and owner review, depending on the product.' },
-  { question: 'Does every restaurant need KDS or QR ordering?', answer: 'No. A counter-only outlet may begin with billing and payment tracking. KDS or QR ordering is relevant when the outlet’s actual service flow needs a kitchen queue or customer-led ordering.' },
-  { question: 'Is Zipla Billing Machine a restaurant POS or billing software?', answer: `Zipla Billing Machine is a billing machine for Indian food businesses: a ${PRINTER_BUNDLED} with billing software that also covers common restaurant POS workflows. Billing is the primary workflow, with QR ordering, KDS/KOT, printing and day-close review supporting different outlet needs. It comes as a 3-Year Bundle (${BUNDLE_3Y.priceText}) or a 1-Year Bundle (${BUNDLE_1Y.priceText}).` },
+  {
+    question: 'What is the difference between billing software and a restaurant POS?',
+    answer: 'Billing software focuses on ringing up items, printing receipts and recording payments. A restaurant POS usually connects billing with broader outlet workflows such as table management, online ordering, kitchen routing, staff controls and reporting across terminals.',
+  },
+  {
+    question: 'Does every small food counter need a desktop POS system?',
+    answer: 'No. Multi-terminal desktop POS systems make sense for large dine-in venues with wired counter setups and dedicated billing desks. Most compact Indian counters, QSRs, cafes, bakeries and dhabas operate faster on a smartphone paired with a 58mm Bluetooth thermal printer.',
+  },
+  {
+    question: 'What is included with Zipla Billing Machine for ₹4,999?',
+    answer: `For ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}, ${HERO_BUNDLE.perMonthText}/month across 450 days), you get the 58mm Bluetooth thermal receipt printer (permanent ownership) plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software. Table QR digital menu, Home QR ordering website (0% commission + live order status), Kitchen Screen sync, inventory tracking and 3 separate PINs are included at ₹0 extra. Guided online setup and free pan-India shipping are also included. ${NO_HARDWARE_TRIAL}`,
+  },
+  {
+    question: 'How does offline billing work on Zipla Billing Machine?',
+    answer: OFFLINE_NOTE,
+  },
+  {
+    question: 'What happens after the first 15 months?',
+    answer: `${RENEWAL_POLICY} You keep the 58mm Bluetooth thermal printer permanently whether or not you renew. Choosing the ₹9,999 three-year renewal pack instead of three separate annual renewals (3 × ₹3,999 = ₹11,997) lowers your renewal cost by ₹1,998.`,
+  },
 ];
 
 const jsonLd = {
@@ -32,7 +53,20 @@ const jsonLd = {
   '@graph': [
     webPageNode({ path, name: title, description }),
     breadcrumbNode(path, [['Blog', '/blog/'], ['Restaurant POS vs Billing Software', path]]),
-    { '@type': 'Article', '@id': `${canonical}#article`, headline, description, url: canonical, mainEntityOfPage: { '@id': canonical }, image: 'https://zipla.in/images/hero-printer-billing-machine.webp', datePublished: published, dateModified: updated, author: { '@id': ORG_ID }, publisher: { '@id': ORG_ID }, inLanguage: 'en-IN' },
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#article`,
+      headline,
+      description,
+      url: canonical,
+      mainEntityOfPage: { '@id': canonical },
+      image: 'https://zipla.in/images/hero-printer-billing-machine.webp',
+      datePublished: published,
+      dateModified: updated,
+      author: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+      inLanguage: 'en-IN',
+    },
     faqNode(path, faqs),
   ],
 };
@@ -41,79 +75,230 @@ const jsonLd = {
 <Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd} ogType="article" publishedTime={published}>
   <Header />
   <main class="zb-page">
-    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a><span aria-hidden="true">›</span><span>POS vs Billing Software</span></nav>
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">›</span>
+      <a href="/blog/">Blog</a>
+      <span aria-hidden="true">›</span>
+      <span>POS vs Billing Software</span>
+    </nav>
 
     <article>
       <header class="zb-wrap zm-hero-m zr-hero">
         <div class="zm-hero-top">
-          <p class="zr-meta"><span class="zr-tag">Comparison guide</span></p>
+          <p class="zr-meta"><span class="zr-tag">Comparison guide</span><span class="zr-date">~8 min read</span></p>
           <h1 class="zb-h1">Restaurant POS vs Billing Software in India: <span class="zb-hl">What Is the Difference?</span></h1>
-        <p class="zb-lede"><strong>Short answer:</strong> Billing software focuses mainly on creating invoices and recording payments. A restaurant POS can connect billing with menu setup, order flow, kitchen handoff, QR ordering and daily review. The right choice depends on what your team actually needs during service.</p>
-        <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time> · A practical guide for Indian food businesses.</p>
+          <p class="zb-lede"><strong>Short answer:</strong> Simple billing software handles fast item selection, receipt printing and payment tracking at the counter. A full restaurant POS adds multi-terminal coordination, wider table workflows and heavier desktop hardware. For most compact Indian food counters, <strong>{PRODUCT_NAME}</strong> covers everyday billing, QR ordering and kitchen handoff from an Android phone for <strong>{HERO_BUNDLE.priceText} all-inclusive (15 months)</strong>.</p>
+          <p class="zi-dateline"><strong>Last reviewed:</strong> <time datetime={updated}>{formatDate(updated)}</time> · A practical buyer guide for Indian food businesses.</p>
         </div>
-        <MachineCard imgAlt="Zipla Billing Machine 58mm thermal printer, a small-counter alternative to a desktop billing computer" />
+        <MachineCard imgAlt="Zipla Billing Machine 58mm Bluetooth thermal printer, a compact mobile alternative to a desktop POS computer" />
       </header>
 
       <div class="zb-wrap zr-body">
         <div class="zr-read">
-        <p>The words “restaurant POS” and “billing software” are often used together, but they do not always describe the same workflow. A small counter may only need quick bills and payment marking. A table-service restaurant may also need order movement, kitchen visibility and owner review.</p>
-        <p>That does not mean every outlet needs the biggest feature list. Choose the smallest system that handles the work your team performs reliably.</p>
+          <p>The phrases “restaurant POS” and “billing software” are used interchangeably in sales calls, yet they often describe very different setups, desk footprints and yearly budgets. A busy neighbourhood chai counter, momo stall, sweet shop or takeaway kitchen rarely needs a bulky computer terminal designed for a multi-floor fine-dining venue.</p>
+          <p>Choosing well is not about picking the longest feature brochure. It is about matching the tool to your actual rush-hour workflow, your available counter space and your predictable multi-year cost.</p>
 
-        <h2>What does billing software usually do?</h2>
-        <p>Billing software is centred on the customer transaction. Typical questions include:</p>
-        <ul>
-          <li>Can staff select menu items and create a bill?</li>
-          <li>Can the business configure GST invoice details?</li>
-          <li>Can staff mark cash, UPI or card payment?</li>
-          <li>Can the bill be printed or shared with the customer?</li>
-        </ul>
-        <p>This can be enough for a counter-led outlet with a simple service flow. The decision should be based on the outlet’s real menu and billing routine, not on a generic label.</p>
+          <h2>What does simple billing software usually do?</h2>
+          <p>Billing software centres on completing each customer transaction accurately and quickly. Typical market questions when evaluating a billing-first setup include:</p>
+          <ul>
+            <li>Can counter staff tap items and print a receipt in a few seconds during peak hours?</li>
+            <li>Does it track Cash and UPI split payments cleanly inside each bill?</li>
+            <li>Can the owner check daily revenue totals and item counts at closing?</li>
+            <li>Can the business add required invoice particulars for its own accounting process?</li>
+          </ul>
+          <p>For takeaway counters, snack kiosks and small family-run eateries, a fast billing-first setup avoids unnecessary screens and keeps onboarding short for new staff.</p>
 
-        <h2>What does a restaurant POS add?</h2>
-        <p>A restaurant POS usually treats billing as one part of a wider service workflow. Depending on the product, that can include menu management, table orders, customer-led QR orders, kitchen handoff, inventory, staff roles, printing, sales analytics and day-close review.</p>
-        <p>For example, a restaurant with table service may need a way to move an order from the table to the kitchen before the final bill. A QSR may need a counter-first workflow with a visible kitchen queue. A bakery or sweet shop may need weight, piece and fixed-price items in the same transaction.</p>
+          <h2>What does a full restaurant POS system add?</h2>
+          <p>In the broader Indian market, a full restaurant POS treats billing as one module inside a wider multi-terminal operation. Depending on whether it is a desktop POS or cloud POS platform, it may bundle:</p>
+          <ul>
+            <li>Floor maps, multi-station table transfers and waiter handheld terminals</li>
+            <li>Dedicated kitchen display modules or multiple wired kitchen printers</li>
+            <li>Complex shift permissions, multi-outlet central control and advanced purchasing</li>
+            <li>Third-party aggregator connectors, loyalty suites or paid add-on ordering websites</li>
+          </ul>
+          <p>Those capabilities are genuinely useful when a large restaurant runs separate floors, dedicated cashiers, floor captains and back-office managers. The downside for smaller outlets is upfront hardware expense, desk space, longer staff training and stacked annual add-on charges.</p>
 
-        <h2>Billing software vs restaurant POS: a practical comparison</h2>
-        <div class="zb-table-wrap"><table class="zb-wf zb-wf--3"><thead><tr><th scope="col">Business need</th><th scope="col">Billing-first setup</th><th scope="col">Restaurant POS workflow</th></tr></thead><tbody>
-          <tr><th scope="row">Counter bill</th><td>Create the customer invoice and record payment.</td><td>Create the invoice inside the wider menu and service workflow.</td></tr>
-          <tr><th scope="row">Table service</th><td>May require separate order notes or manual handoff.</td><td>Can connect table ordering with billing when the product supports it.</td></tr>
-          <tr><th scope="row">Kitchen handoff</th><td>May rely on paper notes or a separate process.</td><td>Can use KDS or KOT workflows when the outlet needs a kitchen queue.</td></tr>
-          <tr><th scope="row">Bakery or sweet counter</th><td>Must be checked for weight, piece and fixed-price support.</td><td>Can be useful when mixed item types need one counter workflow.</td></tr>
-          <tr><th scope="row">Owner review</th><td>May stop at transaction records.</td><td>Can include sales analytics and day-close reports when available.</td></tr>
-        </tbody></table></div>
-        <h2>Desktop counter system vs a billing machine: space and money</h2>
-        <p>Many small Indian food counters, such as a chai stall, a momo or chaat counter, a dhaba or a mithai shop, do not have room for a computer table. Here is how a traditional computer billing setup compares with a Simple Billing System like the <a href="/zipla-billing-machine/">Zipla Billing Machine</a>.</p>
-        <div class="zb-table-wrap"><table class="zb-wf zb-wf--3"><caption class="zi-caption">Traditional computer billing setup compared with the Zipla Billing Machine</caption><thead><tr><th scope="col">Point</th><th scope="col">Traditional computer billing setup</th><th scope="col">Zipla Billing Machine</th></tr></thead><tbody>
-          <tr><th scope="row">On the counter</th><td>Desktop PC, monitor, keyboard and a receipt printer</td><td>A compact, portable 58mm Bluetooth thermal printer and your Android phone</td></tr>
-          <tr><th scope="row">Computer needed</th><td>Yes</td><td>No. Bills are made on the phone.</td></tr>
-          <tr><th scope="row">What you pay</th><td>Computer, printer and software licence, bought separately. Price depends on the seller.</td><td>{BUNDLE_1Y.priceText} for the printer and 12 months of software ({BUNDLE_1Y.underPerDayText}), then {RENEWAL.perYear}</td></tr>
-          <tr><th scope="row">Power cut</th><td>Needs mains power or a UPS</td><td>Printer runs on its battery; the phone runs on its own battery</td></tr>
-          <tr><th scope="row">Ink</th><td>Depends on the printer</td><td>None. Only 58mm thermal paper rolls.</td></tr>
-          <tr><th scope="row">Better fit</th><td>Very busy counters that need a big screen and long reports</td><td>Small counters, parcel counters and outlets with little space</td></tr>
-        </tbody></table></div>
-        <p>Check the full cost, including the 3-Year Bundle at {BUNDLE_3Y.priceText}, on the <a href="/pricing/">Zipla Billing Machine price page</a>.</p>
+          <h2>Market comparison: billing-first vs full restaurant POS</h2>
+          <p>Before comparing specific brands, map the general market differences across core operational needs:</p>
+          <div class="zb-table-wrap">
+            <table class="zb-wf zb-wf--3">
+              <caption class="zi-caption">General Indian market comparison: billing-first software vs full restaurant POS</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Business need</th>
+                  <th scope="col">Billing-first setup</th>
+                  <th scope="col">Full restaurant POS setup</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Counter bill &amp; receipt</th>
+                  <td>Fast item selection, thermal receipt printing and Cash/UPI payment tracking.</td>
+                  <td>Invoice generation integrated with broader floor and terminal workflows.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dine-in table flow</th>
+                  <td>Works with simple table numbers or token queues.</td>
+                  <td>Adds visual floor plans, split checks and multi-station order handoff.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Kitchen handoff</th>
+                  <td>Verbal callouts, paper slips or basic synced prep view depending on the tool.</td>
+                  <td>Multi-zone routing across separate kitchen stations and display hardware.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Counter hardware</th>
+                  <td>Usually a phone or tablet plus one compact thermal printer.</td>
+                  <td>Often a PC, monitor, keyboard, UPS, LAN cabling and multiple printers.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Annual budget</th>
+                  <td>Low fixed bundle or flat yearly license with minimal add-ons.</td>
+                  <td>Higher upfront hardware plus recurring per-terminal or module renewals.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-        <h2>Where does Zipla Billing Machine fit?</h2>
-        <p>Zipla Billing Machine is a billing machine for Indian restaurants, cafés, QSRs, bakeries, sweet shops and dhabas: a 58mm Bluetooth thermal printer with billing software that also covers common restaurant POS workflows. It comes as a 3-Year Bundle ({BUNDLE_3Y.priceText}) or a 1-Year Bundle ({BUNDLE_1Y.priceText}); see the <a href="/zipla-billing-machine/">Zipla Billing Machine bundle comparison</a>. Counter billing and configured GST invoices are the primary foundation. Depending on the outlet’s workflow, the Complete plan software also covers payment tracking, inventory with low-stock alerts, staff roles, table QR ordering, Customer QR Home Ordering, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</p>
-        <p>Table QR ordering is for a dine-in table flow. Customer QR Home Ordering is a separate path where a customer can enter contact and delivery details and track the order status. Do not treat these as the same use case.</p>
-        <p>Connectivity also matters: {OFFLINE_NOTE} Read the <a href="/restaurant-pos-software/">restaurant billing software page</a> and <a href="/faq/">full FAQ</a> for the product-specific details.</p>
+          <h2>Desktop POS system vs {PRODUCT_NAME}: real counter trade-offs</h2>
+          <p>Many Indian restaurants, cafes, QSRs, bakeries, sweet shops and dhabas operate on narrow counters with frequent power flickers and limited room for a monitor or CPU. Here is an honest side-by-side comparison between a traditional desktop POS desk and the mobile-first <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a>:</p>
+          <div class="zb-table-wrap">
+            <table class="zb-wf zb-wf--3">
+              <caption class="zi-caption">Traditional desktop POS setup compared with Zipla Billing Machine</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Comparison point</th>
+                  <th scope="col">Traditional desktop POS</th>
+                  <th scope="col">Zipla Billing Machine</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Counter footprint</th>
+                  <td>Desktop PC, monitor, keyboard, mouse, cabling and printer</td>
+                  <td>Compact 58mm Bluetooth thermal printer + your Android phone (permanent ownership)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Setup &amp; training</th>
+                  <td>Technician install, cabling and longer staff onboarding</td>
+                  <td>~10-minute setup with guided online setup included; no PC or long training needed</td>
+                </tr>
+                <tr>
+                  <th scope="row">Upfront cost</th>
+                  <td>Hardware and software often quoted separately (typically ₹15,000–₹35,000+ indicative)</td>
+                  <td><strong>{HERO_BUNDLE.priceText} all-inclusive</strong> for <strong>15 months</strong> (1 year + 3 months extra · {HERO_BUNDLE.underPerDayText})</td>
+                </tr>
+                <tr>
+                  <th scope="row">Renewal pricing</th>
+                  <td>Often separate yearly charges for core app, QR menu and ordering modules</td>
+                  <td><strong>{RENEWAL_TERMS}</strong>, all-inclusive (₹0 extra add-on fees)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Speed &amp; power cuts</th>
+                  <td>Needs mains power or UPS backup to stay online</td>
+                  <td>2–3s receipt print (5–6s full order), manual tear bar, 6–8h battery backup</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ink &amp; supplies</th>
+                  <td>Varies by printer model</td>
+                  <td>No ink or cartridges — uses 58mm thermal paper rolls only</td>
+                </tr>
+                <tr>
+                  <th scope="row">QR &amp; kitchen tools</th>
+                  <td>Frequently sold as paid add-ons or commission-based ordering</td>
+                  <td>Table QR digital menu, Home QR website (0% commission + live order status), Kitchen Screen sync, inventory &amp; 3 separate PINs included</td>
+                </tr>
+                <tr>
+                  <th scope="row">Offline limits</th>
+                  <td>Depends on local server vs cloud architecture</td>
+                  <td>Bills create offline after menu load; UPI/online payments need internet; full multi-device offline sync is not included</td>
+                </tr>
+                <tr>
+                  <th scope="row">Best fit</th>
+                  <td>Large multi-floor venues needing wired multi-terminal stations</td>
+                  <td>Compact restaurants, cafes, QSRs, bakeries, sweet shops &amp; dhabas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Review exact dispatch, delivery and hardware protection details on our <a href="/shipping-policy/">Shipping Policy</a> and <a href="/refund-policy/">Refund Policy</a> before ordering. Every bundle includes a 1-year hardware warranty and free pan-India shipping (dispatched in 24–48 working hours, typical delivery in 3–4 working days).</p>
 
-        <h2>Which option should you choose?</h2>
-        <h3>Choose billing-first when:</h3><p>Your outlet mainly needs menu selection, GST invoices, payment marking and bill delivery from a counter.</p>
-        <h3>Evaluate a restaurant POS when:</h3><p>Your team needs billing connected with table orders, QR ordering, kitchen handoff, printing, staff roles, inventory or day-close review.</p>
-        <h3>Check before you decide:</h3><p>Write down your own menu, one realistic customer bill and the payment modes you take. Then check the extra workflow only when it is relevant to your outlet.</p>
-        <h2>Frequently asked questions</h2>
+          <h2>Exact multi-year cost of {PRODUCT_NAME}</h2>
+          <p>Transparent math makes comparison easy. Because you own the 58mm Bluetooth thermal printer permanently from day one, future software renewals remain optional and predictable:</p>
+          <div class="zr-fact">
+            <strong>Initial 15-Month Bundle: {HERO_BUNDLE.priceText} ({HERO_BUNDLE.underPerDayText})</strong>
+            <span>{HERO_BUNDLE.perMonthText}/month · {HERO_BUNDLE.perDayText}/day (450 days) · 58mm Bluetooth thermal printer included</span>
+            <span>Optional renewal after Month 15: {RENEWAL_TERMS} (Billing + Table QR + Home QR + Kitchen Screen, ₹0 add-on fees)</span>
+          </div>
+          <div class="zb-table-wrap">
+            <table class="zb-wf zb-wf--3">
+              <caption class="zi-caption">Exact cumulative cost by total months covered (printer owned permanently)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Total months covered</th>
+                  <th scope="col">Cumulative total</th>
+                  <th scope="col">Effective average</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">15 months (Initial bundle)</th>
+                  <td><strong>₹4,999</strong></td>
+                  <td>₹333.27/month · ₹11.11/day (Under ₹12/day)</td>
+                </tr>
+                <tr>
+                  <th scope="row">27 months (15m + 1 annual renewal)</th>
+                  <td>₹4,999 + ₹3,999 = <strong>₹8,998</strong></td>
+                  <td>₹333.26/month</td>
+                </tr>
+                <tr>
+                  <th scope="row">39 months (15m + 2 annual renewals)</th>
+                  <td>₹4,999 + ₹3,999 + ₹3,999 = <strong>₹12,997</strong></td>
+                  <td>₹333.26/month</td>
+                </tr>
+                <tr>
+                  <th scope="row">51 months (15m + 3-year renewal pack)</th>
+                  <td>₹4,999 + ₹9,999 = <strong>₹14,998</strong></td>
+                  <td>₹294.08/month · ₹9.80/day (Under ₹10/day)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Opting for the {RENEWAL.perThreeYears} renewal pack saves <strong>₹1,998</strong> compared with three separate annual renewals (3 × ₹3,999 = ₹11,997). Check the full breakdown on the <a href="/pricing/">Zipla Billing Machine pricing page</a>.</p>
+
+          <h2>Where {PRODUCT_NAME} fits best</h2>
+          <p>{PRODUCT_NAME} bridges the gap between basic receipt tools and heavy desktop setups by keeping daily billing fast and mobile-first on Android smartphones and tablets—available as the official Android app (Zipla POS) on <a href="https://play.google.com/store/apps/details?id=in.zipla.pos" target="_blank" rel="noopener noreferrer">Google Play</a>. Note: {IPHONE_NOTE}</p>
+          <ul>
+            <li><strong>Table QR digital menu:</strong> Seated diners scan at the table to browse and place orders directly.</li>
+            <li><strong>Home QR ordering website:</strong> Regular takeaway and local delivery customers order directly with 0% commission and live order status.</li>
+            <li><strong>Kitchen Screen sync &amp; inventory:</strong> Orders move smoothly to the prep area while stock counts stay visible at ₹0 extra.</li>
+            <li><strong>Cash and UPI split tracking:</strong> Record partial Cash and UPI payments accurately inside each bill for clean day-close totals.</li>
+            <li><strong>3 separate PINs:</strong> Simple access separation between owner reporting and counter billing.</li>
+          </ul>
+          <p>Connectivity note: {OFFLINE_NOTE}</p>
+
+          <h2>Which option should you pick for your counter?</h2>
+          <h3>Pick a traditional desktop POS when:</h3>
+          <p>You run a large multi-floor restaurant with wired LAN stations, multiple simultaneous cashier desks, dedicated IT support and a budget for separate hardware, monitors and annual module fees.</p>
+          <h3>Pick {PRODUCT_NAME} when:</h3>
+          <p>You want fast counter billing on an Android phone, a 58mm Bluetooth thermal printer you own permanently, ~10-minute setup, Cash and UPI split tracking, Table QR + Home QR ordering (0% commission), Kitchen Screen sync and clear pricing at {HERO_BUNDLE.priceText} for 15 months.</p>
+          <h3>Before buying any system:</h3>
+          <p>Test one realistic rush-hour bill, verify exact receipt speed in seconds, confirm offline limits in plain writing and add up total cost over 27 to 51 months including renewals and hardware. Compare next on the <a href="/restaurant-pos-software/">restaurant billing software page</a>, the <a href="/restaurant-billing-machine/">restaurant billing machine page</a>, the <a href="/blog/restaurant-pos-software-price-india/">restaurant software price guide</a>, our <a href="/blog/restaurant-pos-software-checklist/">buyer checklist</a>, the <a href="/blog/restaurant-dhaba-gst-invoice-guide-2026/">restaurant &amp; dhaba GST invoice guide</a>, the <a href="/blog/sweet-shop-bill-format-receipt-sample/">sweet shop receipt sample guide</a>, and the <a href="/faq/">full FAQ</a>.</p>
+
+          <h2>Frequently asked questions</h2>
           <FaqList faqs={faqs} heading="h3" />
         </div>
       </div>
 
       <section class="ink zb-ink">
         <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy a Zipla Billing Machine online</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY_SHORT}.</p></div>
+          <div class="zb-demo-l">
+            <h2 class="zb-demo-h">Order {PRODUCT_NAME} online for {HERO_BUNDLE.priceText}</h2>
+            <p class="zb-demo-p">58mm Bluetooth thermal printer + 15 months software ({HERO_BUNDLE.underPerDayText}). Optional renewal {RENEWAL_TERMS}. {PAYMENT_POLICY_SHORT}.</p>
+          </div>
           <div class="zb-demo-r">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-            ))}
+            <a class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide" href={RAZORPAY_CHECKOUT_URL} target="_blank" rel="noopener noreferrer" aria-label={HERO_BUNDLE.buyAria} {...buyAttrs(HERO_BUNDLE, 'final_cta')}>{HERO_BUNDLE.buyLabel}</a>
             <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
           </div>
         </div>
