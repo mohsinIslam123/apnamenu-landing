@@ -4,29 +4,61 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, OFFLINE_ANSWER, DEVICE_ANSWER, TRIAL_ANSWER,
-  PAYMENT_POLICY, TRIAL_SCOPE_NOTE, RENEWAL,
+import {
+  buyAttrs,
+  PRODUCT_NAME,
+  HERO_BUNDLE,
+  RAZORPAY_CHECKOUT_URL,
+  RENEWAL_TERMS,
+  RENEWAL_POLICY,
+  DELIVERY_POLICY,
+  IPHONE_NOTE,
+  NO_HARDWARE_TRIAL,
+  PAYMENT_POLICY,
+  OFFLINE_ANSWER,
+  ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/business.css';
 
-const title = 'Dhaba Billing Software India: GST Bills & Day Close | Zipla';
-const description = `Dhaba billing machine + software: GST bills and day close for owner-led eateries. 3-Year Bundle ${BUNDLE_3Y.priceText} or 1-Year ${BUNDLE_1Y.priceText} with a 58mm Bluetooth printer.`;
 const path = '/dhaba-billing-software/';
 const canonical = `https://zipla.in${path}`;
+const title = `Dhaba Billing Software — Offline Mobile Billing ${HERO_BUNDLE.priceText}`;
+const description = `Offline dhaba billing software for Android phones: 2–3s receipts, Cash & UPI split, Kitchen Screen sync & 3 PINs. ${HERO_BUNDLE.priceText} for 15 months (${HERO_BUNDLE.underPerDayText}).`;
+
+const SETUP_LOCAL = 'Guided online setup included';
+const WARRANTY_LOCAL = '1-year hardware warranty covering manufacturing defects, with repair support. Physical, water, and burn damage are not covered.';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.zipla.pos';
+
 const faqs = [
-  { question: 'What is dhaba billing software?', answer: 'Dhaba billing software is a billing workflow for recording customer orders and bills, marking payment modes and reviewing the operating day. Zipla Billing Machine brings counter billing, GST invoices and payment tracking into one system.' },
-  { question: 'Who should use Zipla Billing Machine for a dhaba?', answer: 'Zipla Billing Machine is suitable for Indian highway dhabas, neighbourhood dhabas, roadside eateries and owner-led food counters. Choose the workflow around whether you need billing only or also need a kitchen order queue.' },
-  { question: 'What does the Complete plan include for a dhaba?', answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, GST invoices, inventory with low-stock alerts, cash/UPI/card payment tracking, staff roles, Kitchen Display System, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.' },
-  { question: 'Can Zipla Billing Machine be used on an Android phone, tablet or Windows PC?', answer: DEVICE_ANSWER },
-  { question: 'How much does Zipla Billing Machine cost for a dhaba?', answer: PRICE_ANSWER },
-  { question: 'Is there a free trial for a dhaba?', answer: TRIAL_ANSWER },
-  { question: 'What happens if connectivity drops at a dhaba?', answer: OFFLINE_ANSWER },
-  { question: 'Can a dhaba print or share a customer bill?', answer: 'Yes. Use Bluetooth thermal printing for a paper bill or share the bill with the customer on WhatsApp for a digital copy.' },
+  {
+    question: 'Does dhaba billing work when mobile network drops on the highway?',
+    answer: OFFLINE_ANSWER,
+  },
+  {
+    question: 'Is this easy to use without a computer or technical background?',
+    answer: 'Yes. It runs directly on an Android smartphone or tablet paired with the 58mm Bluetooth thermal receipt printer. There is no computer, monitor, or long training needed — guided online setup helps you load your menu and start phone se billing in about 10 minutes.',
+  },
+  {
+    question: 'Can a dhaba bill dine-in tables and parcel orders together?',
+    answer: 'Yes. Pick Dine-In, Takeaway, or Delivery on the same phone screen, add an optional table or token number, mark Cash or UPI, and print a clean 58mm thermal receipt in 2–3 seconds.',
+  },
+  {
+    question: 'How does the dhaba owner control cash leakage at the counter?',
+    answer: 'Billing Counter, Kitchen Screen, and Owner Dashboard each open with a separate PIN. Counter staff only create and print bills, kitchen staff see active food orders, and only the owner can view daily sales and the Cash vs UPI split.',
+  },
+  {
+    question: 'What happens during a power cut at a roadside or highway dhaba?',
+    answer: 'Because billing runs on your Android phone and the 58mm Bluetooth printer carries a 6 to 8 hour battery backup, you keep printing bills without electricity or a generator.',
+  },
+  {
+    question: 'How much does the dhaba billing software and printer bundle cost?',
+    answer: `${PRODUCT_NAME} is ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}). It includes the 58mm Bluetooth thermal receipt printer plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software, Table QR digital menu, Home QR ordering website (0% commission + live order status), Kitchen Screen sync, inventory tracking, and 3 separate PINs at ₹0 extra. ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL}`,
+  },
 ];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -36,40 +68,185 @@ const jsonLd = {
   ],
 };
 ---
+
 <Layout zp title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
   <Header />
-  <main class="zb-page"><nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Dhaba Billing Software</span></nav><article class="dhaba-page-article">
-    <section class="zb-wrap zb-hero" aria-labelledby="dhaba-hero-title">
-      <div class="zb-hero-top"><span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Dhaba billing software for India</span><h1 id="dhaba-hero-title" class="zb-h1">Dhaba <span class="zb-hl">Billing Software</span> India</h1><p class="zb-lede"><strong>Key takeaway:</strong> Dhaba Billing Software India gives owner-led highway and neighbourhood eateries one workflow for customer bills, GST invoices, payment-mode tracking and end-of-day review.</p><p class="zb-lede"><strong>Quick answer:</strong> {PRODUCT_NAME} is a dhaba billing machine for Indian eateries: a 58mm Bluetooth printer with billing software for counter billing, cash/UPI/card payment marking, GST invoices and kitchen handoff. 3-Year Bundle {BUNDLE_3Y.priceText}; 1-Year Bundle {BUNDLE_1Y.priceText}.</p><div class="zb-btnrow">
-  {BUNDLES.map((b, i) => (
-    <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
-  ))}
-</div><ul class="zb-ticks" aria-label="Device and printer support">
-  <li>Android &amp; Windows</li>
-  <li>58mm/80mm · Bluetooth or USB</li>
-  <li>Offline after the menu loads</li>
-</ul></div>
-      <figure class="zb-proof"><div class="zb-proof-frame zb-proof-frame--phone"><div class="zb-pf"><img src="/images/screen-dashboard.webp" alt="Actual Zipla Billing Machine dashboard screenshot for a dhaba billing workflow" width="720" height="1465" loading="lazy" decoding="async" /></div><figcaption class="zb-proof-cap"><strong>Zipla Billing Machine</strong><span>Actual dashboard screenshot for billing and daily review</span></figcaption></div><div class="zb-callout"><span class="zb-callout-mark">₹</span><span><strong>Counter billing</strong><small>GST invoices and payment modes</small></span></div><div class="zb-callout"><span class="zb-callout-mark">UPI</span><span><strong>Payment marking</strong><small>Cash, UPI and card</small></span></div></figure>
-      <MachineBand />
+
+  <main class="zb-page">
+    <nav class="zb-wrap zb-crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span>Dhaba Billing Software</span>
+    </nav>
+
+    <section class="zb-wrap zb-hero zb-hero--textfirst" aria-labelledby="dhaba-hero-title">
+      <div class="zb-hero-top">
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Simple offline billing for highway &amp; local dhabas</span>
+        <h1 id="dhaba-hero-title" class="zb-h1">Offline Dhaba <span class="zb-hl">Billing Software</span> for Mobile</h1>
+        <p class="zb-lede"><strong>Short answer:</strong> Built for dhabas where internet is unreliable and space is tight. Load your menu once, then run offline mobile se billing on your Android phone — 2–3 second 58mm thermal receipts for dine-in tables and parcels, Cash &amp; UPI split, Kitchen Screen sync, and 3 separate PINs. All-inclusive at <strong>{HERO_BUNDLE.priceText}</strong> ({HERO_BUNDLE.underPerDayText}, 15 months included).</p>
+        <div class="zb-btnrow">
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'hero')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+        </div>
+        <p class="zi-ask">Start in about 10 minutes — no computer, no monitor, no long training. Inspect the listing on <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
+        <ul class="zb-ticks" aria-label="Dhaba billing highlights">
+          <li>Works offline after menu load</li>
+          <li>Dine-in tables &amp; parcel bills</li>
+          <li>3 PINs for owner control</li>
+        </ul>
+      </div>
+      <figure class="zb-proof">
+        <div class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-new-order.webp" alt="Zipla Billing Software New Order screen on an Android phone with Popular items and quick Add buttons for dhaba billing" width="585" height="1188" loading="lazy" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Simple mobile menu</strong><span>Big buttons for fast dine-in and parcel orders</span></figcaption>
+        </div>
+        <div class="zb-callout">
+          <span class="zb-callout-mark">OFF</span><span><strong>Offline ready</strong><small>Bills even without signal</small></span>
+        </div>
+        <div class="zb-callout">
+          <span class="zb-callout-mark">UPI</span><span><strong>Cash &amp; UPI split</strong><small>Clear evening closing total</small></span>
+        </div>
+      </figure>
+      <MachineBand imgAlt="Zipla Billing Machine 58mm Bluetooth printer for highway and local dhaba billing" />
     </section>
-    <section class="zb-facts" aria-label="Dhaba billing capabilities"><div class="zb-wrap zb-chips"><div class="zb-chip"><strong>Counter bills</strong><span>Create customer GST invoices.</span></div><div class="zb-chip"><strong>Payment marking</strong><span>Mark cash, UPI or card payments.</span></div><div class="zb-chip"><strong>Bill delivery</strong><span>Print by Bluetooth or share the bill with the customer on WhatsApp.</span></div><div class="zb-chip"><strong>Day-close review</strong><span>Use sales analytics and reports.</span></div></div></section>
-    <section class="zb-sec zb-band" aria-labelledby="dhaba-definition-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Definition and use case</span><h2 id="dhaba-definition-title" class="zb-h2">What is dhaba billing software for an owner-led eatery?</h2><p class="zb-sec-p">Dhaba billing software is a point-of-sale workflow that helps an eatery record orders, make GST invoices, mark how each customer paid and review the day. It is useful when paper bills and separate payment notes no longer give the owner a clear daily record.</p><p class="zb-sec-p zb-sec-p--links">For a counter-led fast-food outlet, see <a href="/qsr-billing-software/">QSR billing software</a>.</p><p class="zb-sec-p zb-sec-p--links">If your operation has more table service, compare the <a href="/restaurant-pos-software/">restaurant billing software</a>.</p><p class="zb-sec-p zb-sec-p--links">For a café-style service model, see the <a href="/cafe-pos-software/">cafe billing software</a>.</p><p class="zb-sec-p zb-sec-p--links">For the printer and both bundles, see the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundle comparison</a>.</p></header><div class="zb-tiles"><div class="zb-tile"><span class="zb-tile-k">Counter team</span><h3 class="zb-h3">Make a clear customer bill</h3><p>Select menu items, create a GST invoice and mark the payment mode during checkout.</p></div><div class="zb-tile"><span class="zb-tile-k">Dhaba owner</span><h3 class="zb-h3">Review the operating day</h3><p>Use inventory and low-stock alerts, sales analytics and day-close reporting in the Complete plan software.</p></div><div class="zb-tile"><span class="zb-tile-k">Service with a kitchen</span><h3 class="zb-h3">Add a clear order handoff</h3><p>Use the Complete plan software when a kitchen queue, Bluetooth KOT auto-print or table QR ordering is relevant.</p></div></div></div></section>
-    <section class="zb-sec" aria-labelledby="dhaba-workflow-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Billing to daily review</span><h2 id="dhaba-workflow-title" class="zb-h2">How does Zipla Billing Machine fit a dhaba service workflow?</h2><p class="zb-sec-p">It connects the basic operating steps: order selection, customer billing, payment marking, bill delivery and an end-of-day review.</p></header><div class="zb-steps"><div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Create the order</h3><p class="zb-steps-p">Select the customer’s items from the menu and build the bill.</p></div><div class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Handle kitchen handoff</h3><p class="zb-steps-p">Use KDS for a kitchen order queue and Bluetooth KOT auto-print when needed.</p></div><div class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Close the bill</h3><p class="zb-steps-p">Create the GST invoice, mark cash, UPI or card, then print or share the bill.</p></div><div class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Review the day</h3><p class="zb-steps-p">Review sales analytics and the day-close report after service.</p></div></div></div></section>
-    <section class="zb-sec zb-band" aria-labelledby="dhaba-billing-title"><div class="zb-wrap zb-cols"><div class="zb-cols-copy"><header class="zb-head"><span class="zb-kicker">Counter confidence</span><h2 id="dhaba-billing-title" class="zb-h2">What should a dhaba owner check after customer billing?</h2><p class="zb-sec-p"><strong>Short answer:</strong> The owner should be able to see the customer bill, its payment marking and the operating-day information in the day-close report.</p></header><p class="zb-sec-p">For a dhaba, the useful decision is not a generic software checklist. It is whether the counter workflow and the owner’s review match the way the eatery operates.</p><ul class="zb-chk"><li><strong>GST invoice:</strong> create a bill with configured CGST and SGST tax rates.</li><li><strong>Payment tracking:</strong> mark cash, UPI or card to make the payment split available for reporting.</li><li><strong>Bill delivery:</strong> use Bluetooth thermal printing or share the bill with the customer on WhatsApp.</li><li><strong>Connectivity:</strong> after the menu loads, bills can be created without internet; UPI and online payments require connectivity, and full multi-device offline sync is not included.</li></ul></div><figure class="zb-fig"><img src="/screenshots/ss-gst-invoice.webp" alt="Actual Zipla Billing Machine GST invoice screenshot for a dhaba customer bill" width="1232" height="860" loading="lazy" decoding="async" /><figcaption>Actual Zipla Billing Machine GST invoice screenshot for a customer billing workflow.</figcaption></figure></div></section>
-    <section class="zb-sec" aria-labelledby="dhaba-plan-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Bundle decision</span><h2 id="dhaba-plan-title" class="zb-h2">Which Zipla Billing Machine bundle fits a dhaba billing workflow?</h2><p class="zb-sec-p"><strong>Short answer:</strong> Both bundles include the same printer and the Complete plan software, which fits a dhaba that needs counter billing and low-stock alerts, KDS, Bluetooth KOT auto-print, sales analytics and day-close reports.</p></header><div class="zb-decision"><h3 class="zb-h3">Dhaba bundle decision</h3><p class="zb-sec-p">Choose around the actual service workflow you need to run.</p><div class="zb-table-wrap"><table class="zb-wf zb-wf--3"><thead><tr><th scope="col">Dhaba situation</th><th scope="col">Relevant Zipla Billing Machine workflow</th><th scope="col">Option to consider</th></tr></thead><tbody><tr><th scope="row">Counter billing and daily stock awareness</th><td>Counter billing, Auto GST Bill, inventory with low-stock alerts, cash/UPI/card payment tracking and staff roles.</td><td><strong>{BUNDLE_1Y.short}</strong><br />{BUNDLE_1Y.priceText}, then {RENEWAL.perYear}</td></tr><tr><th scope="row">Dhaba with kitchen handoff or table flow</th><td>KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.</td><td><strong>{BUNDLE_3Y.short}</strong><br />{BUNDLE_3Y.priceText} for 3 years</td></tr><tr><th scope="row">Already own a compatible printer</th><td>Use your own menu to test one bill, payment marking and, if relevant, one kitchen order during the 14-day free trial.</td><td><strong>Software-only plan</strong><br />{SOFTWARE_ONLY.perYear}, 14-day free trial</td></tr></tbody></table></div></div></div></section>
-    <section class="zb-sec zb-band" aria-labelledby="dhaba-trial-title"><div class="zb-wrap"><header class="zb-head"><span class="zb-kicker">Software-only trial with your real service</span><h2 id="dhaba-trial-title" class="zb-h2">What should a dhaba test during the software-only free trial?</h2><p class="zb-sec-p"><strong>Short answer:</strong> Test a real customer bill, payment marking, bill delivery and the owner’s review workflow with your own menu. {TRIAL_SCOPE_NOTE}</p></header><div class="zb-steps"><div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Add real menu items</h3><p class="zb-steps-p">Set up a small version of the items your team bills at the counter.</p></div><div class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Run a customer bill</h3><p class="zb-steps-p">Create a GST invoice, mark a payment mode, then test a Bluetooth print or WhatsApp share.</p></div><div class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Test kitchen handoff</h3><p class="zb-steps-p">Create an order and check how it appears in the KDS queue.</p></div><div class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Check the owner view</h3><p class="zb-steps-p">Review inventory and low-stock alerts; also review sales analytics and day-close reporting.</p></div></div></div></section>
-    <section class="zb-sec" aria-labelledby="dhaba-faq-title"><div class="zb-wrap zb-faq-wrap"><header class="zb-head zb-faq-l"><span class="zb-kicker">Buyer questions</span><h2 id="dhaba-faq-title" class="zb-h2">What do dhaba owners ask before buying?</h2><p class="zb-sec-p"><strong>Short answer:</strong> These answers cover dhaba use cases, bundle pricing, the software-only trial, Android and Windows devices, bill delivery and connectivity.</p></header><FaqList faqs={faqs} /></div></section>
-    <section class="zb-sec zb-band" aria-labelledby="dhaba-related-title"><div class="zb-wrap"><div class="zb-related"><h2 id="dhaba-related-title" class="zb-h2">Which Zipla Billing Machine workflows are useful to compare?</h2><p class="zb-sec-p">See <a href="/qsr-billing-software/">QSR billing software</a> for quick-service counters, the <a href="/restaurant-pos-software/">restaurant billing software</a> for table-service operations, the <a href="/cafe-pos-software/">cafe billing software</a>, or the <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p></div></div></section>
-    <section class="ink zb-ink">
-        <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy the dhaba billing machine online.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY}</p></div>
-          <div class="zb-demo-r">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-            ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
+
+    <section class="zb-facts" aria-label="Dhaba billing capabilities">
+      <div class="zb-wrap zb-chips">
+        <div class="zb-chip"><strong>Offline after menu load</strong><span>Keep billing when highway signal drops.</span></div>
+        <div class="zb-chip"><strong>2–3s receipt print</strong><span>5–6 seconds for a full table or parcel bill.</span></div>
+        <div class="zb-chip"><strong>6–8h battery backup</strong><span>No electricity cut stops your counter.</span></div>
+        <div class="zb-chip"><strong>3 separate PINs</strong><span>Counter, Kitchen Screen &amp; Owner Dashboard.</span></div>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="dhaba-reality-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Made for roadside &amp; highway counters</span>
+          <h2 id="dhaba-reality-title" class="zb-h2">Why dhabas choose simple Android phone se billing</h2>
+          <p class="zb-sec-p"><strong>Best for:</strong> highway dhabas, neighbourhood family dhabas, paratha corners, and busy parcel counters. Skip dusty computers and confusing software — your smartphone and a battery-powered 58mm Bluetooth printer cover the whole shift.</p>
+        </header>
+        <div class="zb-tiles">
+          <div class="zb-tile"><span class="zb-tile-k">Patchy internet</span><h3 class="zb-h3">Keep billing offline</h3><p>Load your menu once with mobile data. Even when highway signal drops during peak dinner rush, you keep creating and printing bills offline.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Simple for everyone</span><h3 class="zb-h3">10-minute start, no training</h3><p>Clean, plain buttons on your Android phone let any family member or counter helper punch orders and print receipts on day one.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Owner peace of mind</span><h3 class="zb-h3">Separate PINs &amp; Cash/UPI split</h3><p>Lock daily sales totals behind your Owner Dashboard PIN so evening Cash and UPI counts match every printed order.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="dhaba-workflow-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Table &amp; parcel flow</span>
+          <h2 id="dhaba-workflow-title" class="zb-h2">How fast is a dhaba order from table to thermal receipt?</h2>
+          <p class="zb-sec-p">Handle dal makhani, rotis, thalis, and takeaway parcels in four straightforward steps — with no handwritten slips lost between the counter and the tandoor.</p>
+        </header>
+        <ol class="zb-steps" aria-label="Four steps for dhaba counter and kitchen billing">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Pick Dine-In or Parcel</h3><p class="zb-steps-p">Tap dishes on your Android phone and add a table or token number when needed.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Sync to Kitchen Screen</h3><p class="zb-steps-p">Send orders directly to the Kitchen Screen so cooks track Confirmed, Preparing, and Ready plates.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Mark Cash or UPI &amp; print</h3><p class="zb-steps-p">Record payment mode and print the clean 58mm receipt in 2–3 seconds (5–6s full order).</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Check evening galla</h3><p class="zb-steps-p">Open your private Owner Dashboard PIN to verify the day's Cash vs UPI split and item totals.</p></li>
+        </ol>
+        <p class="zb-sec-p zb-sec-p--links">Want a closer look at the compact wireless printer? Check the <a href="/bluetooth-mini-billing-machine/">58mm Bluetooth mini billing machine</a>, compare full <a href="/zipla-billing-machine/">{PRODUCT_NAME} specs</a>, or see our <a href="/sweet-shop-billing/">mithai &amp; sweet shop billing</a> page.</p>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="dhaba-owner-title">
+      <div class="zb-wrap zb-cols">
+        <div>
+          <header class="zb-head">
+            <span class="zb-kicker">Closing clarity</span>
+            <h2 id="dhaba-owner-title" class="zb-h2">What does a dhaba owner check after dinner rush?</h2>
+            <p class="zb-sec-p"><strong>Short answer:</strong> Clear Cash &amp; UPI totals, fast-moving dish counts, inventory visibility, and PIN-protected owner numbers — even if power went out earlier in the shift.</p>
+          </header>
+          <ul class="zb-chk">
+            <li><strong>Cash &amp; UPI split tracking:</strong> separate daily totals show exactly how much belongs in the drawer and in UPI.</li>
+            <li><strong>Table QR &amp; Home QR (₹0 extra):</strong> let seated families scan Table QR menus or regulars order parcels via Home QR at 0% commission with live order status and a Google review prompt after completed orders.</li>
+            <li><strong>No ink or cables:</strong> standard 58mm thermal rolls load in seconds and run on 6–8 hours of battery backup.</li>
+            <li><strong>Honest offline note:</strong> bills can be created offline after the menu loads; UPI and online payments need internet, and full multi-device offline sync is not included.</li>
+          </ul>
+          <p class="zb-sec-p">Device note: {IPHONE_NOTE} {SETUP_LOCAL}.</p>
+        </div>
+        <figure class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-payment.webp" alt="Zipla Billing Software payment screen showing Dine-In, Takeaway, Delivery, Table or Token number, and Cash or UPI buttons" width="585" height="1186" loading="lazy" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Dine-in &amp; parcel checkout</strong><span>Table or token field with Cash &amp; UPI split</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="dhaba-bundle-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">All-inclusive bundle</span>
+          <h2 id="dhaba-bundle-title" class="zb-h2">One honest price: {HERO_BUNDLE.priceText} ({HERO_BUNDLE.underPerDayText})</h2>
+          <p class="zb-sec-p"><strong>Short answer:</strong> Pay once for the 58mm Bluetooth printer and 15 months of Zipla Billing Software — zero extra fees for QR ordering, Kitchen Screen, or PIN locks. {RENEWAL_POLICY}</p>
+        </header>
+        <div class="zb-decision">
+          <h3 class="zb-h3">Included in your dhaba bundle</h3>
+          <div class="zb-table-wrap">
+            <table class="zb-wf zb-wf--2">
+              <thead>
+                <tr><th scope="col">Item</th><th scope="col">Included detail</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Thermal printer</th><td>58mm Bluetooth thermal receipt printer (6–8h battery, no ink, 2 sample rolls)</td></tr>
+                <tr><th scope="row">Billing software</th><td>15 Months Zipla Billing Software (1 Year + 3 Months Extra) on Android</td></tr>
+                <tr><th scope="row">Kitchen &amp; QR tools</th><td>Kitchen Screen sync, Table QR digital menu, Home QR ordering website (0% commission + live order status) — ₹0 extra</td></tr>
+                <tr><th scope="row">Owner controls</th><td>Cash &amp; UPI split tracking, inventory tracking, and 3 separate PINs</td></tr>
+                <tr><th scope="row">Setup &amp; shipping</th><td>{SETUP_LOCAL}. {DELIVERY_POLICY}</td></tr>
+                <tr><th scope="row">Warranty &amp; renewal</th><td>{WARRANTY_LOCAL} Optional renewal: {RENEWAL_TERMS}.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
-      </section>
-  </article></main><Footer />
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="dhaba-faq-title">
+      <div class="zb-wrap zb-faq-wrap">
+        <header class="zb-head zb-faq-l">
+          <span class="zb-kicker">Buyer questions</span>
+          <h2 id="dhaba-faq-title" class="zb-h2">Dhaba billing software FAQs</h2>
+          <p class="zb-sec-p">Plain answers on offline billing, power cuts, simple phone setup, Cash &amp; UPI tracking, and the ₹4,999 bundle. See more in the <a href="/faq/">{PRODUCT_NAME} FAQ</a>.</p>
+        </header>
+        <FaqList faqs={faqs} />
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="dhaba-related-title">
+      <div class="zb-wrap">
+        <div class="zb-related">
+          <h2 id="dhaba-related-title" class="zb-h2">Compare related billing setups</h2>
+          <p class="zb-sec-p">Explore the flagship <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a>, check the <a href="/pricing/">pricing breakdown</a>, see our <a href="/bluetooth-mini-billing-machine/">portable Bluetooth mini printer</a>, or compare <a href="/sweet-shop-billing/">mithai &amp; sweet shop billing</a> and <a href="/qsr-billing-software/">QSR billing software</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ink zb-ink">
+      <div class="zb-wrap zb-sec zb-demo">
+        <div class="zb-demo-l">
+          <h2 class="zb-demo-h">Order your dhaba billing machine &amp; software.</h2>
+          <p class="zb-demo-p">{HERO_BUNDLE.priceText} all-inclusive ({HERO_BUNDLE.underPerDayText}) · 58mm Bluetooth printer + 15 Months software. {PAYMENT_POLICY}</p>
+        </div>
+        <div class="zb-demo-r">
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'final_cta')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
 </Layout>

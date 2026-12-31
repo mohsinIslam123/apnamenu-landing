@@ -4,44 +4,58 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRICE_ANSWER, OFFLINE_ANSWER, PAYMENT_POLICY,
-  TRIAL_SCOPE_NOTE, RENEWAL,
+import {
+  buyAttrs,
+  PRODUCT_NAME,
+  HERO_BUNDLE,
+  RAZORPAY_CHECKOUT_URL,
+  RENEWAL_TERMS,
+  RENEWAL_POLICY,
+  DELIVERY_POLICY,
+  IPHONE_NOTE,
+  NO_HARDWARE_TRIAL,
+  PAYMENT_POLICY,
+  OFFLINE_ANSWER,
+  ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
 import '../styles/business.css';
 
-const title = 'Bakery Billing Software for India: Weight Billing | Zipla';
-const description = `Bakery billing software for India: bill cakes by weight, breads by piece and boxed items at a fixed price, with GST invoices. Software-only ${RENEWAL.perYear}.`;
 const path = '/bakery-billing-software/';
 const canonical = `https://zipla.in${path}`;
+const title = `Cake Shop & Bakery Billing Software — ${HERO_BUNDLE.priceText} (15 Months)`;
+const description = `Bakery & cake shop billing software for Android phones: pastries, bread, advance cake orders, Home QR & Kitchen Screen. ${HERO_BUNDLE.priceText} for 15 months.`;
+
+const SETUP_LOCAL = 'Guided online setup included';
+const WARRANTY_LOCAL = '1-year hardware warranty covering manufacturing defects, with repair support. Physical, water, and burn damage are not covered.';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.zipla.pos';
 
 const faqs = [
   {
-    question: 'Can Zipla Billing Machine calculate bakery items sold by weight?',
-    answer: 'Yes. Set an item to weight-based pricing, such as price per kg or per 100 g. At billing, enter the weight and Zipla Billing Machine calculates the price automatically.',
+    question: 'How does the bakery billing workflow handle cakes, pastries, and breads?',
+    answer: 'Create clear menu categories for pastries, puffs, breads, cookies, combo boxes, and cake sizes (such as 500g, 1kg, and 2kg flavours). Counter staff tap each item on an Android phone and print a clean 58mm receipt in 2–3 seconds.',
   },
   {
-    question: 'Can one bakery bill include weight, piece and fixed-price items?',
-    answer: 'Yes. A bill can combine weight-based items, piece-based items and fixed-price products in the same transaction. This fits a counter that sells products such as cake by weight, bread by piece and boxed items at a fixed price.',
+    question: 'Can a cake shop manage advance or custom cake pickup orders?',
+    answer: 'Yes. Ring up each cake flavour and size at the counter, add a pickup token number in the optional table/token field, mark Cash or UPI, and print the thermal receipt for the customer to show at pickup. Note that a dedicated free-text box for icing messages is not currently included.',
   },
   {
-    question: 'Can staff apply discounts and share bakery bills?',
-    answer: 'Zipla Billing Machine supports discounts, Bluetooth thermal printing and WhatsApp bill sharing. Staff can also mark cash or UPI payments for reporting.',
+    question: 'How does Home QR direct ordering help a bakery sell more cakes?',
+    answer: 'Customers scan your Home QR link to browse cakes, pastries, and party boxes directly and place orders at 0% commission with live order status updates. You avoid commission cuts while orders flow straight to your phone and Kitchen Screen.',
   },
   {
-    question: 'What can a bakery owner check in day-close reporting?',
-    answer: 'Day-close reporting includes sales, item-wise quantities and payment split. Use it to review what moved during the day and how payments were marked.',
+    question: 'What does a bakery owner see at day close?',
+    answer: 'Day-close reports show item-wise quantities, total sales, and separate Cash and UPI totals. Inventory tracking helps you see fast-moving breads, puffs, and cake boxes clearly using your private Owner Dashboard PIN.',
   },
   {
-    question: 'Does Zipla Billing Machine work without internet at a bakery counter?',
+    question: 'Does bakery billing continue if internet drops mid-service?',
     answer: OFFLINE_ANSWER,
   },
   {
-    question: 'How is Zipla Billing Machine priced for a bakery?',
-    answer: `${PRICE_ANSWER} The Complete plan software includes counter billing, inventory with low-stock alerts, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.`,
+    question: 'How much does Zipla Billing Software for bakeries cost?',
+    answer: `It comes bundled with the 58mm Bluetooth thermal receipt printer for ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}). You get ${HERO_BUNDLE.softwareTerm} of software plus Table QR digital menu, Home QR ordering website (0% commission + live order status), Kitchen Screen sync, inventory tracking, and 3 separate PINs at ₹0 extra. ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL}`,
   },
 ];
 
@@ -63,60 +77,64 @@ const jsonLd = {
       <a href="/">Home</a><span aria-hidden="true">/</span><span>Bakery Billing Software</span>
     </nav>
 
-    <article class="bakery-page-article">
-    <section class="zb-wrap zb-hero" aria-labelledby="bakery-hero-title">
+    <section class="zb-wrap zb-hero zb-hero--textfirst" aria-labelledby="bakery-hero-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Bakery billing software for India</span>
-        <h1 id="bakery-hero-title" class="zb-h1">Bakery <span class="zb-hl">Billing Software</span> for India</h1>
-        <p class="zb-lede"><strong>Key takeaway:</strong> Bakery Billing Software for India with weight billing gives owner-led retail bakeries one checkout flow for items sold by weight, piece or fixed price, plus GST invoices, payment marking and day-close review.</p>
-        <p class="zb-lede"><strong>Quick answer:</strong> Zipla Billing Software is bakery billing software for India with weight billing, for counter teams that bill cakes by weight, breads by piece and packaged goods at fixed prices in the same transaction. It comes with a 58mm Bluetooth printer in the {PRODUCT_NAME} bundles: 3-Year Bundle {BUNDLE_3Y.priceText}; 1-Year Bundle {BUNDLE_1Y.priceText}.</p>
-        <p class="zi-ask">Choosing the counter hardware? See the <a href="/bakery-billing-machine/">bakery billing machine</a> for pastry, puff and cake counters →</p>
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Daily workflow for bakeries &amp; cake shops</span>
+        <h1 id="bakery-hero-title" class="zb-h1">Cake Shop &amp; Bakery <span class="zb-hl">Billing Software</span></h1>
+        <p class="zb-lede"><strong>Short answer:</strong> Run your entire bakery workflow from an Android smartphone — pastries, breads, puffs, box packs, and advance cake counter orders — with Home QR direct ordering (0% commission + live order status), Kitchen Screen sync, and Cash &amp; UPI split. Bundled with a 58mm Bluetooth printer for <strong>{HERO_BUNDLE.priceText}</strong> ({HERO_BUNDLE.underPerDayText}, 15 months included).</p>
+        <p class="zi-ask">Comparing the compact counter printer hardware? View our <a href="/bakery-billing-machine/">bakery billing machine</a> page →</p>
         <div class="zb-btnrow">
-          {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
-          ))}
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'hero')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
         </div>
-        <ul class="zb-ticks" aria-label="Device and printer support">
-          <li>Android &amp; Windows</li>
-          <li>58mm/80mm · Bluetooth or USB</li>
-          <li>Offline after the menu loads</li>
+        <ul class="zb-ticks" aria-label="Bakery software highlights">
+          <li>Start in ~10 mins on Android</li>
+          <li>Home QR direct cake orders</li>
+          <li>Kitchen Screen sync included</li>
         </ul>
       </div>
       <figure class="zb-proof">
-        <div class="zb-proof-frame">
-          <img src="/screenshots/ss-menu-mgmt.webp" alt="Zipla Billing Machine menu management screen for a bakery billing workflow" width="1232" height="860" loading="lazy" decoding="async" />
-          <figcaption class="zb-proof-cap"><strong>Zipla Billing Machine</strong><span>Actual menu setup screen for bakery item prices</span></figcaption>
+        <div class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-order-status.webp" alt="Zipla Billing Software live order status screen on a customer phone showing Order Placed, Accepted, Being Prepared, and Ready stages" width="706" height="1432" loading="lazy" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Live Home QR tracking</strong><span>Customers see Order Placed to Ready status</span></figcaption>
         </div>
         <div class="zb-callout">
-          <span class="zb-callout-mark">kg</span><span><strong>Weight billing</strong><small>Enter weight, calculate price</small></span>
+          <span class="zb-callout-mark">QR</span><span><strong>0% commission</strong><small>Direct Home QR cake orders</small></span>
         </div>
         <div class="zb-callout">
-          <span class="zb-callout-mark">₹</span><span><strong>Mixed bills</strong><small>Weight, piece and fixed price</small></span>
+          <span class="zb-callout-mark">3</span><span><strong>3 separate PINs</strong><small>Counter, Kitchen &amp; Owner</small></span>
         </div>
       </figure>
-      <MachineBand />
+      <MachineBand imgAlt="Zipla Billing Machine 58mm Bluetooth printer bundled with cake shop and bakery billing software" />
     </section>
 
-    <section class="zb-facts" aria-label="Bakery billing capabilities">
+    <section class="zb-facts" aria-label="Bakery software workflow capabilities">
       <div class="zb-wrap zb-chips">
-        <div class="zb-chip"><strong>Weight calculation</strong><span>Set the rate, enter the measured weight.</span></div>
-        <div class="zb-chip"><strong>Mixed item bills</strong><span>Use weight, piece and fixed-price items together.</span></div>
-        <div class="zb-chip"><strong>Cash and UPI</strong><span>Mark payment mode for reporting.</span></div>
-        <div class="zb-chip"><strong>Day close</strong><span>Review sales, quantities and payment split.</span></div>
+        <div class="zb-chip"><strong>Phone se billing</strong><span>Start in ~10 minutes with no computer needed.</span></div>
+        <div class="zb-chip"><strong>Pastries &amp; cake packs</strong><span>500g/1kg cake buttons, puffs, breads, and combos.</span></div>
+        <div class="zb-chip"><strong>Home QR website</strong><span>Take direct orders at 0% commission (₹0 extra).</span></div>
+        <div class="zb-chip"><strong>Kitchen Screen sync</strong><span>Move baking orders from Confirmed to Ready.</span></div>
       </div>
     </section>
 
     <section class="zb-sec zb-band" aria-labelledby="bakery-audience-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Audience and use case</span>
-          <h2 id="bakery-audience-title" class="zb-h2">Who should use Bakery Billing Software for India with weight billing?</h2>
-          <p class="zb-sec-p"><strong>Best for:</strong> owner-led single-outlet retail bakeries, cake counters, pastry shops and bakeries that also sell packaged goods in India. Use it when one customer bill can combine weight-based cakes, piece-priced breads or pastries, and fixed-price boxes.</p>
+          <span class="zb-kicker">Workflow by bakery type</span>
+          <h2 id="bakery-audience-title" class="zb-h2">How cake shops and retail bakeries use one mobile workflow</h2>
+          <p class="zb-sec-p"><strong>Best for:</strong> neighbourhood bakeries, birthday cake shops, pastry studios, and bake-and-cafe counters. Everything runs on your Android phone with no bulky desktop or long staff training. Also listed on <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
         </header>
         <div class="zb-tiles">
-          <div class="zb-tile"><span class="zb-tile-k">Counter team</span><h3 class="zb-h3">Close mixed baskets clearly</h3><p>Use it when staff need one billing flow for weight, piece and fixed-price bakery items during a counter sale.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Bakery owner</span><h3 class="zb-h3">Review the operating day</h3><p>Use payment marking, item-wise quantities, inventory visibility and low-stock alerts to review what needs attention after service.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Service-led bakery</span><h3 class="zb-h3">Add a kitchen or table workflow</h3><p>The Complete plan includes table QR ordering, Kitchen Display System, Bluetooth KOT auto-print, sales analytics and day-close reports.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Morning &amp; evening rush</span><h3 class="zb-h3">Fast mixed counter baskets</h3><p>Combine bread loaves, pav packs, veg puffs, pastry slices, and cookie boxes in one clean tap-and-print receipt flow.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Advance cake desk</span><h3 class="zb-h3">Token-based pickup receipts</h3><p>Pick the cake flavour and size button, add a pickup token number, mark Cash or UPI, and print a neat receipt for the customer.</p></div>
+          <div class="zb-tile"><span class="zb-tile-k">Repeat neighbourhood sales</span><h3 class="zb-h3">Direct Home QR ordering</h3><p>Share your Home QR link on packaging or WhatsApp status so regulars order cakes and boxes directly with live status updates and 0% commission.</p></div>
         </div>
       </div>
     </section>
@@ -124,125 +142,111 @@ const jsonLd = {
     <section class="zb-sec" aria-labelledby="bakery-workflow-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Mixed-basket billing explained</span>
-          <h2 id="bakery-workflow-title" class="zb-h2">What is bakery billing software for a retail counter?</h2>
-          <p class="zb-sec-p">Bakery billing software is a billing workflow for one checkout flow across products priced by weight, piece or a fixed amount. It is for retail bakery counters where a customer can buy a cake by weight, bread by piece and packaged goods in the same transaction.</p>
+          <span class="zb-kicker">End-to-end daily routine</span>
+          <h2 id="bakery-workflow-title" class="zb-h2">From morning bake to evening day close in four steps</h2>
+          <p class="zb-sec-p">Keep counter checkout, kitchen preparation, and owner accounts connected without extra apps or paper registers.</p>
         </header>
-        <div class="zb-steps">
-          <div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Add the item</h3><p class="zb-steps-p">Select the bakery item from your menu, whether it is sold by weight, piece or fixed price.</p></div>
-          <div class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Enter weight or quantity</h3><p class="zb-steps-p">Enter the measured weight for weight-priced products or choose the quantity for piece items.</p></div>
-          <div class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Close and share the bill</h3><p class="zb-steps-p">Apply a discount when needed, mark cash or UPI payment, then print or share the bill with the customer on WhatsApp.</p></div>
-          <div class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Review day close</h3><p class="zb-steps-p">Review sales, item-wise quantities and the cash versus UPI payment split at the end of the day.</p></div>
-        </div>
-        <p class="zb-sec-p zb-sec-p--links">Need a different food-business workflow? Use our <a href="/cafe-pos-software/">cafe billing software guide</a> for counter and table service, <a href="/restaurant-pos-software/">restaurant billing software guide</a> for KDS and table flow, or <a href="/sweet-shop-billing/">sweet shop billing software guide</a> for a sweets-led counter. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundles</a>, or see the <a href="/faq/">Zipla Billing Machine FAQ</a>.</p>
+        <ol class="zb-steps" aria-label="Four steps in a daily bakery workflow">
+          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Tap menu items</h3><p class="zb-steps-p">Select pastries, breads, combo boxes, or pre-set cake sizes directly from your Android phone menu.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Sync to Kitchen Screen</h3><p class="zb-steps-p">Freshly baked snacks and custom orders appear right away on the Kitchen Screen under Confirmed.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Record Cash or UPI</h3><p class="zb-steps-p">Mark payment mode, apply a quick discount if needed, and print the 58mm thermal receipt in 2–3 seconds.</p></li>
+          <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Close the day cleanly</h3><p class="zb-steps-p">Open Owner Dashboard with your private PIN to review item-wise movement, stock counts, and Cash vs UPI split.</p></li>
+        </ol>
+        <p class="zb-sec-p zb-sec-p--links">Want to inspect the physical counter printer? See the <a href="/bakery-billing-machine/">compact 58mm bakery billing machine</a>, review full <a href="/zipla-billing-machine/">{PRODUCT_NAME} specifications</a>, or check the <a href="/pricing/">₹4,999 pricing breakdown</a>.</p>
       </div>
     </section>
 
     <section class="zb-sec zb-band" aria-labelledby="bakery-counter-title">
       <div class="zb-wrap zb-cols">
-        <div class="zb-cols-copy">
+        <div>
           <header class="zb-head">
-            <span class="zb-kicker">Control the counter and the day</span>
-            <h2 id="bakery-counter-title" class="zb-h2">What should a bakery billing system show after a counter sale?</h2>
-            <p class="zb-sec-p"><strong>Short answer:</strong> It should let staff finish the customer bill and let the owner review payment mode, item-wise quantities, stock and day-close information.</p>
+            <span class="zb-kicker">Controls included at ₹0 extra</span>
+            <h2 id="bakery-counter-title" class="zb-h2">Why bakery owners switch from paper slips to mobile se billing</h2>
+            <p class="zb-sec-p"><strong>Short answer:</strong> One ₹4,999 bundle covers counter checkout, payment tracking, inventory visibility, QR ordering, and Kitchen Screen sync for 15 months — with zero extra add-on fees.</p>
           </header>
-          <p class="zb-sec-p">A bakery needs more than a total amount on a receipt. Zipla Billing Machine links the bill with payment marking, reporting, menu management and inventory visibility.</p>
           <ul class="zb-chk">
-            <li><strong>Menu structure:</strong> organise bakery items and prices so staff can find them during counter service.</li>
-            <li><strong>Discount control:</strong> apply discounts when the order calls for it without changing the full menu price.</li>
-            <li><strong>Customer bill delivery:</strong> use a Bluetooth thermal printer or share the bill with the customer on WhatsApp.</li>
-            <li><strong>Production review:</strong> use item-wise quantities from day close to review what sold that day.</li>
+            <li><strong>Cash &amp; UPI split tracking:</strong> separate totals make checking the cash drawer against UPI settlements effortless.</li>
+            <li><strong>Inventory tracking:</strong> see what moved today across breads, puffs, pastries, and packaged boxes.</li>
+            <li><strong>Table QR &amp; Google reviews:</strong> seating bakeries get Table QR ordering included, plus an automatic Google review prompt after completed QR orders.</li>
+            <li><strong>Offline counter billing:</strong> once the menu loads with internet, billing runs offline. UPI and online payments need internet, and full multi-device offline sync is not included.</li>
           </ul>
+          <p class="zb-sec-p">Compatibility note: {IPHONE_NOTE} {SETUP_LOCAL}.</p>
         </div>
-        <figure class="zb-fig">
-          <img src="/screenshots/ss-inventory.webp" alt="Zipla Billing Machine inventory screen for bakery stock visibility" width="1232" height="860" loading="lazy" decoding="async" />
-          <figcaption>Inventory visibility alongside bakery billing and reporting.</figcaption>
+        <figure class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-payment.webp" alt="Zipla Billing Software payment screen showing Dine-In, Takeaway, Delivery, optional Table or Token field, and Cash or UPI modes" width="585" height="1186" loading="lazy" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Checkout &amp; tokens</strong><span>Add a cake pickup token and mark Cash or UPI</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="bakery-fit-title">
+    <section class="zb-sec" aria-labelledby="bakery-bundle-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Choose the right bakery workflow</span>
-          <h2 id="bakery-fit-title" class="zb-h2">Which Zipla Billing Machine bundle fits a bakery billing workflow?</h2>
-          <p class="zb-sec-p"><strong>Short answer:</strong> Both bundles include the same printer and the Complete plan software, which covers a retail counter with billing and low-stock alerts as well as QR ordering, KDS and day-close visibility. They differ only in the software period.</p>
+          <span class="zb-kicker">Clear all-inclusive pricing</span>
+          <h2 id="bakery-bundle-title" class="zb-h2">One {HERO_BUNDLE.priceText} bundle — software, printer, and QR tools together</h2>
+          <p class="zb-sec-p"><strong>Short answer:</strong> Pay {HERO_BUNDLE.priceText} ({HERO_BUNDLE.underPerDayText}) for 15 months of Zipla Billing Software plus the 58mm Bluetooth printer. {RENEWAL_POLICY}</p>
         </header>
         <div class="zb-decision">
-          <h3 class="zb-h3">Bakery bundle decision</h3>
-          <p class="zb-sec-p">Choose around the service workflow you need to run—not around a generic feature checklist.</p>
+          <h3 class="zb-h3">What your bakery receives</h3>
           <div class="zb-table-wrap">
-            <table class="zb-wf zb-wf--3">
+            <table class="zb-wf zb-wf--2">
               <thead>
-                <tr><th scope="col">Bakery situation</th><th scope="col">Relevant Zipla Billing Machine workflow</th><th scope="col">Option to consider</th></tr>
+                <tr><th scope="col">Component</th><th scope="col">Included in {HERO_BUNDLE.priceText}</th></tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Retail bakery counter</th><td>Counter billing for weight, piece and fixed-price items, plus inventory with low-stock alerts.</td><td><strong>{BUNDLE_1Y.short}</strong><br />{BUNDLE_1Y.priceText}, then {RENEWAL.perYear}</td></tr>
-                <tr><th scope="row">Bakery with seating or a kitchen handoff</th><td>Add table QR ordering, Kitchen Display System, Bluetooth KOT auto-print, sales analytics and day-close reports.</td><td><strong>{BUNDLE_3Y.short}</strong><br />{BUNDLE_3Y.priceText} for 3 years</td></tr>
-                <tr><th scope="row">Already own a compatible printer</th><td>Test a real mixed basket using your own menu, then check the counter and owner workflow.</td><td><strong>Software-only plan</strong><br />{SOFTWARE_ONLY.perYear}, 14-day free trial</td></tr>
+                <tr><th scope="row">Thermal printer</th><td>58mm Bluetooth thermal receipt printer (no ink, 6–8h battery, 2 sample rolls)</td></tr>
+                <tr><th scope="row">Software access</th><td>15 Months Zipla Billing Software (1 Year + 3 Months Extra) on Android</td></tr>
+                <tr><th scope="row">Direct ordering</th><td>Table QR digital menu + Home QR ordering website (0% commission + live order status)</td></tr>
+                <tr><th scope="row">Operations tools</th><td>Kitchen Screen sync, inventory tracking, Cash &amp; UPI split, and 3 separate PINs</td></tr>
+                <tr><th scope="row">Setup &amp; delivery</th><td>{SETUP_LOCAL}. {DELIVERY_POLICY}</td></tr>
+                <tr><th scope="row">Warranty &amp; renewal</th><td>{WARRANTY_LOCAL} Renew later at {RENEWAL_TERMS}.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
-        <div class="zb-tiles">
-          <div class="zb-tile"><span class="zb-tile-k">Complete plan — retail bakery counter</span><h3 class="zb-h3">Mixed-item billing + stock alerts</h3><p>Use the Complete plan for counter billing for weight, piece and fixed-price items, plus inventory with low-stock alerts.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Complete plan — bakery service flow</span><h3 class="zb-h3">QR orders and KDS</h3><p>Use the Complete plan for table QR ordering, a kitchen display queue, Bluetooth KOT auto-print, sales analytics and day-close reports.</p></div>
-          <div class="zb-tile"><span class="zb-tile-k">Custom and premium orders</span><h3 class="zb-h3">Clear bill at pickup</h3><p>Use menu management, discounts, GST invoices and WhatsApp bill sharing for made-to-order or higher-value baskets.</p></div>
-        </div>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="bakery-trial-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">Software-only trial with a real mixed basket</span>
-          <h2 id="bakery-trial-title" class="zb-h2">What should a bakery test during the software-only free trial?</h2>
-          <p class="zb-sec-p"><strong>Short answer:</strong> Test a real mixed basket, the customer bill, the payment marking and the owner’s day-close view. {TRIAL_SCOPE_NOTE}</p>
-          <p class="zb-sec-p">The right bakery billing system should handle your actual counter basket—not just a polished sample screen. Use a few real menu items to check the flow.</p>
-        </header>
-        <div class="zb-steps">
-          <div class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Configure each price type</h3><p class="zb-steps-p">Set up a cake by weight, bread by piece and a boxed product at a fixed price using your own menu.</p></div>
-          <div class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Build one mixed bill</h3><p class="zb-steps-p">Put those three product types into a single transaction and check that the counter flow is clear for staff.</p></div>
-          <div class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Close the customer bill</h3><p class="zb-steps-p">Apply a discount when relevant, mark the payment mode, then test a Bluetooth print or WhatsApp bill share.</p></div>
-          <div class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Check the owner view</h3><p class="zb-steps-p">Review inventory with low-stock alerts, sales analytics and day-close reports after the test.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="zb-sec" aria-labelledby="bakery-faq-title">
+    <section class="zb-sec zb-band" aria-labelledby="bakery-faq-title">
       <div class="zb-wrap zb-faq-wrap">
         <header class="zb-head zb-faq-l">
           <span class="zb-kicker">Buyer questions</span>
-          <h2 id="bakery-faq-title" class="zb-h2">What do bakery owners ask before choosing billing software?</h2>
-          <p class="zb-sec-p"><strong>Short answer:</strong> These answers cover mixed-item billing, day close, connectivity and bundle pricing.</p>
+          <h2 id="bakery-faq-title" class="zb-h2">Bakery billing software FAQs</h2>
+          <p class="zb-sec-p">Answers covering daily cake and pastry billing, advance pickup orders, Home QR ordering, offline mode, and the ₹4,999 bundle. See more in the <a href="/faq/">{PRODUCT_NAME} FAQ</a>.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="bakery-related-title">
+    <section class="zb-sec" aria-labelledby="bakery-related-title">
       <div class="zb-wrap">
         <div class="zb-related">
-          <h2 id="bakery-related-title" class="zb-h2">Which Zipla Billing Machine workflows are useful to compare?</h2>
-          <p class="zb-sec-p">For other food-business billing needs, see <a href="/sweet-shop-billing/">sweet shop billing software</a>, the <a href="/cafe-pos-software/">cafe billing software</a>, the <a href="/restaurant-pos-software/">restaurant billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
+          <h2 id="bakery-related-title" class="zb-h2">Explore related Zipla setups</h2>
+          <p class="zb-sec-p">Looking for the compact counter printer breakdown? Visit <a href="/bakery-billing-machine/">bakery billing machine</a>. Compare <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a>, check <a href="/pricing/">all-inclusive pricing</a>, or explore <a href="/sweet-shop-billing/">mithai &amp; sweet shop billing</a> and <a href="/cafe-pos-software/">cafe billing software</a>.</p>
         </div>
       </div>
     </section>
 
     <section class="ink zb-ink">
-        <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy the bakery billing machine online.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY}</p></div>
-          <div class="zb-demo-r">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-            ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
-          </div>
+      <div class="zb-wrap zb-sec zb-demo">
+        <div class="zb-demo-l">
+          <h2 class="zb-demo-h">Start billing your bakery from your phone today.</h2>
+          <p class="zb-demo-p">{HERO_BUNDLE.priceText} all-inclusive ({HERO_BUNDLE.underPerDayText}) · 58mm Bluetooth printer + 15 Months software. {PAYMENT_POLICY}</p>
         </div>
-      </section>
-    </article>
+        <div class="zb-demo-r">
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'final_cta')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <Footer />
 </Layout>
-
