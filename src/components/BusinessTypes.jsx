@@ -1,58 +1,63 @@
-
 const BUSINESSES = [
   {
     id: 'restaurant',
     number: '01',
     name: 'Restaurants',
-    title: 'Restaurant Billing Software',
-    summary: 'Counter and table service in one workflow, with KDS and table QR ordering.',
+    title: 'Restaurant Billing Setup',
+    summary:
+      'Handle dine-in tables and takeaway counters from one Android phone, with Table QR menus and Kitchen Screen sync.',
     href: '/restaurant-pos-software/',
-    highlight: 'Dine-in & Full Service',
+    highlight: 'Dine-In & Kitchen Screen',
   },
   {
     id: 'cafe',
     number: '02',
     name: 'Cafes',
-    title: 'Cafe Billing Software',
-    summary: 'Counter checkout with payment tracking, table ordering and kitchen handoff when relevant.',
+    title: 'Cafe & Coffee Shop Billing',
+    summary:
+      'Speed up morning beverage queues with quick-tap add-ons, Cash and UPI split tracking, and instant 58mm receipts.',
     href: '/cafe-pos-software/',
-    highlight: 'Counter & Barista Workflow',
+    highlight: 'Fast Counter Queue',
   },
   {
     id: 'bakery',
     number: '03',
     name: 'Bakeries',
-    title: 'Bakery Billing Software',
-    summary: 'Bill weight-, piece- and fixed-price items from one counter workflow.',
+    title: 'Cake Shop & Bakery Billing',
+    summary:
+      'Bill pastries, breads, puffs, and custom cake boxes with clear item categories and direct Home QR ordering.',
     href: '/bakery-billing-software/',
-    highlight: 'Weight & Piece Billing',
+    highlight: 'Piece & Box Counter',
   },
   {
     id: 'sweet-shop',
     number: '04',
     name: 'Sweet Shops',
-    title: 'Sweet Shop Billing Software',
-    summary: 'Bill mithai and counter items sold by weight, piece, or fixed price.',
+    title: 'Mithai & Sweet Shop Billing',
+    summary:
+      'Keep festival rush counters moving with pre-priced mithai packs, snacks, Cash/UPI split logs, and 2–3s receipt printing.',
     href: '/sweet-shop-billing/',
-    highlight: 'Weight & Piece Billing',
+    highlight: 'Festival Rush Ready',
   },
   {
     id: 'qsr',
     number: '05',
     name: 'QSRs',
-    title: 'QSR Billing Software',
-    summary: 'Counter billing first, with a kitchen queue when orders need a handoff.',
+    title: 'QSR & Fast-Food Billing',
+    summary:
+      'Clear peak snack lines in seconds — tap combos, print a 58mm token slip, and send orders to the Kitchen Screen.',
     href: '/qsr-billing-software/',
-    highlight: 'Counter & Kitchen Workflow',
+    highlight: 'Token & Kitchen Sync',
   },
   {
     id: 'dhaba',
     number: '06',
     name: 'Dhabas',
-    title: 'Dhaba Billing Software',
-    summary: 'Counter billing, GST invoices, payment tracking and supported bill printing.',
+    title: 'Dhaba Billing',
+    summary:
+      'Simple phone-first billing built for busy highway and local counters — works offline after menu load with no computer needed.',
     href: '/dhaba-billing-software/',
-    highlight: 'Android, Windows & Thermal Print',
+    highlight: 'Offline-Ready Android',
   },
 ]
 
@@ -60,13 +65,12 @@ export default function BusinessTypes() {
   return (
     <section className="zh-band" aria-labelledby="business-types-title">
       <div className="zh-wrap zh-sec">
-        <span className="zh-kicker">BUILT AROUND YOUR SERVICE MODEL</span>
-        <h2 id="business-types-title" className="zh-h2">Restaurant billing software for the way you serve</h2>
+        <span className="zh-kicker">FOOD BUSINESS TYPES</span>
+        <h2 id="business-types-title" className="zh-h2">
+          Built for every Indian food counter
+        </h2>
         <p className="zh-sec-sub">
-          Choose an outlet type to see the operational workflow and plan that fit its day-to-day service.
-        </p>
-        <p className="zh-sec-sub">
-          Compare the service workflow before choosing a plan.
+          Pick your outlet type to see how the Android phone and 58mm Bluetooth printer fit your daily counter rush.
         </p>
 
         <div className="zh-orows">
@@ -77,21 +81,48 @@ export default function BusinessTypes() {
               key={business.id}
               aria-label={`Explore ${business.title}`}
             >
-              <p className="zh-row-tag"><span aria-hidden="true">{business.number}</span><span>For {business.name}</span></p>
-              <h3 className="zh-row-h3"><span>{business.title}</span></h3>
+              <p className="zh-row-tag">
+                <span aria-hidden="true">{business.number}</span>
+                <span>For {business.name}</span>
+              </p>
+              <h3 className="zh-row-h3">
+                <span>{business.title}</span>
+              </h3>
               <p className="zh-row-p">{business.summary}</p>
               <div className="zh-row-foot">
                 <span className="zh-row-badge">{business.highlight}</span>
                 <span className="zh-row-go">
                   <span>Explore</span>
-                  <span className="zh-arrow" aria-hidden="true">→</span>
+                  <span className="zh-arrow" aria-hidden="true">
+                    →
+                  </span>
                 </span>
               </div>
             </a>
           ))}
         </div>
         <p className="zh-sec-sub">
-          Looking for the machine itself? See the <a className="zh-lnk" href="/bluetooth-mini-billing-machine/">Bluetooth mini billing machine</a>, the <a className="zh-lnk" href="/small-shop-billing-machine/">small shop billing machine</a> the <a className="zh-lnk" href="/restaurant-billing-machine/">restaurant billing machine</a>, the <a className="zh-lnk" href="/bakery-billing-machine/">bakery billing machine</a> or the <a className="zh-lnk" href="/coffee-shop-billing-machine/">coffee shop billing machine</a>.
+          Looking specifically for the hardware? Explore our{' '}
+          <a className="zh-lnk" href="/bluetooth-mini-billing-machine/">
+            Bluetooth mini billing machine
+          </a>
+          ,{' '}
+          <a className="zh-lnk" href="/small-shop-billing-machine/">
+            small shop billing machine
+          </a>
+          ,{' '}
+          <a className="zh-lnk" href="/restaurant-billing-machine/">
+            restaurant billing machine
+          </a>
+          ,{' '}
+          <a className="zh-lnk" href="/bakery-billing-machine/">
+            bakery billing machine
+          </a>
+          , or{' '}
+          <a className="zh-lnk" href="/coffee-shop-billing-machine/">
+            coffee shop billing machine
+          </a>
+          .
         </p>
       </div>
     </section>
