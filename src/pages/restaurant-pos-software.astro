@@ -4,9 +4,19 @@ import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
 import FaqList from '../components/FaqList.jsx';
-import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, PRINTER_BUNDLED, PRICE_ANSWER, TRIAL_ANSWER, DEVICE_ANSWER,
-  OFFLINE_ANSWER, PAYMENT_POLICY, TRIAL_SCOPE_NOTE,
+import {
+  buyAttrs,
+  PRODUCT_NAME,
+  HERO_BUNDLE,
+  RAZORPAY_CHECKOUT_URL,
+  RENEWAL_TERMS,
+  RENEWAL_POLICY,
+  DELIVERY_POLICY,
+  IPHONE_NOTE,
+  NO_HARDWARE_TRIAL,
+  PAYMENT_POLICY,
+  OFFLINE_ANSWER,
+  ASK_WHATSAPP_URL,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode } from '../lib/seo.js';
 import '../index.css';
@@ -15,41 +25,37 @@ import '../styles/business.css';
 
 const path = '/restaurant-pos-software/';
 const canonical = `https://zipla.in${path}`;
-const title = 'Restaurant Billing Software & Kitchen System for India | Zipla';
-const description = `Restaurant billing software for Indian dine-in and counters: GST bills, Kitchen Display, table QR orders, day-close reports. Software-only ${SOFTWARE_ONLY.perYear}.`;
+const title = `Restaurant Billing Software India — ${HERO_BUNDLE.priceText} (15 Months)`;
+const description = `Restaurant billing software for Android phones: dine-in & parcel orders, Table QR, Home QR, Kitchen Screen & 3 PINs. ${HERO_BUNDLE.priceText} for 15 months.`;
+
+const SETUP_LOCAL = 'Guided online setup included';
+const WARRANTY_LOCAL = '1-year hardware warranty covering manufacturing defects, with repair support. Physical, water, and burn damage are not covered.';
+const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=in.zipla.pos';
 
 const faqs = [
   {
-    question: 'What is restaurant billing software with a kitchen system?',
-    answer: `Restaurant billing software with a kitchen system handles order taking, GST billing, kitchen handoff, payment tracking and daily review in one workflow (often searched as restaurant POS billing software). ${PRODUCT_NAME} pairs that software with a ${PRINTER_BUNDLED} for Indian restaurant teams.`,
+    question: 'How does the restaurant billing workflow handle dine-in and takeaway orders?',
+    answer: 'Choose Dine-In, Takeaway, or Delivery right on the payment screen, enter an optional table or token number, mark Cash or UPI, and print a clean 58mm thermal receipt in 2–3 seconds. Everything runs on your Android phone with no computer needed.',
   },
   {
-    question: 'Who is Zipla Billing Machine for?',
-    answer: 'Zipla Billing Machine is for Indian restaurant owners and teams running counter service, table service, takeaway, QSR, dhaba or small multi-table operations. Choose the workflow around how orders move from customer to kitchen and bill.',
+    question: 'How long does it take to start billing and train restaurant staff?',
+    answer: 'Most restaurants start billing in about 10 minutes after guided online setup. The tap-and-print Android screen is simple and easy to use, so counter and kitchen staff need no technical background or long training sessions.',
   },
   {
-    question: 'How much does Zipla restaurant billing software cost?',
-    answer: PRICE_ANSWER,
+    question: 'How do Table QR, Home QR, and Kitchen Screen sync work together?',
+    answer: 'Seated guests scan your Table QR menu to order directly to the Kitchen Screen queue (Confirmed, Preparing, Ready). Regulars use your Home QR ordering website for direct parcel or delivery orders at 0% commission with live order status updates, followed by a Google review prompt.',
   },
   {
-    question: 'What does the Complete plan include for a restaurant?',
-    answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, GST invoices, inventory with low-stock alerts, payment-mode tracking, staff roles, Kitchen Display System, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
+    question: 'How do 3 separate PINs protect a restaurant owner at closing?',
+    answer: 'Billing Counter, Kitchen Screen, and Owner Dashboard each unlock with a separate PIN. Counter staff bill orders and mark Cash or UPI, cooks manage active kitchen tickets, and only the owner sees day-close sales, Cash vs UPI split, and inventory tracking.',
   },
   {
-    question: 'Can Zipla Billing Machine support table orders and kitchen handoff?',
-    answer: 'Yes. Table QR ordering and the Kitchen Display System help move a table order into the kitchen queue. The kitchen team can use the KDS instead of relying on paper KOT slips.',
-  },
-  {
-    question: 'Can a restaurant use Zipla Billing Machine on an Android phone, tablet or Windows PC?',
-    answer: DEVICE_ANSWER,
-  },
-  {
-    question: 'Is there a free trial for restaurants?',
-    answer: TRIAL_ANSWER,
-  },
-  {
-    question: 'What happens if the restaurant internet connection drops?',
+    question: 'Does restaurant billing keep working if internet drops mid-service?',
     answer: OFFLINE_ANSWER,
+  },
+  {
+    question: 'How much does Zipla restaurant billing software cost in India?',
+    answer: `The ${HERO_BUNDLE.priceText} all-inclusive bundle (${HERO_BUNDLE.underPerDayText}) includes the 58mm Bluetooth thermal receipt printer plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software — covering Table QR, Home QR, Kitchen Screen sync, inventory tracking, and 3 separate PINs at ₹0 extra. ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL}`,
   },
 ];
 
@@ -71,81 +77,114 @@ const jsonLd = {
       <a href="/">Home</a><span aria-hidden="true">/</span><span>Restaurant Billing Software</span>
     </nav>
 
-    <section class="zb-wrap zb-hero" aria-labelledby="restaurant-hero-title">
+    <section class="zb-wrap zb-hero zb-hero--textfirst" aria-labelledby="restaurant-hero-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Restaurant billing software and kitchen system for India</span>
-        <h1 id="restaurant-hero-title" class="zb-h1">Restaurant <span class="zb-hl">Billing Software</span> &amp; Kitchen System</h1>
-        <p class="zb-lede"><strong>Key takeaway:</strong> The {PRODUCT_NAME} gives restaurant teams one connected workflow for orders, GST billing, kitchen handoff, payment tracking and daily review, with a 58mm Bluetooth thermal printer in the box. The 3-Year Bundle costs {BUNDLE_3Y.priceText}; the 1-Year Bundle costs {BUNDLE_1Y.priceText}.</p>
-        <p class="zb-lede"><strong>Quick answer:</strong> Zipla Billing Software is restaurant billing software for India, built for owners and teams handling counter billing, table service, kitchen orders, GST invoices and daily review. {PAYMENT_POLICY}</p>
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Dine-in &amp; takeaway workflow for Indian restaurants</span>
+        <h1 id="restaurant-hero-title" class="zb-h1">Simple Restaurant <span class="zb-hl">Billing Software</span> for Mobile</h1>
+        <p class="zb-lede"><strong>Short answer:</strong> Manage dine-in tables, parcel tokens, Table QR menus, Home QR direct orders (0% commission + live order status), Kitchen Screen sync, Cash &amp; UPI split tracking, and inventory from an Android phone — no computer or long training needed. Bundled with a 58mm Bluetooth printer for <strong>{HERO_BUNDLE.priceText}</strong> ({HERO_BUNDLE.underPerDayText}, 15 months included).</p>
+        <p class="zi-ask">Comparing the counter printer hardware instead? Visit our <a href="/restaurant-billing-machine/">restaurant billing machine</a> page →</p>
         <div class="zb-btnrow">
-          {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
-          ))}
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'hero')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
         </div>
-        <ul class="zb-ticks" aria-label="Device and printer support">
-          <li>Android &amp; Windows</li>
-          <li>58mm/80mm · Bluetooth or USB</li>
-          <li>Offline after the menu loads</li>
+        <ul class="zb-ticks" aria-label="Restaurant billing software highlights">
+          <li>10-minute Android setup</li>
+          <li>Dine-in, parcel &amp; QR ordering</li>
+          <li>3 separate PINs included</li>
         </ul>
       </div>
       <figure class="zb-proof">
-        <div class="zb-proof-frame">
-          <img src="/screenshots/ss-multi-device.webp" alt="Actual Zipla Billing Machine product screenshot shown on desktop, tablet, and Android phone for restaurant billing" width="1232" height="860" loading="lazy" decoding="async" />
-          <figcaption class="zb-proof-cap"><strong>Zipla Billing Machine</strong><span>Actual product screenshot for restaurant operations</span></figcaption>
+        <div class="zb-proof-frame zb-proof-frame--phone">
+          <div class="zb-pf"><img src="/images/screen-payment.webp" alt="Zipla Billing Software payment screen on an Android phone with Dine-In, Takeaway, Delivery, Table or Token number, and Cash or UPI modes" width="585" height="1186" loading="lazy" decoding="async" /></div>
+          <figcaption class="zb-proof-cap"><strong>Dine-in &amp; parcel checkout</strong><span>Pick order type, add table/token, mark Cash or UPI</span></figcaption>
         </div>
         <div class="zb-callout">
-          <span class="zb-callout-mark">₹</span><span><strong>Counter billing</strong><small>GST invoices and payment modes</small></span>
+          <span class="zb-callout-mark">QR</span><span><strong>0% commission</strong><small>Table QR &amp; Home QR orders</small></span>
         </div>
         <div class="zb-callout">
-          <span class="zb-callout-mark">KDS</span><span><strong>Kitchen workflow</strong><small>Included in the Complete plan</small></span>
+          <span class="zb-callout-mark">3</span><span><strong>3 separate PINs</strong><small>Counter, Kitchen &amp; Owner</small></span>
         </div>
       </figure>
-      <MachineBand />
+      <MachineBand imgAlt="Zipla Billing Machine 58mm Bluetooth printer bundled with mobile-first restaurant billing software for India" />
     </section>
 
-    <section class="zb-facts" aria-label="Restaurant billing machine capabilities">
+    <section class="zb-facts" aria-label="Restaurant billing software capabilities">
       <div class="zb-wrap zb-chips">
-        <div class="zb-chip"><strong>Counter and table service</strong><span>Use one workflow for billing and orders.</span></div>
-        <div class="zb-chip"><strong>GST invoices</strong><span>Use configured CGST and SGST at billing.</span></div>
-        <div class="zb-chip"><strong>Kitchen Display</strong><span>Keep kitchen orders in one KDS queue.</span></div>
-        <div class="zb-chip"><strong>Day-close review</strong><span>Review sales and payment-mode split.</span></div>
+        <div class="zb-chip"><strong>Phone se billing</strong><span>Start in ~10 minutes; no computer or monitor.</span></div>
+        <div class="zb-chip"><strong>Table-wise &amp; parcel</strong><span>Switch between Dine-In, Takeaway, and Delivery.</span></div>
+        <div class="zb-chip"><strong>Kitchen Screen sync</strong><span>Move live orders from Confirmed to Ready.</span></div>
+        <div class="zb-chip"><strong>Day-close control</strong><span>Cash &amp; UPI split, inventory &amp; 3 separate PINs.</span></div>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="restaurant-definition-title">
+    <section class="zb-sec zb-band" aria-labelledby="restaurant-workflow-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Definition and decision</span>
-          <h2 id="restaurant-definition-title" class="zb-h2">What is a restaurant billing machine?</h2>
-          <p class="zb-sec-p">A restaurant billing machine is a thermal printer with billing software for taking orders, creating GST invoices, handing orders to the kitchen and reviewing daily operations; many owners search for it as restaurant POS billing. Use it when your team needs one connected workflow instead of separate paper KOTs, manual bills and payment notes. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine 3-Year and 1-Year bundles</a>.</p>
-          <p class="zb-sec-p zb-sec-p--links">If your operation is café-style or has a bakery counter, compare the dedicated <a href="/cafe-pos-software/">cafe billing software</a> and <a href="/bakery-billing-software/">bakery billing software</a> workflows before choosing a bundle.</p>
-          <p class="zb-sec-p zb-sec-p--links"><strong>Want the complete machine, not just the workflow?</strong> The <a href="/restaurant-billing-machine/">restaurant billing machine</a> is the hardware and software bundle: a 58mm Bluetooth printer with Table QR ordering, Kitchen Screen sync and 3 separate PINs.</p>
+          <span class="zb-kicker">Full service workflow</span>
+          <h2 id="restaurant-workflow-title" class="zb-h2">From table order to kitchen queue and closing report in four steps</h2>
+          <p class="zb-sec-p"><strong>Best for:</strong> family restaurants, casual dine-in rooms, biryani houses, tiffin centres, and busy parcel counters looking for simple mobile se billing without bulky setups. Also listed on <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Google Play</a>.</p>
         </header>
+        <div class="zb-steps">
+          <article class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Capture dine-in or parcel</h3><p class="zb-steps-p">Take counter orders on your phone or let seated guests browse and order straight from your Table QR digital menu.</p></article>
+          <article class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Sync directly to kitchen</h3><p class="zb-steps-p">Every ticket reaches the Kitchen Screen automatically so cooks update orders from Confirmed to Preparing and Ready.</p></article>
+          <article class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Mark payment &amp; print</h3><p class="zb-steps-p">Choose Dine-In, Takeaway, or Delivery, record Cash or UPI split, and print the 58mm thermal receipt in 2–3 seconds.</p></article>
+          <article class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Audit totals privately</h3><p class="zb-steps-p">Open Owner Dashboard with your private PIN to check top dishes, inventory counts, and Cash vs UPI totals.</p></article>
+        </div>
+        <p class="zb-sec-p zb-sec-p--links">Looking for the counter printer specs? See the <a href="/restaurant-billing-machine/">restaurant billing machine</a>, inspect <a href="/zipla-billing-machine/">{PRODUCT_NAME} details</a>, or review <a href="/pricing/">₹4,999 pricing</a>. Running a highway eatery? Check <a href="/dhaba-billing-software/">dhaba billing software</a>.</p>
+      </div>
+    </section>
 
+    <section class="zb-sec" aria-labelledby="restaurant-control-title">
+      <div class="zb-wrap zb-cols">
+        <div>
+          <header class="zb-head">
+            <span class="zb-kicker">Built for real Indian shifts</span>
+            <h2 id="restaurant-control-title" class="zb-h2">Owner visibility without complicated menus or extra fees</h2>
+            <p class="zb-sec-p"><strong>Short answer:</strong> Keep Cash and UPI totals clear, receive direct Home QR orders at 0% commission, and track fast-moving items inside one ₹4,999 bundle with zero hidden add-ons.</p>
+          </header>
+          <ul class="zb-chk">
+            <li><strong>Cash &amp; UPI split tracking:</strong> separate daily totals help you reconcile the cash drawer and UPI settlements quickly at night.</li>
+            <li><strong>Home QR direct ordering:</strong> regular customers order takeaway or delivery directly at 0% commission and track live order status updates.</li>
+            <li><strong>Google review prompt:</strong> completed QR orders encourage diners to leave a Google review right after their meal.</li>
+            <li><strong>Inventory &amp; 3 separate PINs:</strong> monitor stock while keeping Billing Counter, Kitchen Screen, and Owner Dashboard cleanly separated.</li>
+          </ul>
+          <p class="zb-sec-p">Offline note: {OFFLINE_ANSWER} {IPHONE_NOTE} {SETUP_LOCAL}.</p>
+        </div>
+        <figure class="zb-fig">
+          <img src="/workflows/day-close-report-screen.webp" alt="Zipla Billing Software Day Close Report showing today's order count, revenue split by Cash and UPI, expected cash in drawer, and top-selling items" width="994" height="631" loading="lazy" decoding="async" />
+          <figcaption>Day Close Report: review order count, Cash vs UPI split, expected cash in drawer, and top-selling dishes in one view.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="zb-sec zb-band" aria-labelledby="restaurant-bundle-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Transparent all-inclusive offer</span>
+          <h2 id="restaurant-bundle-title" class="zb-h2">One {HERO_BUNDLE.priceText} price for 15 months — printer and QR tools included</h2>
+          <p class="zb-sec-p">Everything a growing restaurant counter needs with zero extra software modules to buy later. {RENEWAL_POLICY}</p>
+        </header>
         <div class="zb-decision">
-          <h3 class="zb-h3">Which restaurant workflow should you choose?</h3>
-          <p class="zb-sec-p">Choose based on the way orders move through your restaurant today—not on a generic feature checklist.</p>
+          <h3 class="zb-h3">What your restaurant gets in {HERO_BUNDLE.priceText} ({HERO_BUNDLE.underPerDayText})</h3>
           <div class="zb-table-wrap">
             <table class="zb-wf zb-wf--2">
               <thead>
-                <tr>
-                  <th scope="col">If your restaurant needs</th>
-                  <th scope="col">Relevant Zipla Billing Machine workflow</th>
-                </tr>
+                <tr><th scope="col">Feature</th><th scope="col">Included in {HERO_BUNDLE.priceText}</th></tr>
               </thead>
               <tbody>
-                <tr>
-                  <th scope="row">Counter bills, GST invoices and stock alerts</th>
-                  <td><strong>Complete plan:</strong> counter billing, GST invoices, inventory with low-stock alerts, cash/UPI/card payment tracking and staff roles.</td>
-                </tr>
-                <tr>
-                  <th scope="row">Table orders, a kitchen queue and KOT printing</th>
-                  <td><strong>Complete plan:</strong> Kitchen Display System, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.</td>
-                </tr>
-                <tr>
-                  <th scope="row">A real purchase decision before committing</th>
-                  <td>Already have a compatible printer? Use the software-only 14-day free trial with your own menu; test counter billing first, then table and kitchen handoff if relevant. Hardware bundles have no free trial.</td>
-                </tr>
+                <tr><th scope="row">Receipt printer</th><td>58mm Bluetooth thermal receipt printer (manual tear bar, no ink, 6–8h battery, 2 sample rolls)</td></tr>
+                <tr><th scope="row">Software duration</th><td>15 Months Zipla Billing Software (1 Year + 3 Months Extra) on Android</td></tr>
+                <tr><th scope="row">Direct QR ordering</th><td>Table QR digital menu + Home QR ordering website (0% commission + live order status)</td></tr>
+                <tr><th scope="row">Shift &amp; owner tools</th><td>Kitchen Screen sync, inventory tracking, Cash &amp; UPI split, and 3 separate PINs</td></tr>
+                <tr><th scope="row">Setup &amp; delivery</th><td>{SETUP_LOCAL}. {DELIVERY_POLICY}</td></tr>
+                <tr><th scope="row">Warranty &amp; renewal</th><td>{WARRANTY_LOCAL} Renew later at {RENEWAL_TERMS}.</td></tr>
               </tbody>
             </table>
           </div>
@@ -153,94 +192,46 @@ const jsonLd = {
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="restaurant-workflow-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">From order to daily review</span>
-          <h2 id="restaurant-workflow-title" class="zb-h2">How does Zipla Billing Machine support a restaurant service workflow?</h2>
-          <p class="zb-sec-p">It connects the handoffs that affect a live restaurant shift: order capture, kitchen visibility, customer billing and the owner’s review of the day.</p>
-        </header>
-        <div class="zb-steps">
-          <article class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Take the order</h3><p class="zb-steps-p">Create a counter bill, or use table QR ordering when guests should order from their phone.</p></article>
-          <article class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Hand off to kitchen</h3><p class="zb-steps-p">Use the Kitchen Display System to keep active kitchen orders in a visible queue rather than on paper KOT slips.</p></article>
-          <article class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Close the customer bill</h3><p class="zb-steps-p">Create the GST invoice, mark cash, UPI or card payment, then use Bluetooth printing or share the bill with the customer on WhatsApp when needed.</p></article>
-          <article class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Review the day</h3><p class="zb-steps-p">Use sales analytics and day-close reports to review sales and payment-mode split after service.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="zb-sec zb-band" aria-labelledby="restaurant-kitchen-title">
-      <div class="zb-wrap zb-cols">
-        <div class="zb-cols-copy">
-          <header class="zb-head">
-            <span class="zb-kicker">For table-service restaurants</span>
-            <h2 id="restaurant-kitchen-title" class="zb-h2">When do KDS and QR ordering make sense for a restaurant?</h2>
-            <p class="zb-sec-p">Use KDS and table QR ordering when a restaurant needs a clear handoff from diners or waiters to the kitchen.</p>
-          </header>
-          <p class="zb-sec-p">These features are most relevant where table service and kitchen coordination create avoidable delays or confusion; a counter-only restaurant can start with the billing workflow that fits its service model.</p>
-          <ul class="zb-chk">
-            <li><strong>Counter-first service:</strong> use counter billing, GST invoices and payment-mode tracking for walk-in or takeaway bills.</li>
-            <li><strong>Table-service handoff:</strong> allow table QR ordering when guests should browse and place their own orders.</li>
-            <li><strong>Kitchen-side visibility:</strong> use KDS to keep kitchen orders in one queue.</li>
-            <li><strong>Owner decision:</strong> use sales analytics and day-close reports after an actual service test.</li>
-          </ul>
-        </div>
-        <figure class="zb-fig">
-          <img src="/screenshots/ss-kds.webp" alt="Actual Zipla Billing Machine Kitchen Display System screenshot for a restaurant kitchen order queue" width="1232" height="860" loading="lazy" decoding="async" />
-          <figcaption>Actual Zipla Billing Machine Kitchen Display System screenshot for a restaurant workflow.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="zb-sec" aria-labelledby="restaurant-trial-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">Software-only trial with your real service</span>
-          <h2 id="restaurant-trial-title" class="zb-h2">What should a restaurant test during the software-only free trial?</h2>
-          <p class="zb-sec-p">If you already own a compatible printer, test one real service flow with your own menu. A useful decision comes from seeing whether staff can complete the actual counter, kitchen and billing handoffs your restaurant uses.</p>
-        </header>
-        <div class="zb-steps">
-          <article class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Set up familiar menu items</h3><p class="zb-steps-p">Add a few real starters, mains, beverages or takeaway items so your team can search for familiar products during the test.</p></article>
-          <article class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">Run a live-style counter bill</h3><p class="zb-steps-p">Create a GST invoice, apply the relevant payment mode, then test Bluetooth printing or share the bill with the customer on WhatsApp.</p></article>
-          <article class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Test the kitchen handoff</h3><p class="zb-steps-p">Create one table QR or waiter order and confirm how it appears in the Kitchen Display System.</p></article>
-          <article class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Check the owner view</h3><p class="zb-steps-p">Review sales analytics and day-close reports after the test service, along with billing, inventory and low-stock alerts.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="zb-sec zb-band" aria-labelledby="restaurant-faq-title">
+    <section class="zb-sec" aria-labelledby="restaurant-faq-title">
       <div class="zb-wrap zb-faq-wrap">
         <header class="zb-head zb-faq-l">
           <span class="zb-kicker">Buyer questions</span>
           <h2 id="restaurant-faq-title" class="zb-h2">Restaurant billing software FAQs</h2>
-          <p class="zb-sec-p">Clear answers on restaurant use cases, the two bundles, Android and Windows devices, table service, the software-only trial and connectivity.</p>
+          <p class="zb-sec-p">Answers on dine-in and parcel workflows, 10-minute setup, QR ordering, 3 separate PINs, offline billing, and the ₹4,999 bundle. See more in the <a href="/faq/">{PRODUCT_NAME} FAQ</a>.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="restaurant-related-title">
+    <section class="zb-sec zb-band" aria-labelledby="restaurant-related-title">
       <div class="zb-wrap">
         <div class="zb-related">
-          <h2 id="restaurant-related-title" class="zb-h2">Explore related Zipla Billing Machine workflows</h2>
-          <p class="zb-sec-p">Need a different food-business flow? See the <a href="/cafe-pos-software/">cafe billing software</a>, <a href="/bakery-billing-software/">bakery billing software</a>, <a href="/qsr-billing-software/">QSR billing software</a>, <a href="/dhaba-billing-software/">dhaba billing software</a>, or the complete <a href="/faq/">Zipla Billing Machine FAQ</a>. Compare the <a href="/zipla-billing-machine/">Zipla Billing Machine</a> bundles or <a href="/pricing/">see current pricing</a>.</p>
+          <h2 id="restaurant-related-title" class="zb-h2">Explore related Zipla setups</h2>
+          <p class="zb-sec-p">Looking for the compact hardware overview? Visit <a href="/restaurant-billing-machine/">restaurant billing machine</a>. Compare <a href="/zipla-billing-machine/">{PRODUCT_NAME}</a>, review <a href="/pricing/">all-inclusive pricing</a>, or explore <a href="/dhaba-billing-software/">dhaba billing software</a>, <a href="/cafe-pos-software/">cafe billing software</a>, <a href="/bakery-billing-software/">bakery billing software</a>, and <a href="/qsr-billing-software/">QSR billing software</a>.</p>
         </div>
       </div>
     </section>
 
     <section class="ink zb-ink">
-        <div class="zb-wrap zb-sec zb-demo">
-          <div class="zb-demo-l"><h2 class="zb-demo-h">Buy the restaurant billing machine online.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. Already have a compatible printer? {TRIAL_SCOPE_NOTE}</p></div>
-          <div class="zb-demo-r">
-            {BUNDLES.map((b, i) => (
-              <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-            ))}
-            <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
-          </div>
+      <div class="zb-wrap zb-sec zb-demo">
+        <div class="zb-demo-l">
+          <h2 class="zb-demo-h">Upgrade your restaurant counter to phone se billing.</h2>
+          <p class="zb-demo-p">{HERO_BUNDLE.priceText} all-inclusive ({HERO_BUNDLE.underPerDayText}) · 58mm Bluetooth printer + 15 Months software. {PAYMENT_POLICY}</p>
         </div>
-      </section>
+        <div class="zb-demo-r">
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'final_cta')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <Footer />
 </Layout>
-
