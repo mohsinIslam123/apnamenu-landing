@@ -28,9 +28,8 @@ export default function Hero({ takeaway, media }) {
   return (
     <section className="zh-hero zh-wrap" aria-labelledby="hero-title">
       <div className="zh-hero-top">
-        <p className="zh-eyebrow"><span className="zh-dot" aria-hidden="true" />58mm Bluetooth Thermal Printer</p>
-        <p className="zh-eyebrow zh-eyebrow--sub">Mobile billing machine for Indian food businesses</p>
-        <h1 id="hero-title" className="zh-h1">Zipla Billing Machine — <span className="zh-hl">Simple Billing</span> in 10 Minutes</h1>
+        <p className="zh-eyebrow"><span className="zh-dot" aria-hidden="true" />Zipla Billing Machine · 58mm Bluetooth Printer</p>
+        <h1 id="hero-title" className="zh-h1">Start Billing in <span className="zh-hl">10 Minutes</span> With Your Phone</h1>
         <p className="zh-sub">Phone se billing made simple. No computer, no monitor, and no technical training needed — built for restaurants, cafes, QSRs, bakeries, sweet shops and dhabas.</p>
         <p className="zh-sub2">{PRODUCT_NAME} pairs a 58mm Bluetooth thermal receipt printer with {HERO_BUNDLE.softwareTerm} of Zipla Billing Software for {HERO_BUNDLE.priceText} all-inclusive ({HERO_BUNDLE.underPerDayText}).</p>
       </div>
