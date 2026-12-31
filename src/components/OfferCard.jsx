@@ -17,7 +17,7 @@ export default function OfferCard() {
           <p className="zm-ocard-d">Free Pan-India shipping · 24–48h dispatch · 1-year hardware warranty. {NO_HARDWARE_TRIAL}</p>
           <div className="zm-ocard-act">
             <a
-              className="btn btn-gold zm-ocard-b"
+              className="zm-ocard-b"
               href={RAZORPAY_CHECKOUT_URL}
               target="_blank"
               rel="noopener noreferrer"

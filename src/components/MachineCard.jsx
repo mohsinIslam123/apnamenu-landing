@@ -1,4 +1,4 @@
-import { buyAttrs, PRODUCT_NAME, HERO_BUNDLE, RAZORPAY_CHECKOUT_URL, WHATSAPP_URL, NO_HARDWARE_TRIAL } from '../lib/offer.js'
+import { buyAttrs, PRODUCT_NAME, HERO_BUNDLE, RAZORPAY_CHECKOUT_URL, ASK_WHATSAPP_URL, NO_HARDWARE_TRIAL } from '../lib/offer.js'
 
 // Machine band, size M: a single-offer card used on FAQ, Contact, the blog index, and the guides.
 // On phones the card sits above the H1, from 900 px beside it (CSS grid areas in machine-m.css).
@@ -47,7 +47,7 @@ export default function MachineCard({ imgAlt = DEFAULT_ALT }) {
           </a>
           <a
             className="zm-buy-b zm-buy-b--alt"
-            href={WHATSAPP_URL}
+            href={ASK_WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

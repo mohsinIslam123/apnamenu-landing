@@ -6,11 +6,11 @@
 //   printer) + 15 Months Zipla Billing Software (1 Year + 3 Months Extra).
 // - All-included at ₹0 extra: Table QR Digital Menu, Home QR Ordering Website with Live Order Status,
 //   and Kitchen Screen Sync + Inventory + 3 Separate PINs.
-// - Free pan-India shipping, dispatched within 24–48 hours of payment confirmation.
+// - Free pan-India shipping, dispatched within 24–48 working hours of payment confirmation.
 // - Software renewal after the included 15 months: ₹3,999/year (or ₹9,999 for 3 years), all-inclusive
 //   (Billing + Table QR + Home QR + Kitchen Screen, zero extra add-on fees).
 // - Full online payment on the verified fixed-price Razorpay checkout page. No trial period on hardware.
-// - Guided online setup included; optional in-person onboarding visit in Delhi NCR at ₹1,999.
+// - Guided online setup included with every order.
 
 export const PRODUCT_NAME = 'Zipla Billing Machine';
 export const ENTERPRISE_NAME = 'ZIPLA';
@@ -18,29 +18,31 @@ export const ENTERPRISE_NAME = 'ZIPLA';
 // ---------- contact (public business contacts only) ----------
 export const WHATSAPP_NUMBER = '917817851009';
 export const WHATSAPP_DISPLAY = '078178 51009';
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const CONTACT = {
   email: 'support@zipla.in',
   supportEmail: 'support@zipla.in',
   phoneDisplay: WHATSAPP_DISPLAY,
   phoneHref: `tel:+${WHATSAPP_NUMBER}`,
-  region: 'Ghaziabad, Uttar Pradesh (Delhi NCR), India',
+  region: 'Muradnagar, Ghaziabad, Uttar Pradesh 201206, India',
   registration: 'MSME Udyam-registered micro-enterprise',
 };
 
 /** WhatsApp chat link with a prefilled, URL-encoded message. The only wa.me builder on the site. */
 export function waLink(message) {
-  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
 }
 
 /** General pre-sale question or support on WhatsApp. */
 export const ASK_WHATSAPP_URL = waLink(`Hi, I have a question about the ${PRODUCT_NAME}.`);
 
+/** Pre-filled inquiry alias so components importing WHATSAPP_URL never emit a bare wa.me link. */
+export const WHATSAPP_URL = ASK_WHATSAPP_URL;
+
 // ---------- money ----------
 // Plain digit grouping (no ICU dependency). Every amount on the site is under ₹1 lakh, where Indian and Western grouping match.
 const inr = (amount) => `₹${String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
 
-export const ONSITE_VISIT = { amount: 1999, text: inr(1999) };
 export const RENEWAL = {
   amount: 3999,
   text: inr(3999),
@@ -53,13 +55,13 @@ export const RENEWAL = {
 export const RENEWAL_TERMS = `${RENEWAL.perYear} or ${RENEWAL.perThreeYears}`;
 
 // ---------- policies (plain sentences, reused verbatim) ----------
-export const PAYMENT_POLICY = 'Buy online: pay ₹4,999 in full on the verified Razorpay checkout page and enter your delivery address there. Dispatched within 24–48 hours of payment confirmation.';
-export const PAYMENT_POLICY_SHORT = 'Free pan-India shipping · dispatched in 24–48 hours';
+export const PAYMENT_POLICY = 'Buy online: pay ₹4,999 in full on the verified Razorpay checkout page and enter your delivery address there. Dispatched within 24–48 working hours of payment confirmation.';
+export const PAYMENT_POLICY_SHORT = 'Free pan-India shipping · dispatched in 24–48 working hours';
 export const NO_HARDWARE_TRIAL = 'All-inclusive hardware bundle; no trial period.';
 /** Hardware cancellation and refund rule, shown verbatim on the Refund Policy, Pricing and the product page. */
 export const CANCEL_POLICY = 'Cancel before dispatch for a full refund. Once the Zipla Billing Machine has been dispatched or delivered, or its licence has been activated, there is no return and no refund, apart from the 48-hour transit-damage cover and the 1-year motherboard warranty.';
-export const SETUP_POLICY = `Guided online setup included; optional Delhi NCR in-person visit at ${ONSITE_VISIT.text}`;
-export const DELIVERY_POLICY = 'Free pan-India shipping, dispatched within 24–48 hours, delivered in 3 to 4 working days after dispatch.';
+export const SETUP_POLICY = 'Guided online setup included with every order';
+export const DELIVERY_POLICY = 'Free pan-India shipping, dispatched within 24–48 working hours, delivered in 3 to 4 working days after dispatch.';
 export const WARRANTY_POLICY = '1-year manufacturing warranty on the printer motherboard, with repair support. Physical, water and burn damage are not covered.';
 export const RENEWAL_POLICY = `After the included 15 months, the billing software renews at ${RENEWAL_TERMS}, all-inclusive (Billing + Table QR + Home QR + Kitchen Screen, zero extra add-on fees).`;
 /** Exact pricing note: ZIPLA is an MSME Udyam-registered micro-enterprise with final, all-inclusive prices. */
@@ -93,8 +95,6 @@ function createHeroBundle({ months, amount, badge, buyUrl }) {
     // GA4 bundle_id read by Layout.astro from data-bundle on Buy links (see buyAttrs).
     trackingId: `${months}m_${amount}`,
     months,
-    // @deprecated — temporary compatibility field for untouched components (Chunks 2–5); prefer `months`.
-    years: 1,
     amount,
     priceText,
     name,
@@ -135,45 +135,6 @@ export const HERO_BUNDLE = createHeroBundle({
 export const BUNDLE_15M = HERO_BUNDLE;
 export const BUNDLES = [HERO_BUNDLE];
 
-/** Compact bundle line for tight mobile strips: "₹4,999 · 15 Months". */
-export const BUNDLES_COMPACT = HERO_BUNDLE.compact;
-
-// ---------- deprecated compatibility aliases (remove in Chunk 6) ----------
-// Kept strictly mapped to the single ₹4,999 15-Month hero bundle and verified Razorpay checkout so untouched
-// pages in Chunks 2–5 stay build-green and never link to retired checkout pages.
-// @deprecated — remove in Chunk 6
-export const RAZORPAY_3YR_URL = RAZORPAY_CHECKOUT_URL;
-// @deprecated — remove in Chunk 6
-export const RAZORPAY_1YR_URL = RAZORPAY_CHECKOUT_URL;
-// @deprecated — remove in Chunk 6
-export const BUNDLE_3Y = HERO_BUNDLE;
-// @deprecated — remove in Chunk 6
-export const BUNDLE_1Y = HERO_BUNDLE;
-// @deprecated — remove in Chunk 6
-export const THREE_YEAR_COST_1Y_ROUTE = HERO_BUNDLE.amount;
-// @deprecated — remove in Chunk 6
-export const THREE_YEAR_SAVING = 0;
-// @deprecated — remove in Chunk 6
-export const THREE_YEAR_COST_1Y_ROUTE_TEXT = HERO_BUNDLE.priceText;
-// @deprecated — remove in Chunk 6
-export const THREE_YEAR_SAVING_TEXT = inr(0);
-
-// ---------- renewal plan compatibility object ----------
-export const SOFTWARE_ONLY = {
-  name: 'Software renewal',
-  amount: RENEWAL.amount,
-  priceText: RENEWAL.text,
-  perYear: RENEWAL.perYear,
-  threeYearAmount: RENEWAL.threeYearAmount,
-  perThreeYears: RENEWAL.perThreeYears,
-  terms: RENEWAL_TERMS,
-  trial: NO_HARDWARE_TRIAL,
-  trialCta: 'Ask on WhatsApp',
-  registerUrl: ASK_WHATSAPP_URL,
-  forWho: 'for renewing after the included 15 months',
-};
-export const TRIAL_SCOPE_NOTE = NO_HARDWARE_TRIAL;
-
 // ---------- capability facts ----------
 export const PRINTER_BUNDLED = '58mm Bluetooth thermal receipt printer';
 export const PRINTER_COMPAT = '58mm Bluetooth thermal receipt printer';
@@ -186,9 +147,8 @@ export const CAPTAIN_NOTE = 'Waiter takes the order right at the table on a phon
 export const DELIVERY_CONNECT_NOTE = 'On direct delivery orders, including Customer Home QR orders, your own delivery staff can connect directly with the customer for the address or doorstep handover, without calling the billing counter again and again for contact details.';
 
 // ---------- composed answers reused by FAQs on several pages ----------
-export const BUNDLES_SENTENCE = `${PRODUCT_NAME} is ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}): a ${PRINTER_BUNDLED} plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software, with Table QR Digital Menu, Home QR Ordering Website, Kitchen Screen Sync, Inventory, and 3 Separate PINs included at ₹0 extra.`;
+const BUNDLES_SENTENCE = `${PRODUCT_NAME} is ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}): a ${PRINTER_BUNDLED} plus ${HERO_BUNDLE.softwareTerm} of Zipla Billing Software, with Table QR Digital Menu, Home QR Ordering Website, Kitchen Screen Sync, Inventory, and 3 Separate PINs included at ₹0 extra.`;
 export const PRICE_ANSWER = `${BUNDLES_SENTENCE} ${RENEWAL_POLICY} ${NO_HARDWARE_TRIAL}`;
-export const BUNDLE_PRICE_ANSWER = PRICE_ANSWER;
-export const TRIAL_ANSWER = `${NO_HARDWARE_TRIAL} Buy online with full payment of ${HERO_BUNDLE.priceText} on the verified Razorpay checkout page, with free pan-India shipping dispatched within 24–48 hours.`;
+export const TRIAL_ANSWER = `${NO_HARDWARE_TRIAL} Buy online with full payment of ${HERO_BUNDLE.priceText} on the verified Razorpay checkout page, with free pan-India shipping dispatched within 24–48 working hours.`;
 export const DEVICE_ANSWER = `Yes. ${DEVICE_NOTE}`;
 export const OFFLINE_ANSWER = OFFLINE_NOTE;

@@ -75,7 +75,7 @@ export default function MachineBand({ seePricing = true, compareLink = true, img
               </li>
             </ul>
             <a
-              className="btn btn-gold zm-buy-b"
+              className="zm-buy-b"
               href={RAZORPAY_CHECKOUT_URL}
               target="_blank"
               rel="noopener noreferrer"

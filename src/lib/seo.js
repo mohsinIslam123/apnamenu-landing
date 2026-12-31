@@ -18,6 +18,9 @@ export const RELEASE_DATE = '2026-12-04';
 /** Renewal and software-only price change to ₹3,999/year or ₹9,999 for 3 years, plus the Sprint 1 to 3 page upgrades. */
 export const RENEWAL_PRICE_DATE = '2026-12-16';
 
+/** Release date of the December 31, 2026 Path A ₹4,999 15-Month offer and SEO overhaul. */
+export const DEC31_OVERHAUL_DATE = '2026-12-31';
+
 /**
  * Last significant content change per public page, keyed by pathname with a trailing slash.
  * Used for WebPage.dateModified, visible "Last updated" lines and the sitemap <lastmod>.
@@ -25,31 +28,31 @@ export const RENEWAL_PRICE_DATE = '2026-12-16';
  * build (the sitemap serializer in astro.config.mjs throws), so every new page needs an entry.
  */
 export const PAGE_LASTMOD = {
-  '/': RENEWAL_PRICE_DATE,
-  '/zipla-billing-machine/': RENEWAL_PRICE_DATE,
-  '/pricing/': RENEWAL_PRICE_DATE,
-  '/faq/': RENEWAL_PRICE_DATE,
-  '/cafe-pos-software/': RENEWAL_PRICE_DATE,
-  '/restaurant-pos-software/': RENEWAL_PRICE_DATE,
-  '/bluetooth-mini-billing-machine/': RENEWAL_PRICE_DATE,
-  '/small-shop-billing-machine/': RENEWAL_PRICE_DATE,
-  '/restaurant-billing-machine/': RENEWAL_PRICE_DATE,
-  '/bakery-billing-machine/': RENEWAL_PRICE_DATE,
-  '/coffee-shop-billing-machine/': RENEWAL_PRICE_DATE,
-  '/bakery-billing-software/': RENEWAL_PRICE_DATE,
-  '/sweet-shop-billing/': RENEWAL_PRICE_DATE,
-  '/qsr-billing-software/': RENEWAL_PRICE_DATE,
-  '/dhaba-billing-software/': RENEWAL_PRICE_DATE,
-  '/blog/': RENEWAL_PRICE_DATE,
-  '/blog/restaurant-pos-software-checklist/': RENEWAL_PRICE_DATE,
-  '/blog/restaurant-pos-software-price-india/': RENEWAL_PRICE_DATE,
-  '/blog/restaurant-dhaba-gst-invoice-guide-2026/': RENEWAL_PRICE_DATE,
-  '/blog/restaurant-pos-vs-billing-software/': RENEWAL_PRICE_DATE,
-  '/blog/sweet-shop-bill-format-receipt-sample/': RENEWAL_PRICE_DATE,
-  '/contact-us/': '2026-09-22',
-  '/shipping-policy/': RELEASE_DATE,
-  '/refund-policy/': RENEWAL_PRICE_DATE,
-  '/terms-and-conditions/': RELEASE_DATE,
+  '/': DEC31_OVERHAUL_DATE,
+  '/zipla-billing-machine/': DEC31_OVERHAUL_DATE,
+  '/pricing/': DEC31_OVERHAUL_DATE,
+  '/faq/': DEC31_OVERHAUL_DATE,
+  '/cafe-pos-software/': DEC31_OVERHAUL_DATE,
+  '/restaurant-pos-software/': DEC31_OVERHAUL_DATE,
+  '/bluetooth-mini-billing-machine/': DEC31_OVERHAUL_DATE,
+  '/small-shop-billing-machine/': DEC31_OVERHAUL_DATE,
+  '/restaurant-billing-machine/': DEC31_OVERHAUL_DATE,
+  '/bakery-billing-machine/': DEC31_OVERHAUL_DATE,
+  '/coffee-shop-billing-machine/': DEC31_OVERHAUL_DATE,
+  '/bakery-billing-software/': DEC31_OVERHAUL_DATE,
+  '/sweet-shop-billing/': DEC31_OVERHAUL_DATE,
+  '/qsr-billing-software/': DEC31_OVERHAUL_DATE,
+  '/dhaba-billing-software/': DEC31_OVERHAUL_DATE,
+  '/blog/': DEC31_OVERHAUL_DATE,
+  '/blog/restaurant-pos-software-checklist/': DEC31_OVERHAUL_DATE,
+  '/blog/restaurant-pos-software-price-india/': DEC31_OVERHAUL_DATE,
+  '/blog/restaurant-dhaba-gst-invoice-guide-2026/': DEC31_OVERHAUL_DATE,
+  '/blog/restaurant-pos-vs-billing-software/': DEC31_OVERHAUL_DATE,
+  '/blog/sweet-shop-bill-format-receipt-sample/': DEC31_OVERHAUL_DATE,
+  '/contact-us/': DEC31_OVERHAUL_DATE,
+  '/shipping-policy/': DEC31_OVERHAUL_DATE,
+  '/refund-policy/': DEC31_OVERHAUL_DATE,
+  '/terms-and-conditions/': DEC31_OVERHAUL_DATE,
   '/privacy-policy/': '2026-12-02',
   '/delete-account/': '2026-12-02',
 };
@@ -196,7 +199,7 @@ export const productNode = {
     areaServed: 'IN',
     seller: { '@id': ORG_ID },
     // From the Shipping Policy (offer.js PAYMENT_POLICY and DELIVERY_POLICY): free delivery across India, dispatched
-    // within 24 to 48 hours of payment confirmation, delivered 3 to 4 working days after dispatch.
+    // within 24 to 48 working hours of payment confirmation, delivered 3 to 4 working days after dispatch.
     // No hasMerchantReturnPolicy: hardware has no return after dispatch, and the owner chose not to mark that up.
     shippingDetails: {
       '@type': 'OfferShippingDetails',
