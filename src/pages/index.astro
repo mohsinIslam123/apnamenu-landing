@@ -18,7 +18,7 @@ import Footer from '../components/Footer.jsx';
 import '../index.css';
 import '../styles/home.css';
 import { getHeroMedia } from '../lib/heroMedia.js';
-import { PRODUCT_NAME, BUNDLE_1Y } from '../lib/offer.js';
+import { PRODUCT_NAME, HERO_BUNDLE } from '../lib/offer.js';
 import { webPageNode, faqNode } from '../lib/seo.js';
 
 // Responsive WebP sets for the hero. The same printer object feeds the <link rel="preload"> (Layout) and the <img> (Hero).
@@ -26,14 +26,14 @@ const media = await getHeroMedia();
 
 const CUSTOMER_VIDEOS = [];
 
-const PAGE_TITLE = 'Restaurant Billing Software India | Zipla Billing Machine';
+const PAGE_TITLE = 'Zipla Billing Machine — Simple Mobile Billing for India';
 
 const PAGE_DESCRIPTION =
-  `${PRODUCT_NAME}: 58mm Bluetooth printer + billing software for Indian restaurants, cafes, bakeries, sweet shops and dhabas. 1-Year Bundle ${BUNDLE_1Y.priceText}.`;
+  `${PRODUCT_NAME}: 58mm Bluetooth printer + 15 months software for ${HERO_BUNDLE.priceText} (${HERO_BUNDLE.underPerDayText}). Simple Android phone billing for Indian food businesses.`;
 
 // Answer-first summary shown in the hero (45 to 60 words, checked by scripts/verify-geo.mjs).
 const TOP_TAKEAWAY =
-  `${PRODUCT_NAME} is a 58mm Bluetooth thermal printer with ${BUNDLE_1Y.softwareTerm} of billing software for ${BUNDLE_1Y.priceText}, built for Indian restaurants, cafes, bakeries, sweet shops, QSRs, and dhabas. It prints bills offline after menu load on Android and Windows, and supports 58mm and 80mm Bluetooth or USB printers.`;
+  `${PRODUCT_NAME} is a 58mm Bluetooth thermal printer with ${HERO_BUNDLE.softwareTerm} of billing software for ${HERO_BUNDLE.priceText} (${HERO_BUNDLE.underPerDayText}). Built for Indian restaurants, cafes, bakeries, sweet shops, QSRs, and dhabas, it starts on your Android phone in about 10 minutes with no computer needed and prints bills offline after menu load.`;
 
 const jsonLd = {
   '@context': 'https://schema.org',

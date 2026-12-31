@@ -3,65 +3,73 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import MachineBand from '../components/MachineBand.jsx';
-import OfferStrip from '../components/OfferStrip.jsx';
-import OfferCard from '../components/OfferCard.jsx';
 import FaqList from '../components/FaqList.jsx';
-import PriceBadge from '../components/PriceBadge.jsx';
-import { buyAttrs,
-  PRODUCT_NAME, BUNDLE_3Y, BUNDLE_1Y, BUNDLES, SOFTWARE_ONLY, RENEWAL, RENEWAL_TERMS, PAYMENT_POLICY, CANCEL_POLICY, SETUP_POLICY,
-  WARRANTY_POLICY, DELIVERY_POLICY, RENEWAL_POLICY, NO_HARDWARE_TRIAL, TRIAL_SCOPE_NOTE, THREE_YEAR_COST_1Y_ROUTE_TEXT,
-  THREE_YEAR_SAVING_TEXT, PRICE_ANSWER, TRIAL_ANSWER, OFFLINE_ANSWER, ASK_WHATSAPP_URL, TAX_NOTE,
+import {
+  buyAttrs,
+  PRODUCT_NAME,
+  HERO_BUNDLE,
+  RAZORPAY_CHECKOUT_URL,
+  RENEWAL,
+  RENEWAL_TERMS,
+  PAYMENT_POLICY,
+  SETUP_POLICY,
+  DELIVERY_POLICY,
+  RENEWAL_POLICY,
+  NO_HARDWARE_TRIAL,
+  PRICE_ANSWER,
+  TRIAL_ANSWER,
+  OFFLINE_ANSWER,
+  ASK_WHATSAPP_URL,
+  TAX_NOTE,
 } from '../lib/offer.js';
 import { webPageNode, breadcrumbNode, faqNode, pageDate, formatDate, PRODUCT_ID } from '../lib/seo.js';
 import '../index.css';
 import '../styles/machine.css';
-import '../styles/machine-m.css';
 import '../styles/business.css';
 import '../styles/inner.css';
 
 const path = '/pricing/';
 const canonical = `https://zipla.in${path}`;
 const updated = pageDate(path);
-const h1Text = 'Restaurant Billing Machine Pricing in India';
-const title = `${PRODUCT_NAME} Price — ${BUNDLE_1Y.priceText} (Under ₹14/Day)`;
-const description = `${PRODUCT_NAME} price: 1-Year Bundle ${BUNDLE_1Y.priceText} (${BUNDLE_1Y.underPerDayText}) or 3-Year Bundle ${BUNDLE_3Y.priceText}, both with a 58mm Bluetooth printer. Renewal ${RENEWAL.perYear}.`;
+const h1Text = `Zipla Billing Machine Price — ${HERO_BUNDLE.priceText} All-Inclusive`;
+const title = `${PRODUCT_NAME} Price — ${HERO_BUNDLE.priceText} (${HERO_BUNDLE.underPerDayText})`;
+const description = `${PRODUCT_NAME} price: ${HERO_BUNDLE.priceText} all-inclusive (${HERO_BUNDLE.underPerDayText}) for 58mm Bluetooth printer + 15 months software. Optional renewal ${RENEWAL.perYear}.`;
+
+const CANCEL_HARDWARE_NOTE = `Cancel before dispatch for a full refund. Once the ${PRODUCT_NAME} has been dispatched or delivered, or its licence has been activated, there is no return and no refund, apart from the 48-hour transit-damage cover and the 1-year hardware warranty.`;
+const WARRANTY_HARDWARE_NOTE = '1-year hardware warranty covering manufacturing defects, with repair support. Physical, water, and burn damage are not covered.';
 
 const faqs = [
   {
-    question: 'How much does Zipla Billing Machine cost?',
+    question: `How much does ${PRODUCT_NAME} cost?`,
     answer: PRICE_ANSWER,
   },
   {
-    question: 'What is the Zipla Billing Machine price per day?',
-    answer: `The 1-Year Bundle (${BUNDLE_1Y.priceText}) works out to ${BUNDLE_1Y.perDayText} a day, or ${BUNDLE_1Y.perMonthText} a month, for the printer and 12 months of software. The 3-Year Bundle (${BUNDLE_3Y.priceText}) works out to ${BUNDLE_3Y.perDayText} a day, or ${BUNDLE_3Y.perMonthText} a month, over 3 years. Both are one payment, not a monthly fee.`,
+    question: `What is the ${PRODUCT_NAME} price per day and per month?`,
+    answer: `The ${HERO_BUNDLE.priceText} all-inclusive price works out to ${HERO_BUNDLE.perDayText} a day (${HERO_BUNDLE.underPerDayText}), or ${HERO_BUNDLE.perMonthText} a month, spread across the included 15 months (450 days). It is one upfront payment, not a monthly subscription.`,
   },
   {
-    question: 'How much is the renewal after the included term?',
-    answer: `${RENEWAL_TERMS} for the billing software, for either bundle. You keep the printer.`,
+    question: 'What is included at ₹0 extra inside the ₹4,999 bundle?',
+    answer: 'Along with the 58mm Bluetooth thermal receipt printer and 15 months of Zipla Billing Software (1 year + 3 months extra), you get Table QR Digital Menu, Home QR Ordering Website (0% commission + live order status), Kitchen Screen sync, inventory tracking, and 3 separate PINs (Billing Counter, Kitchen Screen, Owner Dashboard) at ₹0 extra.',
   },
   {
-    question: 'Which is cheaper over 3 years: the 3-Year Bundle or the 1-Year Bundle?',
-    answer: `The 3-Year Bundle. It costs ${BUNDLE_3Y.priceText} for the printer and 3 years of billing software. The 1-Year Bundle costs ${BUNDLE_1Y.priceText}, and renewing it for years 2 and 3 at ${RENEWAL.perYear} brings the 3-year total to ${THREE_YEAR_COST_1Y_ROUTE_TEXT}, so the 3-Year Bundle saves ${THREE_YEAR_SAVING_TEXT}.`,
+    question: 'How much is the optional renewal after the included 15 months?',
+    answer: `After 15 months, optional all-inclusive software renewal is ${RENEWAL_TERMS}. It covers Billing, Table QR, Home QR, and Kitchen Screen with zero separate add-on fees. Your 58mm Bluetooth thermal receipt printer always stays yours.`,
   },
   {
-    question: 'Is there a free trial?',
+    question: 'Are there any hidden charges or extra add-on fees?',
+    answer: `${TAX_NOTE} Table QR, Home QR, Kitchen Screen sync, and pan-India shipping are all included in ${HERO_BUNDLE.priceText} with zero add-on fees.`,
+  },
+  {
+    question: 'Is there a trial period before buying?',
     answer: TRIAL_ANSWER,
   },
   {
-    question: 'How do I buy a bundle and pay?',
-    answer: `${PAYMENT_POLICY} ${CANCEL_POLICY} ${DELIVERY_POLICY}`,
+    question: 'How do I buy, pay, and cancel if needed?',
+    answer: `${PAYMENT_POLICY} ${CANCEL_HARDWARE_NOTE} ${DELIVERY_POLICY}`,
   },
   {
-    question: 'Is setup included?',
-    answer: `${SETUP_POLICY}.`,
-  },
-  {
-    question: 'Is GST added to the price?',
-    answer: TAX_NOTE,
-  },
-  {
-    question: 'What is included in the Complete plan software?',
-    answer: 'The Complete plan software comes with both bundles and with the software-only plan. It includes counter billing, configured GST invoices, payment tracking, inventory with low-stock alerts, staff roles, KDS, table QR ordering, Bluetooth KOT auto-print, sales analytics and day-close reports.',
+    question: 'Is setup included in the price?',
+    answer: `${SETUP_POLICY}. Guided online setup helps you pair your Android phone and start billing in about 10 minutes with no computer or long training needed.`,
   },
   {
     question: 'Does offline billing work without internet?',
@@ -89,192 +97,122 @@ const jsonLd = {
 
     <section class="zb-wrap zb-hero zb-hero--solo zb-hero--textfirst" aria-labelledby="pricing-page-title">
       <div class="zb-hero-top">
-        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Zipla Billing Machine pricing for India</span>
-        <h1 id="pricing-page-title" class="zb-h1">Restaurant Billing Machine <span class="zb-hl">Pricing</span> in India</h1>
-        <PriceBadge alt="Zipla Billing Machine 58mm Bluetooth thermal printer included in both price bundles" />
+        <span class="zb-eyebrow"><span class="zb-dot" aria-hidden="true"></span>Transparent all-inclusive pricing</span>
+        <h1 id="pricing-page-title" class="zb-h1">{PRODUCT_NAME} <span class="zb-hl">Price</span> — {HERO_BUNDLE.priceText} All-Inclusive</h1>
         <div class="zb-btnrow">
-          {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg' : 'zb-btn zb-btn-ghost zb-btn-lg'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'hero')}>{b.buyLabel}</a>
-          ))}
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'hero')}
+          >{HERO_BUNDLE.buyLabel}</a>
+          <a class="zb-btn zb-btn-ghost zb-btn-lg" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
         </div>
-        <p class="zi-ask">Have a question first? <a href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask on WhatsApp →</a></p>
-        <p id="pricing-summary" class="zb-lede"><strong>Key takeaway:</strong> The {PRODUCT_NAME} comes in two bundles with the same 58mm Bluetooth thermal printer: the 3-Year Bundle at {BUNDLE_3Y.priceText} (3 years of billing software) and the 1-Year Bundle at {BUNDLE_1Y.priceText} (12 months), {BUNDLE_1Y.underPerDayText}. {RENEWAL_POLICY} {NO_HARDWARE_TRIAL}</p>
-        <p class="zb-lede"><strong>In plain language:</strong> A restaurant billing machine and billing software help a food business create customer bills, apply configured GST rules, record payments and connect relevant ordering or kitchen workflows.</p>
-        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Free delivery across India. All listed prices are final.</p>
+        <p id="pricing-summary" class="zb-lede"><strong>Key takeaway:</strong> One simple price — <strong>{HERO_BUNDLE.priceText} all-inclusive ({HERO_BUNDLE.underPerDayText})</strong> for the 58mm Bluetooth thermal receipt printer plus {HERO_BUNDLE.softwareTerm} of Zipla Billing Software. Table QR, Home QR, Kitchen Screen sync, inventory, and 3 separate PINs are included at ₹0 extra. {NO_HARDWARE_TRIAL}</p>
+        <p class="zi-dateline"><strong>Last updated:</strong> <time datetime={updated}>{formatDate(updated)}</time>. Free pan-India shipping. {TAX_NOTE}</p>
       </div>
-      <MachineBand seePricing={false} imgAlt="Front view of the Zipla Billing Machine 58mm thermal printer sold in the 3-Year and 1-Year bundles" />
+      <MachineBand seePricing={false} imgAlt="Front view of the Zipla Billing Machine 58mm Bluetooth thermal receipt printer included in the ₹4,999 bundle" />
     </section>
 
-    <OfferStrip />
-    <OfferCard />
-
-    <section id="price-per-day" class="zb-sec" aria-labelledby="price-per-day-title">
+    <section id="price-per-day" class="zb-sec zb-band" aria-labelledby="price-per-day-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Daily cost</span>
-          <h2 id="price-per-day-title" class="zb-h2">What does the Zipla Billing Machine cost per day and per month?</h2>
-          <p class="zb-sec-p">Each bundle is one payment, not a monthly fee. Spread over the included software term, the 1-Year Bundle costs {BUNDLE_1Y.perDayText} a day: {BUNDLE_1Y.underPerDayText}, less than a cup of chai.</p>
-        </header>
-        <div class="zb-table-wrap">
-          <table class="zb-wf zb-wf--3">
-            <caption class="zi-caption">Zipla Billing Machine price per day and per month</caption>
-            <thead>
-              <tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Per day · per month</th></tr>
-            </thead>
-            <tbody>
-              {BUNDLES.map((b) => (
-                <tr><th scope="row">{b.short}<br /><small>printer + {b.softwareTerm} software</small></th><td><strong>{b.priceText}</strong></td><td>{b.perDayText}/day · {b.perMonthText}/month</td></tr>
-              ))}
-              <tr><th scope="row">Software renewal<br /><small>after the included term</small></th><td><strong>{RENEWAL.text}</strong>/year or <strong>{RENEWAL.threeYearText}</strong>/3 years</td><td>Billing software only. You keep the printer.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="three-year-cost" class="zb-sec zb-band" aria-labelledby="three-year-cost-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">Total cost</span>
-          <h2 id="three-year-cost-title" class="zb-h2">What does the Zipla Billing Machine cost over 3 years?</h2>
-          <p class="zb-sec-p" id="three-year-cost-answer">Over 3 years, the 3-Year Bundle costs {BUNDLE_3Y.priceText} in one payment. The 1-Year Bundle route costs {THREE_YEAR_COST_1Y_ROUTE_TEXT}: {BUNDLE_1Y.priceText} in year 1, then {RENEWAL.perYear} renewals in years 2 and 3. The 3-Year Bundle saves {THREE_YEAR_SAVING_TEXT}. Both bundles include the same printer and free delivery across India.</p>
-        </header>
-        <div class="zb-table-wrap" style="overflow-x: auto;">
-          <table class="zb-wf zb-wf--2">
-            <caption class="zi-caption">Zipla Billing Machine 3-year cost comparison</caption>
-            <thead>
-              <tr><th scope="col">Item</th><th scope="col">Cost</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">{BUNDLE_3Y.name}</th><td>{BUNDLE_3Y.priceText} once: printer + 3 years of billing software.</td></tr>
-              <tr><th scope="row">{BUNDLE_1Y.name} + 2 renewals</th><td>{BUNDLE_1Y.priceText} + {RENEWAL.text} + {RENEWAL.text} = {THREE_YEAR_COST_1Y_ROUTE_TEXT} over 3 years.</td></tr>
-              <tr><th scope="row">3-year saving with the 3-Year Bundle</th><td>{THREE_YEAR_SAVING_TEXT}</td></tr>
-              <tr><th scope="row">After the included term</th><td>{RENEWAL_TERMS} for the billing software, for either bundle.</td></tr>
-              <tr><th scope="row">Payment</th><td>{PAYMENT_POLICY} {CANCEL_POLICY}</td></tr>
-              <tr><th scope="row">Delivery</th><td>{DELIVERY_POLICY}</td></tr>
-              <tr><th scope="row">Setup</th><td>{SETUP_POLICY}.</td></tr>
-              <tr><th scope="row">Printer warranty</th><td>{WARRANTY_POLICY} See the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
-              <tr><th scope="row">Paper rolls (consumables)</th><td>Standard 58mm thermal paper rolls, available at local stationery shops and online. No ink or cartridge cost.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="zb-sec-p">Read the full <a href="/zipla-billing-machine/">Zipla Billing Machine specifications and bundle comparison</a>, the <a href="/shipping-policy/">Shipping Policy</a> and the <a href="/refund-policy/">Refund Policy</a>.</p>
-      </div>
-    </section>
-
-    <section class="zb-sec" aria-labelledby="pricing-terms-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">Current terms</span>
-          <h2 id="pricing-terms-title" class="zb-h2">What does Zipla Billing Machine pricing include?</h2>
-          <p class="zb-sec-p">Use this at-a-glance summary when comparing billing machines for an Indian food business.</p>
+          <span class="zb-kicker">Cost breakdown</span>
+          <h2 id="price-per-day-title" class="zb-h2">What does {HERO_BUNDLE.priceText} break down to per day and per month?</h2>
+          <p class="zb-sec-p">One upfront payment — no monthly subscription during your first 15 months. Spread over 450 days (15 months), {HERO_BUNDLE.priceText} equals <strong>{HERO_BUNDLE.perDayText}/day</strong> ({HERO_BUNDLE.underPerDayText}) or <strong>{HERO_BUNDLE.perMonthText}/month</strong>, less than a cup of chai.</p>
         </header>
         <div class="zb-table-wrap">
           <table class="zb-wf zb-wf--3 zi-wf-text">
-            <caption class="zi-caption">Current Zipla Billing Machine prices and terms</caption>
+            <caption class="zi-caption">Complete {HERO_BUNDLE.priceText} all-inclusive cost breakdown</caption>
             <thead>
-              <tr><th scope="col">Item</th><th scope="col">Current term</th><th scope="col">What it covers</th></tr>
+              <tr><th scope="col">Included item</th><th scope="col">Cost in bundle</th><th scope="col">Details</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">{BUNDLE_3Y.short}</th><td>{BUNDLE_3Y.priceText}</td><td>{BUNDLE_3Y.includes}. Bought online on Razorpay; no trial period.</td></tr>
-              <tr><th scope="row">{BUNDLE_1Y.short}</th><td>{BUNDLE_1Y.priceText}</td><td>{BUNDLE_1Y.includes}. Bought online on Razorpay; no trial period.</td></tr>
-              <tr><th scope="row">Renewal</th><td>{RENEWAL_TERMS}</td><td>Billing software after a bundle's included term.</td></tr>
-              <tr><th scope="row">Software-only plan</th><td>{SOFTWARE_ONLY.terms}</td><td>Billing software without a printer, for owners who already have one. Details at the end of this page.</td></tr>
-              <tr><th scope="row">Setup</th><td>Included online</td><td>{SETUP_POLICY}.</td></tr>
-              <tr><th scope="row">Tax</th><td>Final prices</td><td>{TAX_NOTE}</td></tr>
+              <tr><th scope="row">{PRODUCT_NAME}<br /><small>58mm Bluetooth thermal printer</small></th><td><strong>Included</strong></td><td>Compact printer for Android phone billing — yours to keep</td></tr>
+              <tr><th scope="row">Zipla Billing Software<br /><small>1 Year + 3 Months Extra</small></th><td><strong>{HERO_BUNDLE.priceText}</strong> total</td><td>{HERO_BUNDLE.perDayText}/day · {HERO_BUNDLE.perMonthText}/month across 15 months</td></tr>
+              <tr><th scope="row">Table QR Digital Menu</th><td><strong>₹0 extra</strong></td><td>Seated diners scan, browse menu, and order straight to counter</td></tr>
+              <tr><th scope="row">Home QR Ordering Website</th><td><strong>₹0 extra</strong></td><td>0% commission direct orders with live order status updates</td></tr>
+              <tr><th scope="row">Kitchen Screen Sync &amp; Controls</th><td><strong>₹0 extra</strong></td><td>Live kitchen queue, Cash/UPI split, inventory, and 3 separate PINs</td></tr>
+              <tr><th scope="row">Pan-India Shipping &amp; Setup</th><td><strong>₹0 extra</strong></td><td>24–48h dispatch, 3–4 working days delivery, guided online setup</td></tr>
+              <tr><th scope="row">Optional Year-2 Renewal<br /><small>after 15 months</small></th><td><strong>{RENEWAL.perYear}</strong> or <strong>{RENEWAL.perThreeYears}</strong></td><td>All-inclusive software renewal — printer always stays yours</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="zb-sec-p">Comparing options across the market? Read our <a href="/blog/restaurant-pos-software-price-india/">guide to billing software pricing in India</a> or explore the full <a href="/zipla-billing-machine/">{PRODUCT_NAME} hardware specifications</a>.</p>
       </div>
     </section>
 
-    <section class="zb-sec zb-band" aria-labelledby="pricing-audience-title">
-      <div class="zb-wrap">
-        <header class="zb-head">
-          <span class="zb-kicker">Built for Indian food businesses</span>
-          <h2 id="pricing-audience-title" class="zb-h2">Which outlets can evaluate Zipla Billing Machine?</h2>
-          <p class="zb-sec-p">This page is for Indian restaurant owners and managers comparing billing software for counter service, table QR ordering, kitchen handoff, weight-based items or owner day-close review. Start with the page that matches your service model, then compare the same two <a href="/zipla-billing-machine/">Zipla Billing Machine bundles</a>.</p>
-        </header>
-        <div class="zi-rows">
-          <a class="zi-row" href="/restaurant-pos-software/"><strong class="zi-row-h">Restaurants</strong><span class="zi-row-p">Counter, table and kitchen workflows →</span></a>
-          <a class="zi-row" href="/cafe-pos-software/"><strong class="zi-row-h">Cafés</strong><span class="zi-row-p">Counter service with seated diners →</span></a>
-          <a class="zi-row" href="/qsr-billing-software/"><strong class="zi-row-h">QSRs</strong><span class="zi-row-p">Counter-led ordering and kitchen queue →</span></a>
-          <a class="zi-row" href="/bakery-billing-software/"><strong class="zi-row-h">Bakeries</strong><span class="zi-row-p">Weight, piece and fixed-price items →</span></a>
-          <a class="zi-row" href="/sweet-shop-billing/"><strong class="zi-row-h">Sweet shops</strong><span class="zi-row-p">Mixed weight and fixed-price bills →</span></a>
-          <a class="zi-row" href="/dhaba-billing-software/"><strong class="zi-row-h">Dhabas</strong><span class="zi-row-p">Billing and day-review workflow →</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="zb-sec" aria-labelledby="pricing-interface-title">
+    <section id="renewal-terms" class="zb-sec" aria-labelledby="renewal-terms-title">
       <div class="zb-wrap zb-cols">
         <div>
-          <span class="zb-kicker">See the workflow context</span>
-          <h2 id="pricing-interface-title" class="zb-h2">What should you look at before choosing a bundle?</h2>
-          <p class="zb-sec-p">Use the product interface preview as context for your own menu, payment modes and relevant kitchen or QR workflow. This image is not a customer testimonial or performance guarantee.</p>
+          <span class="zb-kicker">Year-2 renewal clarity</span>
+          <h2 id="renewal-terms-title" class="zb-h2">What happens after the included 15 months?</h2>
+          <p class="zb-sec-p">{RENEWAL_POLICY} Renewal is optional, and your 58mm Bluetooth thermal receipt printer always stays yours.</p>
           <ul class="zb-chk">
-            <li>Check whether the counter billing flow matches your staff routine.</li>
-            <li>Review the kitchen, QR ordering and day-close steps that matter to your outlet.</li>
-            <li>Confirm device, printer and payment requirements before purchase.</li>
+            <li><strong>Annual renewal:</strong> {RENEWAL.perYear} — covers Billing, Table QR, Home QR, and Kitchen Screen.</li>
+            <li><strong>3-year renewal option:</strong> {RENEWAL.perThreeYears} — lock in long-term savings with zero add-on fees.</li>
+            <li><strong>No hidden module charges:</strong> QR ordering, kitchen sync, inventory, and 3 PINs stay included.</li>
+            <li><strong>Zero ink or cartridge cost:</strong> Standard 58mm thermal paper rolls are sold at local stationery shops and online.</li>
           </ul>
         </div>
-        <figure class="zi-fig">
-          <div class="zi-panel">
-            <div class="zi-pf"><img src="/images/screen-dashboard.webp" alt="Zipla Billing Machine dashboard interface showing billing, inventory, kitchen display and customer menu entry points" width="720" height="1465" loading="lazy" decoding="async" /></div>
-          </div>
-          <figcaption>Zipla Billing Machine product interface preview. Test the current workflow with your own menu.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="complete-plan" class="zb-sec zb-band" aria-labelledby="complete-plan-title">
-      <div class="zb-wrap zb-cols">
-        <div>
-          <span class="zb-kicker">Already have a printer?</span>
-          <h2 id="complete-plan-title" class="zb-h2">The software-only plan</h2>
-          <p class="zb-sec-p">The software-only plan is {SOFTWARE_ONLY.terms}, {SOFTWARE_ONLY.forWho}. It runs the same Complete plan software that comes with both bundles. Test it with your own menu during the 14-day free trial before paying.</p>
-          <ul class="zb-chk">
-            <li>Counter billing and configured GST invoices</li>
-            <li>Cash, UPI and card payment tracking</li>
-            <li>Inventory with low-stock alerts and staff roles</li>
-            <li>Table QR ordering and Customer QR Home Ordering</li>
-            <li>Kitchen Display System and Bluetooth KOT auto-print</li>
-            <li>Sales analytics and day-close reports</li>
-          </ul>
-        </div>
-
-        <div class="zi-pcard" aria-label="Software-only plan price">
+        <div class="zi-pcard" aria-label="Optional software renewal pricing">
           <div class="zi-pslip">
-            <span class="zi-ptitle">Software-only plan</span>
+            <span class="zi-ptitle">Optional renewal (Month 16+)</span>
             <div class="zi-prule" aria-hidden="true"></div>
-            <div class="zi-pbig"><span class="zi-pnum">{SOFTWARE_ONLY.priceText}</span> <small class="zi-punit">/ year</small></div>
+            <div class="zi-pbig"><span class="zi-pnum">{RENEWAL.text}</span> <small class="zi-punit">/ year</small></div>
             <div class="zi-prule" aria-hidden="true"></div>
-            <p class="zi-prow">Or {SOFTWARE_ONLY.perThreeYears}. No printer included. Also the renewal price for both bundles.</p>
-            <div class="zi-prule" aria-hidden="true"></div>
-            <p class="zi-pnote">14-day free trial · No credit card required</p>
-            <div class="zi-pcta">
-              <a class="zb-btn zb-btn-gold zi-btn-md" href={SOFTWARE_ONLY.registerUrl}>{SOFTWARE_ONLY.trialCta}</a>
-              <a class="zb-btn zb-btn-ghost zi-btn-md" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp →</a>
-            </div>
+            <p class="zi-prow">Or <strong>{RENEWAL.threeYearText}</strong> for 3 years</p>
+            <p class="zi-pnote">All-inclusive: Billing + Table QR + Home QR + Kitchen Screen. Zero extra add-on fees. Printer always stays yours.</p>
           </div>
           <div class="zi-pzig" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <section class="zb-sec" aria-labelledby="pricing-fit-title">
+    <section id="policies-table" class="zb-sec zb-band" aria-labelledby="policies-table-title">
       <div class="zb-wrap">
         <header class="zb-head">
-          <span class="zb-kicker">Check fit before purchase</span>
-          <h2 id="pricing-fit-title" class="zb-h2">What should you test during the software-only free trial?</h2>
-          <p class="zb-sec-p">{TRIAL_SCOPE_NOTE} If you take the trial, test the steps your team actually performs during service.</p>
+          <span class="zb-kicker">Terms at a glance</span>
+          <h2 id="policies-table-title" class="zb-h2">Payment, shipping, setup, and warranty terms</h2>
+          <p class="zb-sec-p">Every term is plain and final before you order on the verified Razorpay checkout page.</p>
         </header>
-        <ol class="zb-steps" aria-label="Four trial checks">
-          <li class="zb-steps-i"><span class="zb-steps-n">01</span><h3 class="zb-steps-h">Your menu</h3><p class="zb-steps-p">Add familiar items, prices and categories instead of judging the workflow only from a sample screen.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">02</span><h3 class="zb-steps-h">One customer bill</h3><p class="zb-steps-p">Create a bill, mark cash, UPI or card and review the invoice output before a live shift.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">03</span><h3 class="zb-steps-h">Kitchen or QR flow</h3><p class="zb-steps-p">When relevant, test table QR ordering, Customer QR Home Ordering, KDS or Bluetooth KOT auto-print.</p></li>
-          <li class="zb-steps-i"><span class="zb-steps-n">04</span><h3 class="zb-steps-h">Day-close review</h3><p class="zb-steps-p">Check the sales analytics and day-close information that the owner or manager needs after service.</p></li>
-        </ol>
+        <div class="zb-table-wrap">
+          <table class="zb-wf zb-wf--2">
+            <caption class="zi-caption">{PRODUCT_NAME} purchase and support terms</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Term</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Single all-inclusive price</th><td>{HERO_BUNDLE.priceText} ({HERO_BUNDLE.underPerDayText}) — 58mm Bluetooth printer + 15 months software.</td></tr>
+              <tr><th scope="row">Payment &amp; cancellation</th><td>{PAYMENT_POLICY} {CANCEL_HARDWARE_NOTE}</td></tr>
+              <tr><th scope="row">Shipping</th><td>{DELIVERY_POLICY} See the <a href="/shipping-policy/">Shipping Policy</a>.</td></tr>
+              <tr><th scope="row">Setup</th><td>{SETUP_POLICY}. Start billing on Android in about 10 minutes with no computer needed.</td></tr>
+              <tr><th scope="row">Warranty</th><td>{WARRANTY_HARDWARE_NOTE} See the <a href="/refund-policy/">Refund Policy</a>.</td></tr>
+              <tr><th scope="row">Paper rolls</th><td>Standard 58mm thermal paper rolls, available at local stationery shops and online. Two sample rolls ship in the box.</td></tr>
+              <tr><th scope="row">Price finality</th><td>{TAX_NOTE}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="zb-sec" aria-labelledby="pricing-audience-title">
+      <div class="zb-wrap">
+        <header class="zb-head">
+          <span class="zb-kicker">Built for Indian food businesses</span>
+          <h2 id="pricing-audience-title" class="zb-h2">Same {HERO_BUNDLE.priceText} price for every food counter</h2>
+          <p class="zb-sec-p">Compare the <a href="/bluetooth-mini-billing-machine/">58mm Bluetooth mini billing machine workflow</a> or jump straight to the page matching your outlet.</p>
+        </header>
+        <div class="zi-rows">
+          <a class="zi-row" href="/restaurant-pos-software/"><strong class="zi-row-h">Restaurants</strong><span class="zi-row-p">Counter, Table QR, and kitchen workflows →</span></a>
+          <a class="zi-row" href="/cafe-pos-software/"><strong class="zi-row-h">Cafés</strong><span class="zi-row-p">Simple phone billing for seated diners →</span></a>
+          <a class="zi-row" href="/qsr-billing-software/"><strong class="zi-row-h">QSRs</strong><span class="zi-row-p">Fast counter orders and kitchen screen sync →</span></a>
+          <a class="zi-row" href="/bakery-billing-software/"><strong class="zi-row-h">Bakeries</strong><span class="zi-row-p">Pastries, puffs, and custom cake orders →</span></a>
+          <a class="zi-row" href="/sweet-shop-billing/"><strong class="zi-row-h">Sweet shops</strong><span class="zi-row-p">Quick counter receipts during rush hours →</span></a>
+          <a class="zi-row" href="/dhaba-billing-software/"><strong class="zi-row-h">Dhabas</strong><span class="zi-row-p">Offline billing and daily Cash/UPI tracking →</span></a>
+        </div>
       </div>
     </section>
 
@@ -282,8 +220,8 @@ const jsonLd = {
       <div class="zb-wrap zb-faq-wrap">
         <header class="zb-faq-l">
           <span class="zb-kicker">Pricing questions</span>
-          <h2 id="pricing-faq-title" class="zb-h2">Before you start</h2>
-          <p class="zi-faq-intro">Read the short answers below, or see the full <a href="/faq/">Zipla Billing Machine FAQ</a> for product and support details.</p>
+          <h2 id="pricing-faq-title" class="zb-h2">Before you order</h2>
+          <p class="zi-faq-intro">Read the short answers below, or see the full <a href="/faq/">{PRODUCT_NAME} FAQ</a> for setup and support details.</p>
         </header>
         <FaqList faqs={faqs} />
       </div>
@@ -291,11 +229,19 @@ const jsonLd = {
 
     <section class="ink zb-ink">
       <div class="zb-wrap zb-sec zb-demo">
-        <div class="zb-demo-l"><h2 class="zb-demo-h">Buy your Zipla Billing Machine online.</h2><p class="zb-demo-p">3-Year Bundle {BUNDLE_3Y.priceText} or 1-Year Bundle {BUNDLE_1Y.priceText}. {PAYMENT_POLICY}</p></div>
+        <div class="zb-demo-l">
+          <h2 class="zb-demo-h">Order your {PRODUCT_NAME} for {HERO_BUNDLE.priceText}.</h2>
+          <p class="zb-demo-p">58mm Bluetooth thermal printer + 15 months software ({HERO_BUNDLE.underPerDayText}). Free pan-India shipping dispatched within 24–48 hours.</p>
+        </div>
         <div class="zb-demo-r">
-          {BUNDLES.map((b, i) => (
-            <a class={i === 0 ? 'zb-btn zb-btn-gold zb-btn-lg zb-btn-wide' : 'zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide'} href={b.buyUrl} target="_blank" rel="noopener noreferrer" aria-label={b.buyAria} {...buyAttrs(b, 'final_cta')}>{b.buyLabel}</a>
-          ))}
+          <a
+            class="zb-btn zb-btn-gold zb-btn-lg zb-btn-wide"
+            href={RAZORPAY_CHECKOUT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={HERO_BUNDLE.buyAria}
+            {...buyAttrs(HERO_BUNDLE, 'final_cta')}
+          >{HERO_BUNDLE.buyLabel}</a>
           <a class="zb-btn zb-btn-ghost zb-btn-lg zb-btn-wide" href={ASK_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask a question on WhatsApp</a>
         </div>
       </div>
